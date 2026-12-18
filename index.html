@@ -64,7 +64,7 @@
     }
     #interact-hint b { color: #fbbf24; }
     #pdf-panel {
-      left: 50%; transform: translateX(-50%); top: calc(84px + env(safe-area-inset-top, 0px)); width: 220px;
+      left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: 220px;
       padding: 12px; border-radius: 16px; font-size: 13px; display: none;
     }
     #pdf-panel.open { display: block; }
@@ -92,6 +92,9 @@
     body.touch #stick, body.touch #jump-btn { display: block; }
     body.touch #use-btn.show { display: block; }
     body.touch #interact-hint { bottom: 215px; }
+    body.touch #pdf-panel { bottom: calc(165px + env(safe-area-inset-bottom, 0px)); }
+    body.pdf-open #interact-hint { bottom: 170px; }
+    body.touch.pdf-open #interact-hint { bottom: 330px; }
 
     /* ===== Menu button (top-left) + dropdown that holds the old header controls ===== */
     #menu-btn {
@@ -1120,6 +1123,10 @@
           if (sd < PDF_SCREEN.range && sd < bestDist) best = { type: 'screen', label: 'PDF controls' };
           if (sd > PDF_SCREEN.range + 3) closePdfPanel();
         }
+        state.nearInteract = best;
+        const pdfOpen = pdfPanel.classList.contains('open');
+        document.body.classList.toggle('pdf-open', pdfOpen);
+        if (best && best.type === 'screen' && pdfOpen) best = null;   // already controlling it
         state.nearInteract = best;
         if (best) { hintEl.style.display = 'block'; hintEl.innerHTML = (isTouch ? 'Tap <b>USE</b>' : 'Press <b>E</b>') + ' &mdash; ' + best.label; useBtn.classList.add('show'); }
         else { hintEl.style.display = 'none'; useBtn.classList.remove('show'); }
