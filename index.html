@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>28' x 32' House — Interactive 3D Walkthrough</title>
+  <title>Virtual Museum</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <!-- PDF.js (worker loaded as a script so it runs on the main thread, no CORS issues) -->
@@ -16,6 +16,7 @@
 
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      overscroll-behavior: none; touch-action: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #0f172a; color: #f8fafc;
     }
@@ -41,7 +42,7 @@
     }
 
     #codm-compass-wrap {
-      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
       z-index: 20; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 3px;
     }
     #codm-heading-pill {
@@ -50,7 +51,7 @@
       padding: 1px 8px; border-radius: 6px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     }
     #codm-compass-canvas {
-      width: 340px; max-width: 92vw; height: 36px; border-radius: 10px;
+      width: min(340px, calc(100vw - 150px)); height: 36px; object-fit: cover; border-radius: 10px;
       background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
     }
@@ -63,7 +64,7 @@
     }
     #interact-hint b { color: #fbbf24; }
     #pdf-panel {
-      left: 12px; top: calc(12px + env(safe-area-inset-top, 0px)); width: 220px;
+      left: 50%; transform: translateX(-50%); top: calc(84px + env(safe-area-inset-top, 0px)); width: 220px;
       padding: 12px; border-radius: 16px; font-size: 13px; display: none;
     }
     #pdf-panel.open { display: block; }
@@ -91,16 +92,28 @@
     body.touch #stick, body.touch #jump-btn { display: block; }
     body.touch #use-btn.show { display: block; }
     body.touch #interact-hint { bottom: 215px; }
-    body.touch #codm-compass-wrap { bottom: calc(158px + env(safe-area-inset-bottom, 0px)); }
-    @media (max-width: 640px) {
-      #minimap-wrap { top: 132px !important; transform: scale(0.72); transform-origin: top right; }
+
+    /* ===== Menu button (top-left) + dropdown that holds the old header controls ===== */
+    #menu-btn {
+      position: fixed; z-index: 31; left: 12px; top: calc(12px + env(safe-area-inset-top, 0px));
+      width: 44px; height: 44px; border-radius: 14px; color: #f8fafc; font-size: 20px; line-height: 1; cursor: pointer;
     }
+    #menu-panel { display: none; left: 12px; top: calc(64px + env(safe-area-inset-top, 0px)); max-width: calc(100vw - 24px); }
+    #menu-panel.open { display: flex; }
+
+    /* ===== Minimap: top-right, minimised by default (tap + to expand) ===== */
+    #minimap-wrap { top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; }
+    #minimap-wrap canvas { width: 168px; height: 176px; }
+    #minimap-wrap.mm-small canvas { width: 84px; height: 88px; }
+    #minimap-wrap.mm-small .mm-hint { display: none; }
   </style>
 </head>
 <body>
   <div id="canvas-container"></div>
 
-  <header class="fixed top-3 right-3 z-20 flex items-center justify-end pointer-events-none">
+  <button id="menu-btn" type="button" class="glass-panel" aria-label="Menu" aria-expanded="false">&#9776;</button>
+
+  <header id="menu-panel" class="fixed z-30 items-center justify-start pointer-events-none">
     <div class="glass-panel rounded-2xl px-3 py-2 flex flex-wrap items-center gap-2 pointer-events-auto">
       <div class="flex rounded-xl bg-slate-900/70 p-0.5 border border-white/10">
         <button id="btn-walkthrough" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition bg-amber-500 text-white shadow">Walkthrough</button>
@@ -121,11 +134,12 @@
     </div>
   </header>
 
-  <aside id="minimap-wrap" class="fixed top-20 right-3 z-20 flex flex-col items-center gap-1.5 pointer-events-none">
+  <aside id="minimap-wrap" class="mm-small fixed z-20 flex flex-col items-center gap-1.5 pointer-events-none">
     <div class="glass-panel rounded-2xl p-2 pointer-events-auto">
-      <div class="flex items-center justify-between px-1 pb-1">
-        <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Floor Minimap</span>
-        <span class="text-[10px] text-slate-400">Click to move</span>
+      <div class="flex items-center justify-between gap-2 px-1 pb-1">
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Map</span>
+        <span class="mm-hint text-[10px] text-slate-400">Tap to move</span>
+        <button id="mm-toggle" type="button" class="text-slate-200 text-sm font-bold px-1.5 leading-none" aria-label="Minimise or expand map">+</button>
       </div>
       <canvas id="minimap-canvas" width="168" height="176" class="rounded-xl bg-slate-950/90 border border-white/10 cursor-pointer"></canvas>
     </div>
@@ -1169,6 +1183,62 @@
       stickEl.addEventListener('pointerdown', (e) => { e.preventDefault(); stickId = e.pointerId; stickEl.setPointerCapture(stickId); stickMove(e); });
       stickEl.addEventListener('pointermove', (e) => { if (e.pointerId === stickId) stickMove(e); });
       stickEl.addEventListener('pointerup', stickEnd); stickEl.addEventListener('pointercancel', stickEnd);
+
+      // =========================================================================
+      // MENU BUTTON, MINIMAP TOGGLE & TOUCH LOOK (move your head on mobile)
+      // =========================================================================
+      const menuBtn = document.getElementById('menu-btn'), menuPanel = document.getElementById('menu-panel');
+      function setMenuOpen(open) { menuPanel.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); }
+      menuBtn.addEventListener('click', () => setMenuOpen(!menuPanel.classList.contains('open')));
+      window.addEventListener('keydown', (e) => { if (e.code === 'Escape') setMenuOpen(false); });
+
+      const mmWrap = document.getElementById('minimap-wrap'), mmToggle = document.getElementById('mm-toggle');
+      function setMinimapSmall(small) { mmWrap.classList.toggle('mm-small', small); mmToggle.textContent = small ? '+' : '\u2212'; }
+      mmToggle.addEventListener('click', () => setMinimapSmall(!mmWrap.classList.contains('mm-small')));
+      // While minimised, tapping the map just expands it (no accidental teleport)
+      mmWrap.addEventListener('click', (e) => {
+        if (mmWrap.classList.contains('mm-small') && e.target === minimapCanvas) { e.stopPropagation(); setMinimapSmall(false); }
+      }, true);
+
+      // One finger drags to look around (walkthrough) or orbit (dollhouse); two fingers pinch-zoom in dollhouse.
+      // Uses Pointer Events so it works with the joystick finger held at the same time.
+      const touchPts = new Map();
+      let lookId = null, pinchDist = 0;
+      const pinchNow = () => { const [a, b] = [...touchPts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+
+      container.addEventListener('pointerdown', (e) => {
+        setMenuOpen(false);
+        if (e.pointerType === 'mouse') return;
+        touchPts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (lookId === null) lookId = e.pointerId;
+        if (touchPts.size === 2) pinchDist = pinchNow();
+        try { container.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      container.addEventListener('pointermove', (e) => {
+        const p = touchPts.get(e.pointerId); if (!p) return;
+        const dx = e.clientX - p.x, dy = e.clientY - p.y;
+        p.x = e.clientX; p.y = e.clientY;
+        if (state.mode === 'dollhouse' && touchPts.size === 2) {
+          const d = pinchNow();
+          state.orbitRadius = Math.max(16, Math.min(82, state.orbitRadius - (d - pinchDist) * 0.08));
+          pinchDist = d; return;
+        }
+        if (e.pointerId !== lookId) return;
+        const sens = 0.0055;
+        if (state.mode === 'walkthrough') {
+          state.yaw -= dx * sens;
+          state.pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, state.pitch - dy * sens));
+        } else {
+          state.orbitYaw -= dx * sens * 1.15;
+          state.orbitPitch = Math.max(0.22, Math.min(1.42, state.orbitPitch + dy * sens * 0.9));
+        }
+      });
+      const endTouch = (e) => {
+        touchPts.delete(e.pointerId);
+        if (lookId === e.pointerId) lookId = touchPts.size ? touchPts.keys().next().value : null;
+      };
+      container.addEventListener('pointerup', endTouch);
+      container.addEventListener('pointercancel', endTouch);
 
       // =========================================================================
       // MAIN LOOP
