@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>READING VISUAL ARTS | Learning Archive</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gallery: {
+              bg: '#100b07',         /* Ultra-deep dark espresso */
+              card: '#18110b',       /* Dark warm espresso card */
+              cardHover: '#241a12',
+              surface: '#22170f',
+              border: 'rgba(212, 175, 55, 0.22)',
+              borderLight: 'rgba(255, 255, 255, 0.08)',
+              gold: '#d4af37',       /* Metallic warm gold */
+              goldLight: '#f0cf65',
+              goldDark: '#997c22',
+              terracotta: '#c9603f',
+              text: '#f5eee6',       /* Warm parchment text */
+              muted: '#b3a598',      /* Muted parchment */
+              dim: '#736658'
+            }
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['Space Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    body {
+      background-color: #100b07;
+      color: #f5eee6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Dark luxury gallery scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #100b07;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #241a12;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4af37;
+    }
+
+    /* Ambient Warm Spotlight background overlay */
+    .hero-spotlight {
+      background: 
+        radial-gradient(circle at 75% 25%, rgba(212, 175, 55, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 15% 75%, rgba(201, 96, 63, 0.11) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(16, 11, 7, 0.75) 0%, #100b07 100%);
+    }
+
+    /* Metallic Gold Gradient text */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fff6db 0%, #d4af37 50%, #997c22 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Custom detailed accordions */
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] summary .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Image zoom hover effect */
+    .img-hover-zoom {
+      overflow: hidden;
+    }
+    .img-hover-zoom img {
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .img-hover-zoom:hover img {
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-gallery-gold selection:text-black">
+
+  <header class="sticky top-0 z-50 w-full backdrop-blur-xl bg-gallery-bg/90 border-b border-gallery-border/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <a href="#hero" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 border border-gallery-gold/50 rounded-full flex items-center justify-center text-gallery-gold text-lg group-hover:border-gallery-gold group-hover:bg-gallery-gold/10 transition-all shadow-lg shadow-gallery-gold/5">
+          <i class="fa-solid font-serif text-sm">★</i>
+        </div>
+        <div>
+          <span class="block font-serif tracking-widest text-base sm:text-lg font-bold text-white uppercase group-hover:text-gallery-gold transition-colors">READING VISUAL ARTS</span>
+          <span class="block font-mono text-[9px] tracking-widest text-gallery-muted uppercase">CURATORIAL ENCYCLOPEDIA</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center space-x-1 text-[11px] font-mono tracking-wider uppercase">
+        <a href="#hero" class="nav-link px-2 py-1.5 rounded transition-all text-gallery-muted hover:text-gallery-gold">Overview</a>
+        <a href="#elements" class="nav-link px-2 py-1.5 rounded transition-all text-gallery-muted hover:text-gallery-gold">01. Elements</a>
+        <a href="#principles" class="nav-link px-2 py-1.5 rounded transition-all text-gallery-muted hover:text-gallery-gold">02. Principles</a>
+        <a href="#context" class="nav-link px-2 py-1.5 rounded transition-all text-gallery-muted hover:text-gallery-gold">03. Context</a>
+        <a href="#symbolism" class="nav-link px-2 py-1.5 rounded transition-all text-gallery-muted hover:text-gallery-gold">04. Iconography</a>
+        <a href="#movements" class="nav-link px-2 py-1.5 rounded transition-all text-gallery-muted hover:text-gallery-gold">05. Movements</a>
+        <a href="#modern" class="nav-link px-2 py-1.5 rounded transition-all text-gallery-muted hover:text-gallery-gold">06. Modern</a>
+        <a href="#interactive" class="nav-link px-2 py-1.5 rounded transition-all text-gallery-gold font-bold">Studio</a>
+      </nav>
+
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="#interactive" class="px-5 py-2 text-[11px] font-mono uppercase tracking-widest text-gallery-bg bg-gallery-gold hover:bg-gallery-goldLight transition-all font-bold rounded-sm shadow-md shadow-gallery-gold/10">
+          Interactive Studio
+        </a>
+      </div>
+
+      <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden text-gallery-text p-2 hover:text-gallery-gold focus:outline-none" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden border-b border-gallery-border bg-gallery-card/98 backdrop-blur-2xl px-6 py-5 space-y-2">
+      <div class="flex flex-col space-y-2 font-mono text-xs tracking-wider uppercase text-gallery-muted">
+        <a href="#hero" onclick="toggleMobileMenu()" class="text-left py-2 border-b border-gallery-border/40 hover:text-gallery-gold">00. Overview Home</a>
+        <a href="#elements" onclick="toggleMobileMenu()" class="text-left py-2 border-b border-gallery-border/40 hover:text-gallery-gold">01. 7 Elements of Art (Group 4)</a>
+        <a href="#principles" onclick="toggleMobileMenu()" class="text-left py-2 border-b border-gallery-border/40 hover:text-gallery-gold">02. Principles of Composition (Group 5)</a>
+        <a href="#context" onclick="toggleMobileMenu()" class="text-left py-2 border-b border-gallery-border/40 hover:text-gallery-gold">03. Historical Context Journey (Group 1)</a>
+        <a href="#symbolism" onclick="toggleMobileMenu()" class="text-left py-2 border-b border-gallery-border/40 hover:text-gallery-gold">04. Panofsky & Philippine Iconography (Group 2)</a>
+        <a href="#movements" onclick="toggleMobileMenu()" class="text-left py-2 border-b border-gallery-border/40 hover:text-gallery-gold">05. Classical to Romantic Movements (Group 3)</a>
+        <a href="#modern" onclick="toggleMobileMenu()" class="text-left py-2 border-b border-gallery-border/40 hover:text-gallery-gold">06. Modern Art Revolutions (Group 6)</a>
+        <a href="#interactive" onclick="toggleMobileMenu()" class="text-left py-2 text-gallery-gold font-bold">07. Interactive Studio & Quiz</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+
+    <section id="hero" class="relative min-h-[90vh] flex items-center justify-center pt-8 pb-16 px-4 sm:px-6 lg:px-8 hero-spotlight overflow-hidden border-b border-gallery-border/60">
+      <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+        
+        <div class="lg:col-span-7 space-y-8">
+          
+          <div class="inline-flex items-center gap-2 font-mono text-xs tracking-widest text-gallery-gold uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-gallery-gold animate-ping"></span>
+            [ VISUAL ARTS ENCYCLOPEDIC ARCHIVE · ENRICHED EDITION ]
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-normal text-white leading-[1.08] tracking-tight">
+            Decoding The Canvas: <br>
+            <span class="italic font-serif gold-gradient-text font-normal">Reading Visual Arts</span>
+          </h1>
+
+          <p class="text-gallery-muted font-sans text-base sm:text-lg font-light leading-relaxed max-w-xl">
+            An comprehensive curatorial synthesis of all six academic modules. Featuring deep visual breakdowns, high-resolution masterpiece studies, historical contextualization, and interactive analysis tools.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#elements" class="px-7 py-3.5 bg-gallery-gold hover:bg-gallery-goldLight text-gallery-bg font-mono text-xs uppercase tracking-widest font-bold transition-all shadow-lg shadow-gallery-gold/15 flex items-center gap-2">
+              <i class="fa-solid fa-arrow-down text-[10px]"></i> Explore 6 Modules
+            </a>
+            <a href="#interactive" class="px-7 py-3.5 border border-gallery-gold/40 hover:border-gallery-gold text-gallery-text hover:text-white font-mono text-xs uppercase tracking-widest transition-all bg-gallery-card/50">
+              Interactive Studio
+            </a>
+          </div>
+
+          <div class="pt-8 border-t border-gallery-border/50 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-full bg-gallery-surface border border-gallery-border flex items-center justify-center text-gallery-gold text-xs shrink-0 mt-0.5">
+                <i class="fa-solid fa-book-open"></i>
+              </div>
+              <div>
+                <span class="block font-mono text-[10px] text-gallery-dim uppercase tracking-wider">[ CURATED FOR ]</span>
+                <span class="font-serif text-sm text-white">BSIT 2-2 Academic Repository</span>
+                <p class="text-[11px] text-gallery-muted font-mono"> Groups 1–6 </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-full bg-gallery-surface border border-gallery-border flex items-center justify-center text-gallery-gold text-xs shrink-0 mt-0.5">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <div>
+                <span class="block font-mono text-[10px] text-gallery-dim uppercase tracking-wider">[ SUBJECT CORE ]</span>
+                <span class="font-serif text-sm text-white">Reading Visual Arts (RVA)</span>
+                <p class="text-[11px] text-gallery-muted font-mono">Enriched Visual Editorial Layout</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="lg:col-span-5 relative">
+          
+          <div class="absolute -top-4 -right-2 z-20 bg-gallery-card/90 backdrop-blur-md border border-gallery-border p-4 rounded shadow-2xl text-center min-w-[110px]">
+            <div class="w-7 h-7 mx-auto mb-1 rounded-full bg-gallery-gold/10 border border-gallery-gold/30 flex items-center justify-center text-gallery-gold text-xs">
+              <i class="fa-solid fa-palette"></i>
+            </div>
+            <span class="block font-serif text-2xl font-bold text-white">06</span>
+            <span class="block font-mono text-[9px] text-gallery-muted uppercase">Core Modules</span>
+          </div>
+
+          <div class="absolute bottom-12 -left-6 z-20 bg-gallery-card/90 backdrop-blur-md border border-gallery-border p-4 rounded shadow-2xl text-center min-w-[120px]">
+            <span class="block font-serif text-2xl font-bold text-gallery-gold">100+</span>
+            <span class="block font-mono text-[9px] text-gallery-muted uppercase">Curated Visual Concepts</span>
+          </div>
+
+          <div class="relative aspect-[4/5] rounded-sm border border-gallery-border bg-gallery-card p-2 shadow-2xl overflow-hidden img-hover-zoom">
+            <img src="https://images.unsplash.com/photo-1564399580075-5dfe19c205f3?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Classical Visual Arts Showcase" class="w-full h-full object-cover filter contrast-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-gallery-bg via-transparent to-transparent opacity-85"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="font-mono text-[10px] text-gallery-gold uppercase tracking-widest block">[ EXHIBIT SPOTLIGHT ]</span>
+              <p class="font-serif text-lg text-white">From Prehistoric Caves to Avant-Garde Modernism</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="py-16 px-4 sm:px-6 lg:px-8 border-b border-gallery-border/40 bg-gallery-surface/30">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 border-b border-gallery-border pb-6">
+          <div>
+            <span class="font-mono text-xs uppercase text-gallery-gold tracking-widest block mb-2">[ CURATORIAL INDEX ]</span>
+            <h2 class="font-serif text-3xl sm:text-4xl text-white">Comprehensive Module Index</h2>
+          </div>
+          <p class="text-gallery-muted font-light max-w-md text-xs sm:text-sm leading-relaxed">
+            Detailed access to visual breakdowns and in-depth academic notes across all 6 modules.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <a href="#elements" class="group p-5 bg-gallery-card border border-gallery-border hover:border-gallery-gold/50 transition-all rounded-sm">
+            <div class="flex justify-between items-start mb-3">
+              <span class="font-mono text-xs text-gallery-gold font-bold">01</span>
+              <span class="font-mono text-[10px] uppercase text-gallery-dim px-2 py-0.5 border border-gallery-border">Group 4</span>
+            </div>
+            <h3 class="font-serif text-lg text-white group-hover:text-gallery-gold transition-colors mb-1">7 Elements of Art</h3>
+            <p class="text-gallery-muted text-xs font-light leading-relaxed">Line types, organic vs geometric shapes, 3D form, value chiaroscuro, color dimensions, tactile texture, & perspective space.</p>
+          </a>
+
+          <a href="#principles" class="group p-5 bg-gallery-card border border-gallery-border hover:border-gallery-gold/50 transition-all rounded-sm">
+            <div class="flex justify-between items-start mb-3">
+              <span class="font-mono text-xs text-gallery-gold font-bold">02</span>
+              <span class="font-mono text-[10px] uppercase text-gallery-dim px-2 py-0.5 border border-gallery-border">Group 5</span>
+            </div>
+            <h3 class="font-serif text-lg text-white group-hover:text-gallery-gold transition-colors mb-1">Principles of Composition</h3>
+            <p class="text-gallery-muted text-xs font-light leading-relaxed">Symmetrical & asymmetrical balance, dramatic contrast, focal subordination, kinetic rhythm, & golden proportion.</p>
+          </a>
+
+          <a href="#context" class="group p-5 bg-gallery-card border border-gallery-border hover:border-gallery-gold/50 transition-all rounded-sm">
+            <div class="flex justify-between items-start mb-3">
+              <span class="font-mono text-xs text-gallery-gold font-bold">03</span>
+              <span class="font-mono text-[10px] uppercase text-gallery-dim px-2 py-0.5 border border-gallery-border">Group 1</span>
+            </div>
+            <h3 class="font-serif text-lg text-white group-hover:text-gallery-gold transition-colors mb-1">Art and Its Context</h3>
+            <p class="text-gallery-muted text-xs font-light leading-relaxed">Historical narrative spanning Prehistoric rituals, Egyptian hieratic scale, Classical antiquity, Gothic light, & Renaissance humanism.</p>
+          </a>
+
+          <a href="#symbolism" class="group p-5 bg-gallery-card border border-gallery-border hover:border-gallery-gold/50 transition-all rounded-sm">
+            <div class="flex justify-between items-start mb-3">
+              <span class="font-mono text-xs text-gallery-gold font-bold">04</span>
+              <span class="font-mono text-[10px] uppercase text-gallery-dim px-2 py-0.5 border border-gallery-border">Group 2</span>
+            </div>
+            <h3 class="font-serif text-lg text-white group-hover:text-gallery-gold transition-colors mb-1">Symbolism & Iconography</h3>
+            <p class="text-gallery-muted text-xs font-light leading-relaxed">Erwin Panofsky's 3 analytical levels, Vanitas mortality allegories, and Philippine syncretic iconography (Bulul, Okir, Luna).</p>
+          </a>
+
+          <a href="#movements" class="group p-5 bg-gallery-card border border-gallery-border hover:border-gallery-gold/50 transition-all rounded-sm">
+            <div class="flex justify-between items-start mb-3">
+              <span class="font-mono text-xs text-gallery-gold font-bold">05</span>
+              <span class="font-mono text-[10px] uppercase text-gallery-dim px-2 py-0.5 border border-gallery-border">Group 3</span>
+            </div>
+            <h3 class="font-serif text-lg text-white group-hover:text-gallery-gold transition-colors mb-1">Historical Art Movements</h3>
+            <p class="text-gallery-muted text-xs font-light leading-relaxed">High Renaissance balance, Baroque tenebrism, Rococo pastel curves, Neoclassical stoicism, and Romantic sublime emotion.</p>
+          </a>
+
+          <a href="#modern" class="group p-5 bg-gallery-card border border-gallery-border hover:border-gallery-gold/50 transition-all rounded-sm">
+            <div class="flex justify-between items-start mb-3">
+              <span class="font-mono text-xs text-gallery-gold font-bold">06</span>
+              <span class="font-mono text-[10px] uppercase text-gallery-dim px-2 py-0.5 border border-gallery-border">Group 6</span>
+            </div>
+            <h3 class="font-serif text-lg text-white group-hover:text-gallery-gold transition-colors mb-1">Modern Art Revolution</h3>
+            <p class="text-gallery-muted text-xs font-light leading-relaxed">Shattering 5 Salon rules: Impressionism plein-air, Fauvism color, Cubist perspectives, Dada readymades, & pure Abstraction.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="elements" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12 border-b border-gallery-border/40">
+      
+      <div class="flex flex-col md:flex-row items-start md:items-end justify-between border-b border-gallery-border pb-8 gap-4">
+        <div>
+          <span class="font-mono text-xs text-gallery-gold font-bold uppercase tracking-widest">[ GROUP 4 REPORT ]</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-white mt-1">The 7 Elements of Art</h2>
+        </div>
+        <p class="text-gallery-muted font-light text-xs sm:text-sm max-w-md">
+          The fundamental building blocks of visual literacy: Line, Shape, Form, Value, Color, Texture, and Space.
+        </p>
+      </div>
+
+      <div class="bg-gallery-card border border-gallery-border p-6 rounded-sm space-y-3">
+        <h3 class="font-serif text-xl text-white">Visual Grammar of Art</h3>
+        <p class="text-gallery-muted text-sm leading-relaxed font-light">
+          Visual artists manipulate seven fundamental physical and perceptual elements to compose imagery. Every masterpiece—from classical oil paintings to modern digital compositions—relies on these core components to structure form, direct light, establish spatial depth, and convey emotion.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <div class="bg-gallery-card border border-gallery-border rounded-sm overflow-hidden flex flex-col hover:border-gallery-gold/50 transition-all">
+          <div class="relative aspect-[4/3] img-hover-zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCJA-5V2SC9Et9KFcJG-TncSXgkuj_s7hXywq78worCA&s=10" alt="Line Element Art" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 bg-black/80 font-mono text-[10px] text-gallery-gold px-2 py-1 rounded border border-gallery-border">[ ELEMENT 01 ]</span>
+          </div>
+          <div class="p-6 flex-grow space-y-3">
+            <h3 class="font-serif text-xl text-white">1. Line (Vector & Dynamics)</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+              A line is a continuous mark made by a moving point. It defines structural boundaries, directs ocular paths, and carries intrinsic emotional energy.
+            </p>
+            <div class="pt-3 border-t border-gallery-border/50 text-[11px] font-mono text-gallery-gold space-y-1.5">
+              <div>• <strong>Actual Lines:</strong> Physical outlines and visible contours.</div>
+              <div>• <strong>Implied Lines:</strong> Eyelines between figures or pointing gestures.</div>
+              <div>• <strong>Psychic Lines:</strong> Emotional vectors created by spatial tension.</div>
+              <div>• <strong>Directional:</strong> Vertical (dignity), Horizontal (calm), Diagonal (action).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gallery-card border border-gallery-border rounded-sm overflow-hidden flex flex-col hover:border-gallery-gold/50 transition-all">
+          <div class="relative aspect-[4/3] img-hover-zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMkRw6gRvry1FkpxJUKwAYDlbKY89nsloq69CPBR4cJA&s=10" alt="Shape Element Art" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 bg-black/80 font-mono text-[10px] text-gallery-gold px-2 py-1 rounded border border-gallery-border">[ ELEMENT 02 ]</span>
+          </div>
+          <div class="p-6 flex-grow space-y-3">
+            <h3 class="font-serif text-xl text-white">2. Shape (2D Enclosure)</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+              A two-dimensional area enclosed by lines, colors, or contrasting textures. Shapes possess height and width without physical depth.
+            </p>
+            <div class="pt-3 border-t border-gallery-border/50 text-[11px] font-mono text-gallery-gold space-y-1.5">
+              <div>• <strong>Geometric Shapes:</strong> Circles, squares, triangles with mathematical precision.</div>
+              <div>• <strong>Organic Shapes:</strong> Free-form, biomorphic contours found in natural life.</div>
+              <div>• <strong>Positive Shapes:</strong> The primary subject matter elements.</div>
+              <div>• <strong>Negative Shapes:</strong> The surrounding background spaces.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gallery-card border border-gallery-border rounded-sm overflow-hidden flex flex-col hover:border-gallery-gold/50 transition-all">
+          <div class="relative aspect-[4/3] img-hover-zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoNp64u2EekAa2jIYz8CMzglKqRA1QLOMizb9AaTaaiQ&s=10" alt="Form Element Art" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 bg-black/80 font-mono text-[10px] text-gallery-gold px-2 py-1 rounded border border-gallery-border">[ ELEMENT 03 ]</span>
+          </div>
+          <div class="p-6 flex-grow space-y-3">
+            <h3 class="font-serif text-xl text-white">3. Form (3D Mass & Volume)</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+              Form implies three-dimensional volumetric depth (length, width, and height). It creates physical mass or the convincing illusion of 3D objects.
+            </p>
+            <div class="pt-3 border-t border-gallery-border/50 text-[11px] font-mono text-gallery-gold space-y-1.5">
+              <div>• <strong>Actual Form:</strong> Physical 3D sculptures, monuments, & architecture.</div>
+              <div>• <strong>Implied Form:</strong> Simulated 3D volume on 2D surfaces via shading.</div>
+              <div>• <strong>Volumetric Mass:</strong> Weight, density, and tangible presence of figures.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gallery-card border border-gallery-border rounded-sm overflow-hidden flex flex-col hover:border-gallery-gold/50 transition-all">
+          <div class="relative aspect-[4/3] img-hover-zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXknzCVMXF4nu6gKUcC5Q19zYdw-0G9BfiCyffl6ea2g&s=10" alt="Value Element Art" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 bg-black/80 font-mono text-[10px] text-gallery-gold px-2 py-1 rounded border border-gallery-border">[ ELEMENT 04 ]</span>
+          </div>
+          <div class="p-6 flex-grow space-y-3">
+            <h3 class="font-serif text-xl text-white">4. Value (Tonal Scale & Chiaroscuro)</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+              Value describes the relative lightness or darkness of a surface or hue. It establishes mood, defines light sources, and creates dramatic focus.
+            </p>
+            <div class="pt-3 border-t border-gallery-border/50 text-[11px] font-mono text-gallery-gold space-y-1.5">
+              <div>• <strong>High-Key Value:</strong> Predominantly light tones expressing optimism.</div>
+              <div>• <strong>Low-Key Value:</strong> Dark tones evoking drama, secrecy, & danger.</div>
+              <div>• <strong>Chiaroscuro:</strong> High contrast light-to-shadow modeling techniques.</div>
+              <div>• <strong>Tonal Scale:</strong> The continuum from pure white to deep black.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gallery-card border border-gallery-border rounded-sm overflow-hidden flex flex-col hover:border-gallery-gold/50 transition-all">
+          <div class="relative aspect-[4/3] img-hover-zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3hR8ZMpYpYqv1tpaMpC7iAAqXDYUhIb7Rw3yUSIVXbg&s=10" alt="Color Element Art" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 bg-black/80 font-mono text-[10px] text-gallery-gold px-2 py-1 rounded border border-gallery-border">[ ELEMENT 05 ]</span>
+          </div>
+          <div class="p-6 flex-grow space-y-3">
+            <h3 class="font-serif text-xl text-white">5. Color (Hue, Saturation & Temperature)</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+              Color is produced when light striking an object is reflected back to the eye. It is characterized by three distinct perceptual dimensions.
+            </p>
+            <div class="pt-3 border-t border-gallery-border/50 text-[11px] font-mono text-gallery-gold space-y-1.5">
+              <div>• <strong>Hue:</strong> The distinct spectral name of a color (Red, Blue).</div>
+              <div>• <strong>Saturation (Chroma):</strong> Purity or intensity of color.</div>
+              <div>• <strong>Temperature:</strong> Warm (reds/yellows) vs Cool (blues/greens).</div>
+              <div>• <strong>Harmonies:</strong> Complementary, Analogous, & Triadic palettes.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gallery-card border border-gallery-border rounded-sm overflow-hidden flex flex-col hover:border-gallery-gold/50 transition-all">
+          <div class="relative aspect-[4/3] img-hover-zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHu02-O6wgV0FalGW6sk_eZpDdxrR2jnlrO7a-gv_Lnw&s=10" alt="Texture Element Art" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 bg-black/80 font-mono text-[10px] text-gallery-gold px-2 py-1 rounded border border-gallery-border">[ ELEMENT 06 ]</span>
+          </div>
+          <div class="p-6 flex-grow space-y-3">
+            <h3 class="font-serif text-xl text-white">6. Texture (Tactile vs Visual Implied)</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+              Texture refers to the physical surface quality of an artwork—how it actually feels when touched or how it is visually rendered to look.
+            </p>
+            <div class="pt-3 border-t border-gallery-border/50 text-[11px] font-mono text-gallery-gold space-y-1.5">
+              <div>• <strong>Tactile (Actual):</strong> Physical paint impasto, wood grain, or stone.</div>
+              <div>• <strong>Visual (Implied):</strong> Illusion of soft velvet, silk, or marble on smooth canvas.</div>
+              <div>• <strong>Subversive Texture:</strong> Unexpected texture contradicting subject nature.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gallery-card border border-gallery-border rounded-sm overflow-hidden flex flex-col hover:border-gallery-gold/50 transition-all md:col-span-2 lg:col-span-1">
+          <div class="relative aspect-[4/3] img-hover-zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyexazyB7NKbKZEgesxBLn7I0xiL9oaMFj69KM3GqVNw&s=10" alt="Space Element Art" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 bg-black/80 font-mono text-[10px] text-gallery-gold px-2 py-1 rounded border border-gallery-border">[ ELEMENT 07 ]</span>
+          </div>
+          <div class="p-6 flex-grow space-y-3">
+            <h3 class="font-serif text-xl text-white">7. Space (Depth & Perspective)</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+              Space defines distances or areas around, between, and within components. It creates the illusion of depth across two-dimensional planes.
+            </p>
+            <div class="pt-3 border-t border-gallery-border/50 text-[11px] font-mono text-gallery-gold space-y-1.5">
+              <div>• <strong>Linear Perspective:</strong> 1-point and 2-point horizon vanishing lines.</div>
+              <div>• <strong>Atmospheric Perspective:</strong> Bluing and blurring of distant backgrounds.</div>
+              <div>• <strong>Spatial Planes:</strong> Foreground, Middleground, and Background.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flex justify-center pt-4">
+        <button onclick="openModal('elements-modal')" class="px-8 py-3.5 bg-gallery-card hover:bg-gallery-cardHover border border-gallery-border hover:border-gallery-gold text-xs font-mono uppercase tracking-widest text-gallery-gold transition-all flex items-center gap-2 shadow-lg">
+          <i class="fa-solid fa-book-open text-[10px]"></i> Open Extended Color Theory & Masterpiece Inspector
+        </button>
+      </div>
+
+    </section>
+
+    <section id="principles" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12 border-b border-gallery-border/40">
+      
+      <div class="flex flex-col md:flex-row items-start md:items-end justify-between border-b border-gallery-border pb-8 gap-4">
+        <div>
+          <span class="font-mono text-xs text-gallery-gold font-bold uppercase tracking-widest">[ GROUP 5 REPORT ]</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-white mt-1">The 8 Principles of Art</h2>
+        </div>
+        <p class="text-gallery-muted font-light text-xs sm:text-sm max-w-md">
+          How artists organize elements to command visual weight, rhythm, focus, scale, and visual harmony.
+        </p>
+      </div>
+
+      <div class="bg-gallery-card border border-gallery-border p-6 rounded-sm space-y-3">
+        <h3 class="font-serif text-xl text-white">Organizing Visual Syntax</h3>
+        <p class="text-gallery-muted text-sm leading-relaxed font-light">
+          While elements are the raw ingredients, principles are the compositional guidelines that govern their assembly. Artists orchestrate balance, contrast, hierarchy, and mathematical proportions to direct ocular motion across the canvas.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <div class="bg-gallery-card border border-gallery-border rounded-sm overflow-hidden flex flex-col hover:border-gallery-gold/50 transition-all">
+          <div class="relative aspect-[4/3] img-hover-zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQT1dPhSZl0mz7E9jXD-wzQhImf4yyDxx_ThixF3R_8Qw&s=10" alt="Balance Principle Art" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 bg-black/80 font-mono text-[10px] text-gallery-gold px-2 py-1 rounded border border-gallery-border">[ PRINCIPLE 01 ]</span>
+          </div>
+          <div class="p-6 flex-grow space-y-3">
+            <h3 class="font-serif text-xl text-white">1. Balance (Visual Weight Distribution)</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+              The distribution of visual weight in a work of art to create a sense of stability or equilibrium.
+            </p>
+            <div class="pt-3 border-t border-gallery-border/50 text-[11px] font-mono text-gallery-gold space-y-1.5">
+              <div>• <strong>Symmetrical:</strong> Mirrored formal equilibrium.</div>
+              <div>• <strong>Asymmetrical:</strong> Counterbalancing contrasting elements.</div>
+              <div>• <strong>Radial:</strong> Elements radiating from a central axis.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gallery-card border border-gallery-border rounded-sm overflow-hidden flex flex-col hover:border-gallery-gold/50 transition-all">
+          <div class="relative aspect-[4/3] img-hover-zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgkpo0CzrZfbc0N4cSkHB1E67ub4NLCnJ4nU3KLyDcdQ&s=10" alt="Emphasis Principle Art" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 bg-black/80 font-mono text-[10px] text-gallery-gold px-2 py-1 rounded border border-gallery-border">[ PRINCIPLE 02 ]</span>
+          </div>
+          <div class="p-6 flex-grow space-y-3">
+            <h3 class="font-serif text-xl text-white">2. Emphasis (Focal Point)</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+               The part of the artwork that catches and holds the viewer's attention, created through contrast, size, color, or placement.
+            </p>
+            <div class="pt-3 border-t border-gallery-border/50 text-[11px] font-mono text-gallery-gold space-y-1.5">
+              <div>• <strong>Emphasis:</strong> When an artist creates an area of the composition that is visually dominant and commands visual attention.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gallery-card border border-gallery-border rounded-sm overflow-hidden flex flex-col hover:border-gallery-gold/50 transition-all">
+          <div class="relative aspect-[4/3] img-hover-zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR64KaOxQNMGfpM_IYzuwUxBNsIz0wIYb3_fB5K_KqDEg&s=10" alt="Movement Principle Art" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 bg-black/80 font-mono text-[10px] text-gallery-gold px-2 py-1 rounded border border-gallery-border">[ PRINCIPLE 03 ]</span>
+          </div>
+          <div class="p-6 flex-grow space-y-3">
+            <h3 class="font-serif text-xl text-white">3. Movement</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+               The path the viewer's eye takes through the artwork, often directed by lines, shapes, or repeating elements.
+            </p>
+            <div class="pt-3 border-t border-gallery-border/50 text-[11px] font-mono text-gallery-gold space-y-1.5">
+              <div>• <strong>Movement:</strong> Created by diagonal or curvy lines, implied contours, spatial repetition, or energetic mark-making.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gallery-card border border-gallery-border rounded-sm overflow-hidden flex flex-col hover:border-gallery-gold/50 transition-all">
+          <div class="relative aspect-[4/3] img-hover-zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTimSc3IPD8R9LxiXNV6yqXDx6J6x7jAXx_ecmq33XidQ&s=10" alt="Rhythm Principle Art" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 bg-black/80 font-mono text-[10px] text-gallery-gold px-2 py-1 rounded border border-gallery-border">[ PRINCIPLE 04 ]</span>
+          </div>
+          <div class="p-6 flex-grow space-y-3">
+            <h3 class="font-serif text-xl text-white">4. Rhythm and Pattern</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+               The visual tempo created by repeating elements. Pattern is predictable repetition, while rhythm is fluid or dynamic.
+            </p>
+            <div class="pt-3 border-t border-gallery-border/50 text-[11px] font-mono text-gallery-gold space-y-1.5">
+              <div>• <strong>Rhythm:</strong> Movement created by repeating elements with variations in spacing or scale.</div>
+              <div>• <strong>Pattern:</strong> A recurring, predictable combination of lines, shapes, or colors.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gallery-card border border-gallery-border rounded-sm overflow-hidden flex flex-col hover:border-gallery-gold/50 transition-all">
+          <div class="relative aspect-[4/3] img-hover-zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0Ga6WAHBVudGZXluMPdY1pMb0DxJZGVF-iVhI1-txZA&s=10" alt="Unity Principle Art" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 bg-black/80 font-mono text-[10px] text-gallery-gold px-2 py-1 rounded border border-gallery-border">[ PRINCIPLE 05 ]</span>
+          </div>
+          <div class="p-6 flex-grow space-y-3">
+            <h3 class="font-serif text-xl text-white">5. Unity and Harmony</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+              Unity is the feeling of wholeness where all parts cohere. Harmony brings together related elements to accent similarity.
+            </p>
+            <div class="pt-3 border-t border-gallery-border/50 text-[11px] font-mono text-gallery-gold space-y-1.5">
+              <div>• <strong>Unity:</strong> The overall sense of oneness or completeness in an artwork.</div>
+              <div>• <strong>Harmony:</strong> The pleasing combination and arrangement of related visual components.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gallery-card border border-gallery-border rounded-sm overflow-hidden flex flex-col hover:border-gallery-gold/50 transition-all">
+          <div class="relative aspect-[4/3] img-hover-zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgGkmuIrj-sshS8Z5XLjMOlPoy7K4cq83ykpJdU_TkFQ&s=10" alt="Variety Principle Art" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 bg-black/80 font-mono text-[10px] text-gallery-gold px-2 py-1 rounded border border-gallery-border">[ PRINCIPLE 06 ]</span>
+          </div>
+          <div class="p-6 flex-grow space-y-3">
+            <h3 class="font-serif text-xl text-white">6. Variety</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+               The use of diverse elements (varying shapes, sizes, or colors) to add visual interest and prevent visual monotony.
+            </p>
+            <div class="pt-3 border-t border-gallery-border/50 text-[11px] font-mono text-gallery-gold space-y-1.5">
+              <div>• <strong>Lines & Shapes:</strong> Mixing straight/curved vectors and geometric/organic forms.</div>
+              <div>• <strong>Color & Texture:</strong> Combining contrasting hues, value shifts, and smooth/rough textures.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gallery-card border border-gallery-border rounded-sm overflow-hidden flex flex-col hover:border-gallery-gold/50 transition-all">
+          <div class="relative aspect-[4/3] img-hover-zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlAcnPuHiW-_-Kx9C_4tJZ0EY4VvIXGfd_VRj2ccrrMQ&s=10" alt="Proportion Principle Art" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 bg-black/80 font-mono text-[10px] text-gallery-gold px-2 py-1 rounded border border-gallery-border">[ PRINCIPLE 07 ]</span>
+          </div>
+          <div class="p-6 flex-grow space-y-3">
+            <h3 class="font-serif text-xl text-white">7. Proportion and Scale</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+               The size relationship of one part to another (proportion), or the overall size of an object relative to a standard (scale).
+            </p>
+            <div class="pt-3 border-t border-gallery-border/50 text-[11px] font-mono text-gallery-gold space-y-1.5">
+              <div>• <strong>Proportion:</strong> The relative size of parts within a single object or entity.</div>
+              <div>• <strong>Scale:</strong> The size of an entire object compared to standard norms or human scale.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gallery-card border border-gallery-border rounded-sm overflow-hidden flex flex-col hover:border-gallery-gold/50 transition-all">
+          <div class="relative aspect-[4/3] img-hover-zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFarJyMAm7uAWLX-fJ-irrVC17HdANGTXGm5DWPEFsWg&s=10" alt="Contrast Principle Art" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 bg-black/80 font-mono text-[10px] text-gallery-gold px-2 py-1 rounded border border-gallery-border">[ PRINCIPLE 08 ]</span>
+          </div>
+          <div class="p-6 flex-grow space-y-3">
+            <h3 class="font-serif text-xl text-white">8. Contrast</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+              The arrangement of opposite elements (such as light vs dark, rough vs smooth) to create visual drama and tension.
+            </p>
+            <div class="pt-3 border-t border-gallery-border/50 text-[11px] font-mono text-gallery-gold space-y-1.5">
+              <div>• <strong>Contrast:</strong> Juxtaposition of opposing values, colors, or textures for visual excitation.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-4 border-t border-gallery-border space-y-3">
+        <span class="font-mono text-xs uppercase text-gallery-gold tracking-widest block">[ KNOWLEDGE CHECK ]</span>
+        
+        <details class="group bg-gallery-card border border-gallery-border p-4 transition-colors">
+          <summary class="flex justify-between items-center cursor-pointer font-serif text-sm text-white select-none">
+            <span>What is the key difference between Symmetrical and Asymmetrical Balance?</span>
+            <span class="accordion-icon font-mono text-gallery-gold text-xs transition-transform duration-300">▼</span>
+          </summary>
+          <p class="mt-3 pt-3 border-t border-gallery-border text-xs text-gallery-gold font-mono leading-relaxed">
+            Answer: Symmetrical balance mirrors identical visual weight across a central axis, while asymmetrical balance uses contrasting elements (e.g., one large dark shape counterbalanced by multiple smaller light shapes) to achieve equilibrium.
+          </p>
+        </details>
+      </div>
+
+    </section>
+
+    <section id="context" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12 border-b border-gallery-border/40">
+      
+      <div class="flex flex-col md:flex-row items-start md:items-end justify-between border-b border-gallery-border pb-8 gap-4">
+        <div>
+          <span class="font-mono text-xs text-gallery-gold font-bold uppercase tracking-widest">[ GROUP 1 REPORT ]</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-white mt-1">Art and Its Context</h2>
+        </div>
+        <p class="text-gallery-muted font-light text-xs sm:text-sm max-w-md">
+          A deep chronological narrative tracking visual art from prehistoric ritual caves to Renaissance humanism.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <div class="lg:col-span-5 space-y-4">
+          <div class="relative aspect-[4/5] bg-gallery-card border border-gallery-border rounded-sm overflow-hidden img-hover-zoom">
+            <img src="https://understandingrome.wordpress.com/wp-content/uploads/2013/02/barberini-ceiling.jpg" alt="Renaissance Creation Study" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-gallery-bg via-transparent to-transparent opacity-80"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="font-mono text-[10px] text-gallery-gold uppercase tracking-widest block">[ EXHIBIT 03 · HISTORICAL MILESTONE ]</span>
+              <p class="font-serif text-lg text-white">Sistine Chapel Ceiling & High Renaissance Humanism</p>
+            </div>
+          </div>
+          <button onclick="openModal('context-modal')" class="w-full py-3 bg-gallery-card hover:bg-gallery-cardHover border border-gallery-border hover:border-gallery-gold text-xs font-mono uppercase tracking-widest text-gallery-gold transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-scroll text-[10px]"></i> Inspect Medieval Symbols & Architectural Catalog
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 space-y-8">
+          <h3 class="font-serif text-2xl text-white">Chronological Historical Evolution</h3>
+
+          <div class="relative pl-6 border-l border-gallery-gold/40 space-y-8 py-2">
+            
+            <div class="relative">
+              <div class="absolute -left-[31px] top-1.5 w-2.5 h-2.5 rounded-full bg-gallery-gold"></div>
+              <span class="font-mono text-xs text-gallery-gold block mb-1">c. 40,000–3,000 BCE</span>
+              <h4 class="font-serif text-white text-lg">1. Prehistoric Era (Shamanic Ritual & Survival)</h4>
+              
+              <div class="my-3">
+                <button onclick="toggleSubtopicImage('context-img-1', this)" class="px-3 py-1.5 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[11px] font-mono rounded flex items-center gap-2 transition-all">
+                  <i class="fa-solid fa-image text-[10px]"></i> Show Artwork Image
+                </button>
+                <div id="context-img-1" class="hidden mt-3 relative aspect-[4/3] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNdaLjEDllaTn_vbkBCtf2OUzBF3x4IOC6eSE4ptJw7A&s=10" alt="Prehistoric Cave Art" class="w-full h-full object-cover">
+                </div>
+              </div>
+
+              <p class="text-xs text-gallery-muted font-light mt-1 leading-relaxed">
+                Earliest human artistic expressions: Lascaux cave murals (bison and hand stencils made from charcoal/ochre pigments) and fertility statuettes like the <em>Venus of Willendorf</em>. Art served shamanic hunting rituals, spiritual invocation, and survival magic rather than decorative aesthetic display.
+              </p>
+            </div>
+
+            <div class="relative">
+              <div class="absolute -left-[31px] top-1.5 w-2.5 h-2.5 rounded-full bg-gallery-gold"></div>
+              <span class="font-mono text-xs text-gallery-gold block mb-1">c. 3,100–332 BCE</span>
+              <h4 class="font-serif text-white text-lg">2. Ancient Civilizations (Hieratic Divine Order)</h4>
+              
+              <div class="my-3">
+                <button onclick="toggleSubtopicImage('context-img-2', this)" class="px-3 py-1.5 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[11px] font-mono rounded flex items-center gap-2 transition-all">
+                  <i class="fa-solid fa-image text-[10px]"></i> Show Artwork Image
+                </button>
+                <div id="context-img-2" class="hidden mt-3 relative aspect-[4/3] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvUR4SVQ0RRmk5vQWbjEMdZnVndDIKWK-vB1rIeD9hxQ&s=10" alt="Ancient Egyptian Art" class="w-full h-full object-cover">
+                </div>
+              </div>
+
+              <p class="text-xs text-gallery-muted font-light mt-1 leading-relaxed">
+                Egyptian tomb paintings used <strong>Hieratic Scale</strong> (pharaohs rendered significantly larger than servants) and composite profile viewpoints to project eternal divine order. Mesopotamian civilizations built monumental terraced brick ziggurats and votive statues.
+              </p>
+            </div>
+
+            <div class="relative">
+              <div class="absolute -left-[31px] top-1.5 w-2.5 h-2.5 rounded-full bg-gallery-gold"></div>
+              <span class="font-mono text-xs text-gallery-gold block mb-1">800 BCE – 476 CE</span>
+              <h4 class="font-serif text-white text-lg">3. Classical Antiquity (Greek Idealism & Roman Realism)</h4>
+              
+              <div class="my-3">
+                <button onclick="toggleSubtopicImage('context-img-3', this)" class="px-3 py-1.5 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[11px] font-mono rounded flex items-center gap-2 transition-all">
+                  <i class="fa-solid fa-image text-[10px]"></i> Show Artwork Image
+                </button>
+                <div id="context-img-3" class="hidden mt-3 relative aspect-[4/3] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRl11MNnlU0uAGOHyWAJUqq0JtPg-uJXfX4U7luzM3u2Q&s=10" alt="Classical Greek Sculpture" class="w-full h-full object-cover">
+                </div>
+              </div>
+
+              <p class="text-xs text-gallery-muted font-light mt-1 leading-relaxed">
+                <strong>Greek Idealism:</strong> Pioneered athletic anatomical realism, <em>contrapposto</em> weight stance, and golden proportion architecture (The Parthenon). <br>
+                <strong>Roman Realism:</strong> Engineering marvels (Pantheon coffered dome & oculus), arches, and civic portraiture reflecting individual authority.
+              </p>
+            </div>
+
+            <div class="relative">
+              <div class="absolute -left-[31px] top-1.5 w-2.5 h-2.5 rounded-full bg-gallery-gold"></div>
+              <span class="font-mono text-xs text-gallery-gold block mb-1">5th – 15th Century</span>
+              <h4 class="font-serif text-white text-lg">4. Medieval Period (Byzantine Gold & Gothic Light)</h4>
+              
+              <div class="my-3">
+                <button onclick="toggleSubtopicImage('context-img-4', this)" class="px-3 py-1.5 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[11px] font-mono rounded flex items-center gap-2 transition-all">
+                  <i class="fa-solid fa-image text-[10px]"></i> Show Artwork Image
+                </button>
+                <div id="context-img-4" class="hidden mt-3 relative aspect-[4/3] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUs464MBSmm0YVxypM1RqIHpFnqBN3HwzIc_KQa6_9gQ&s=10" alt="Medieval Byzantine Mosaic" class="w-full h-full object-cover">
+                </div>
+              </div>
+
+              <p class="text-xs text-gallery-muted font-light mt-1 leading-relaxed">
+                Art shifted from naturalism to heavenly symbolism. Byzantine gold-leaf icons portrayed static, ethereal figures. Gothic cathedrals used soaring pointed arches, flying buttresses, and stained glass windows to bathe worshippers in "divine light" (Lux Nova).
+              </p>
+            </div>
+
+            <div class="relative">
+              <div class="absolute -left-[31px] top-1.5 w-2.5 h-2.5 rounded-full bg-gallery-gold"></div>
+              <span class="font-mono text-xs text-gallery-gold block mb-1">14th – 16th Century</span>
+              <h4 class="font-serif text-white text-lg">5. The Renaissance (Humanism & Mathematical Perspective)</h4>
+              
+              <div class="my-3">
+                <button onclick="toggleSubtopicImage('context-img-5', this)" class="px-3 py-1.5 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[11px] font-mono rounded flex items-center gap-2 transition-all">
+                  <i class="fa-solid fa-image text-[10px]"></i> Show Artwork Image
+                </button>
+                <div id="context-img-5" class="hidden mt-3 relative aspect-[4/3] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+                  <img src="https://www.worldhistory.org/img/r/p/500x600/272.jpg?v=1789664725" alt="Renaissance Masterpiece" class="w-full h-full object-cover">
+                </div>
+              </div>
+
+              <p class="text-xs text-gallery-muted font-light mt-1 leading-relaxed">
+                Rebirth of classical learning centered on <strong>Humanism</strong>. Brunelleschi formulated mathematical 1-point linear perspective; Leonardo da Vinci perfected <em>sfumato</em> atmospheric haze; Michelangelo mastered sculptural anatomy; Jan van Eyck revolutionized oil glazing.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="pt-4 border-t border-gallery-border space-y-3">
+            <span class="font-mono text-xs uppercase text-gallery-gold tracking-widest block">[ KNOWLEDGE CHECK ]</span>
+            
+            <details class="group bg-gallery-card border border-gallery-border p-4 transition-colors">
+              <summary class="flex justify-between items-center cursor-pointer font-serif text-sm text-white select-none">
+                <span>What is "Hieratic Scale" in Egyptian and Ancient Art?</span>
+                <span class="accordion-icon font-mono text-gallery-gold text-xs transition-transform duration-300">▼</span>
+              </summary>
+              <p class="mt-3 pt-3 border-t border-gallery-border text-xs text-gallery-gold font-mono leading-relaxed">
+                Answer: Hieratic Scale is an artistic convention where the importance or divine status of a figure is indicated by depicting them physically larger than surrounding figures (e.g., Pharaohs depicted twice the size of soldiers).
+              </p>
+            </details>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section id="symbolism" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12 border-b border-gallery-border/40">
+      
+      <div class="flex flex-col md:flex-row items-start md:items-end justify-between border-b border-gallery-border pb-8 gap-4">
+        <div>
+          <span class="font-mono text-xs text-gallery-gold font-bold uppercase tracking-widest">[ GROUP 2 REPORT ]</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-white mt-1">Symbolism & Iconography</h2>
+        </div>
+        <p class="text-gallery-muted font-light text-xs sm:text-sm max-w-md">
+          Decoding visual codes: Erwin Panofsky's methodology, Vanitas mortality allegories, and Philippine syncretic iconography.
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        <h3 class="font-serif text-2xl text-white">Erwin Panofsky's 3 Levels of Iconographical Analysis</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <div class="p-6 bg-gallery-card border border-gallery-border space-y-3 border-t-2 border-t-gallery-gold flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[10px] text-gallery-gold uppercase tracking-widest block">[ LEVEL 1 · PRIMARY ]</span>
+              <h4 class="font-serif text-lg text-white">Pre-iconographical Description</h4>
+              <p class="text-xs text-gallery-muted font-light leading-relaxed my-2">
+                Pure factual observation of basic visual forms: line, color, shapes, figures, and gestures without applying cultural interpretation (e.g., observing a man seated at a table surrounded by 12 companions).
+              </p>
+            </div>
+            <div>
+              <button onclick="toggleSubtopicImage('pano-img-1', this)" class="px-3 py-1.5 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[11px] font-mono rounded flex items-center gap-2 transition-all w-full justify-center my-2">
+                <i class="fa-solid fa-image text-[10px]"></i> Show Artwork Image
+              </button>
+              <div id="pano-img-1" class="hidden mt-2 relative aspect-[4/3] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_f0SfEu-6akS4bOwqU62a1hhFsQqCBp-mYY0gz8gfrQ&s=10" alt="Pre-iconographical visual forms" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 bg-gallery-card border border-gallery-border space-y-3 border-t-2 border-t-gallery-gold flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[10px] text-gallery-gold uppercase tracking-widest block">[ LEVEL 2 · SECONDARY ]</span>
+              <h4 class="font-serif text-lg text-white">Iconographical Analysis</h4>
+              <p class="text-xs text-gallery-muted font-light leading-relaxed my-2">
+                Connecting visual motifs to specific cultural concepts, allegories, and literary stories (e.g., recognizing the 13 men as Jesus Christ and His Twelve Apostles at the Last Supper).
+              </p>
+            </div>
+            <div>
+              <button onclick="toggleSubtopicImage('pano-img-2', this)" class="px-3 py-1.5 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[11px] font-mono rounded flex items-center gap-2 transition-all w-full justify-center my-2">
+                <i class="fa-solid fa-image text-[10px]"></i> Show Artwork Image
+              </button>
+              <div id="pano-img-2" class="hidden mt-2 relative aspect-[4/3] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg/250px-Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" alt="Iconographical motifs" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 bg-gallery-card border border-gallery-border space-y-3 border-t-2 border-t-gallery-gold flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[10px] text-gallery-gold uppercase tracking-widest block">[ LEVEL 3 · INTRINSIC ]</span>
+              <h4 class="font-serif text-lg text-white">Iconological Interpretation</h4>
+              <p class="text-xs text-gallery-muted font-light leading-relaxed my-2">
+                Uncovering underlying cultural, philosophical, religious, or political worldviews of the era—revealing what the artwork subconsciously discloses about society.
+              </p>
+            </div>
+            <div>
+              <button onclick="toggleSubtopicImage('pano-img-3', this)" class="px-3 py-1.5 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[11px] font-mono rounded flex items-center gap-2 transition-all w-full justify-center my-2">
+                <i class="fa-solid fa-image text-[10px]"></i> Show Artwork Image
+              </button>
+              <div id="pano-img-3" class="hidden mt-2 relative aspect-[4/3] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_bmN-qZFAdraUdhmBaL5r2gIacbQdNCzJfS52QW4V9w&s=10" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pt-6">
+        
+        <div class="lg:col-span-6 space-y-6">
+          <div class="p-6 bg-gallery-card border border-gallery-border rounded-sm space-y-4">
+            <span class="font-mono text-xs text-gallery-gold uppercase tracking-widest block">[ VISUAL ALLEGORY · VANITAS & MEMENTO MORI ]</span>
+            <h3 class="font-serif text-2xl text-white">Vanitas Still Life Symbolism</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+              Popularized in 17th-century Dutch painting, <em>Vanitas</em> compositions use symbolic objects to remind viewers of the transience of earthly pleasures and the certainty of death.
+            </p>
+
+            <div class="my-2">
+              <button onclick="toggleSubtopicImage('sym-img-vanitas', this)" class="px-3 py-1.5 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[11px] font-mono rounded flex items-center gap-2 transition-all">
+                <i class="fa-solid fa-image text-[10px]"></i> Show Vanitas Artwork Image
+              </button>
+              <div id="sym-img-vanitas" class="hidden mt-3 relative aspect-[4/3] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZRvx8TEtVJY25xoIJI6icWmjrH41Sp38aOzxsF0TNJg&s=10" alt="Vanitas Still Life Symbolism" class="w-full h-full object-cover">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs font-mono text-gallery-muted pt-2">
+              <div class="p-3 bg-gallery-surface border border-gallery-border">
+                <span class="text-gallery-gold block">Skull:</span> Inevitability of mortality
+              </div>
+              <div class="p-3 bg-gallery-surface border border-gallery-border">
+                <span class="text-gallery-gold block">Hourglass / Clock:</span> Fleeting passage of time
+              </div>
+              <div class="p-3 bg-gallery-surface border border-gallery-border">
+                <span class="text-gallery-gold block">Extinguished Candle:</span> Extinction of earthly life
+              </div>
+              <div class="p-3 bg-gallery-surface border border-gallery-border">
+                <span class="text-gallery-gold block">Rotting Fruit:</span> Natural decay & transience
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <div class="p-6 bg-gallery-card border border-gallery-border rounded-sm space-y-4">
+            <span class="font-mono text-xs text-gallery-gold uppercase tracking-widest block">[ LOCAL CULTURAL HYBRIDITY ]</span>
+            <h3 class="font-serif text-2xl text-white">Philippine Visual Iconography</h3>
+            <p class="text-xs text-gallery-muted font-light leading-relaxed">
+              Philippine visual art fuses pre-colonial indigenous traditions, Spanish colonial Catholic imagery, American secularism, and contemporary socio-political commentary.
+            </p>
+
+            <div class="space-y-4 text-xs text-gallery-muted font-light pt-1">
+              
+              <div class="border-l-2 border-gallery-gold pl-3 space-y-2">
+                <strong class="text-white font-serif text-sm block">1. Ifugao Bulul & Maranao Okir</strong>
+                <span>Sacred carved granary guardians representing ancestral protection; intricate Maranao serpentine carved motifs (Sarimanok mythical bird).</span>
+                <div>
+                  <button onclick="toggleSubtopicImage('phil-img-1', this)" class="px-2.5 py-1 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[10px] font-mono rounded flex items-center gap-1.5 transition-all">
+                    <i class="fa-solid fa-image text-[9px]"></i> Show Bulul/Okir Image
+                  </button>
+                  <div id="phil-img-1" class="hidden mt-2 relative aspect-[16/9] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuoDK8y_SLPa7gtCx4_HJP_QStIpNbQdmflE73CIuH9A&s=10" alt="Ifugao Bulul and Traditional Crafts" class="w-full h-full object-cover">
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-l-2 border-gallery-gold pl-3 space-y-2">
+                <strong class="text-white font-serif text-sm block">2. Spanish Colonial Sacred Santos</strong>
+                <span>Polychrome wooden religious carvings and Aklan piña lace vestments representing syncretic Catholic devotion.</span>
+                <div>
+                  <button onclick="toggleSubtopicImage('phil-img-2', this)" class="px-2.5 py-1 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[10px] font-mono rounded flex items-center gap-1.5 transition-all">
+                    <i class="fa-solid fa-image text-[9px]"></i> Show Colonial Santos Image
+                  </button>
+                  <div id="phil-img-2" class="hidden mt-2 relative aspect-[16/9] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8IODAuBs8XSZ656dmTBwtSiJ4rIw1BKkyEKliDLuKuA&s=10" alt="Spanish Colonial Sacred Santos" class="w-full h-full object-cover">
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-l-2 border-gallery-gold pl-3 space-y-2">
+                <strong class="text-white font-serif text-sm block">3. Juan Luna's Spoliarium (1884)</strong>
+                <span>Allegorical masterpiece depicting dying gladiators—symbolizing the imperial oppression and suffering of the Filipino people under Spanish rule.</span>
+                <div>
+                  <button onclick="toggleSubtopicImage('phil-img-3', this)" class="px-2.5 py-1 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[10px] font-mono rounded flex items-center gap-1.5 transition-all">
+                    <i class="fa-solid fa-image text-[9px]"></i> Show Spoliarium Image
+                  </button>
+                  <div id="phil-img-3" class="hidden mt-2 relative aspect-[16/9] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgfkd8DNEA9wMQG8mfOxxRvWmfujm2fvRAoKFfAq9kgA&s=10" alt="Juan Luna Spoliarium Study" class="w-full h-full object-cover">
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section id="movements" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12 border-b border-gallery-border/40">
+      
+      <div class="flex flex-col md:flex-row items-start md:items-end justify-between border-b border-gallery-border pb-8 gap-4">
+        <div>
+          <span class="font-mono text-xs text-gallery-gold font-bold uppercase tracking-widest">[ GROUP 3 REPORT ]</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-white mt-1">Historical Art Movements</h2>
+        </div>
+        <p class="text-gallery-muted font-light text-xs sm:text-sm max-w-md">
+          Stylistic evolution across five major eras: High Renaissance, Baroque, Rococo, Neoclassicism, and Romanticism.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <div class="lg:col-span-5 space-y-4">
+          <div class="relative aspect-[4/5] bg-gallery-card border border-gallery-border rounded-sm overflow-hidden img-hover-zoom">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPVjhPf-07FdWycKqj7gD_0d9e1OXVTYFUuQsXZqJpUQ&s=10" alt="Baroque Dramatic Art" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-gallery-bg via-transparent to-transparent opacity-80"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="font-mono text-[10px] text-gallery-gold uppercase tracking-widest block">[ EXHIBIT 05 · BAROQUE DRAMA ]</span>
+              <p class="font-serif text-lg text-white">Caravaggio Chiaroscuro & Tenebrist Lighting</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <h3 class="font-serif text-2xl text-white mb-2">Chronological Movement Breakdown</h3>
+
+          <div class="p-5 bg-gallery-card border border-gallery-border space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif text-white text-lg">1. High Renaissance (c. 1490–1527)</h4>
+              <span class="font-mono text-[10px] text-gallery-gold uppercase">[ IDEAL BALANCE ]</span>
+            </div>
+            
+            <button onclick="toggleSubtopicImage('move-img-1', this)" class="px-3 py-1 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[10px] font-mono rounded flex items-center gap-1.5 transition-all">
+              <i class="fa-solid fa-image text-[9px]"></i> Show Movement Image
+            </button>
+            <div id="move-img-1" class="hidden mt-2 relative aspect-[16/9] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvF-yFNB4y-9r8fKf0A1U1dhIq4ksEZjxiV7nitz8bzA&s=10" alt="High Renaissance Masterpiece" class="w-full h-full object-cover">
+            </div>
+
+            <p class="text-xs text-gallery-muted font-light leading-relaxed pt-1">
+              <strong>Key Masters:</strong> Leonardo da Vinci, Michelangelo, Raphael.<br>
+              <strong>Characteristics:</strong> Harmony, triangular composition balance, anatomical mastery, mathematical linear perspective.
+            </p>
+          </div>
+
+          <div class="p-5 bg-gallery-card border border-gallery-border space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif text-white text-lg">2. Baroque (c. 1600–1750)</h4>
+              <span class="font-mono text-[10px] text-gallery-gold uppercase">[ THEATRICAL LIGHT ]</span>
+            </div>
+
+            <button onclick="toggleSubtopicImage('move-img-2', this)" class="px-3 py-1 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[10px] font-mono rounded flex items-center gap-1.5 transition-all">
+              <i class="fa-solid fa-image text-[9px]"></i> Show Movement Image
+            </button>
+            <div id="move-img-2" class="hidden mt-2 relative aspect-[16/9] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQP0ASTwB4a-IQYhuzpjVq7ciCjpYF7Buwf43h8RG30-Q&s=10" alt="Baroque Painting" class="w-full h-full object-cover">
+            </div>
+
+            <p class="text-xs text-gallery-muted font-light leading-relaxed pt-1">
+              <strong>Key Masters:</strong> Caravaggio, Rembrandt, Bernini, Velázquez.<br>
+              <strong>Characteristics:</strong> Extreme light/dark contrast (<em>chiaroscuro / tenebrism</em>), intense psychological drama, kinetic diagonal motion.
+            </p>
+          </div>
+
+          <div class="p-5 bg-gallery-card border border-gallery-border space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif text-white text-lg">3. Rococo (Early 1700s)</h4>
+              <span class="font-mono text-[10px] text-gallery-gold uppercase">[ PASTEL ELEGANCE ]</span>
+            </div>
+
+            <button onclick="toggleSubtopicImage('move-img-3', this)" class="px-3 py-1 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[10px] font-mono rounded flex items-center gap-1.5 transition-all">
+              <i class="fa-solid fa-image text-[9px]"></i> Show Movement Image
+            </button>
+            <div id="move-img-3" class="hidden mt-2 relative aspect-[16/9] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4EgJF-P6vB_FFj8OWGsUeWs4y8jB01EyQAiOVsR_3OA&s=10" alt="Rococo Art" class="w-full h-full object-cover">
+            </div>
+
+            <p class="text-xs text-gallery-muted font-light leading-relaxed pt-1">
+              <strong>Key Masters:</strong> Jean-Honoré Fragonard, Antoine Watteau.<br>
+              <strong>Characteristics:</strong> Lighthearted French aristocratic romance, pastel color palettes, curved S-scroll motifs, frivolous elegance.
+            </p>
+          </div>
+
+          <div class="p-5 bg-gallery-card border border-gallery-border space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif text-white text-lg">4. Neoclassicism (Mid-1700s – 1800s)</h4>
+              <span class="font-mono text-[10px] text-gallery-gold uppercase">[ STERN CIVIC DUTY ]</span>
+            </div>
+
+            <button onclick="toggleSubtopicImage('move-img-4', this)" class="px-3 py-1 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[10px] font-mono rounded flex items-center gap-1.5 transition-all">
+              <i class="fa-solid fa-image text-[9px]"></i> Show Movement Image
+            </button>
+            <div id="move-img-4" class="hidden mt-2 relative aspect-[16/9] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5oJi6FojSvVthNeRK9vTARdFDX2N5vH0UEnZ4FBsQdw&s=10" alt="Neoclassical Art" class="w-full h-full object-cover">
+            </div>
+
+            <p class="text-xs text-gallery-muted font-light leading-relaxed pt-1">
+              <strong>Key Masters:</strong> Jacques-Louis David, Jean-Auguste-Dominique Ingres.<br>
+              <strong>Characteristics:</strong> Reaction against Rococo excess. Return to Greek/Roman moral heroism, crisp outlines, stoic duty.
+            </p>
+          </div>
+
+          <div class="p-5 bg-gallery-card border border-gallery-border space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif text-white text-lg">5. Romanticism (Late 1700s – 1850)</h4>
+              <span class="font-mono text-[10px] text-gallery-gold uppercase">[ SUBLIME EMOTION ]</span>
+            </div>
+
+            <button onclick="toggleSubtopicImage('move-img-5', this)" class="px-3 py-1 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[10px] font-mono rounded flex items-center gap-1.5 transition-all">
+              <i class="fa-solid fa-image text-[9px]"></i> Show Movement Image
+            </button>
+            <div id="move-img-5" class="hidden mt-2 relative aspect-[16/9] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTu9pIz2khK0_8LuZChYXYFdNKn4QWJiFuA3HmPniAeqA&s=10" alt="Romanticism Art" class="w-full h-full object-cover">
+            </div>
+
+            <p class="text-xs text-gallery-muted font-light leading-relaxed pt-1">
+              <strong>Key Masters:</strong> Eugène Delacroix, J.M.W. Turner, Caspar David Friedrich.<br>
+              <strong>Characteristics:</strong> Individual emotion, wild untamed power of nature (The Sublime), political revolution, vivid color expression.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-gallery-border space-y-3">
+            <span class="font-mono text-xs uppercase text-gallery-gold tracking-widest block">[ KNOWLEDGE CHECK ]</span>
+            
+            <details class="group bg-gallery-card border border-gallery-border p-4 transition-colors">
+              <summary class="flex justify-between items-center cursor-pointer font-serif text-sm text-white select-none">
+                <span>What is "Tenebrism" in Baroque painting?</span>
+                <span class="accordion-icon font-mono text-gallery-gold text-xs transition-transform duration-300">▼</span>
+              </summary>
+              <p class="mt-3 pt-3 border-t border-gallery-border text-xs text-gallery-gold font-mono leading-relaxed">
+                Answer: Tenebrism (from Italian <em>tenebroso</em> meaning dark/gloomy) is an extreme form of chiaroscuro where subject figures emerge from pitch-black shadows illuminated by a harsh theatrical spotlight.
+              </p>
+            </details>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section id="modern" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12 border-b border-gallery-border/40">
+      
+      <div class="flex flex-col md:flex-row items-start md:items-end justify-between border-b border-gallery-border pb-8 gap-4">
+        <div>
+          <span class="font-mono text-xs text-gallery-gold font-bold uppercase tracking-widest">[ GROUP 6 REPORT ]</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-white mt-1">Modern Art Breaking Tradition</h2>
+        </div>
+        <p class="text-gallery-muted font-light text-xs sm:text-sm max-w-md">
+          How modernism systematically dismantled conservative French Salon rules to invent radical visual languages.
+        </p>
+      </div>
+
+      <div class="bg-gallery-card border border-gallery-border p-6 rounded-sm space-y-2">
+        <h3 class="font-serif text-xl text-white">The Shattering of the French Salon Academy</h3>
+        <p class="text-gallery-muted text-xs leading-relaxed font-light">
+          For centuries, the French Académie des Beaux-Arts dictated that proper art required polished studio finishes, historical themes, and linear realism. Beginning in the 1860s, avant-garde movements broke these rules one by one.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <div class="p-6 bg-gallery-card border border-gallery-border space-y-3 rounded-sm flex flex-col justify-between hover:border-gallery-gold/50 transition-all">
+          <div>
+            <span class="line-through text-gallery-terracotta font-mono text-xs block mb-1">Broken Rule 1: Polished Studio Realism</span>
+            <h4 class="font-serif text-xl text-white">Impressionism (1870s)</h4>
+            <p class="text-xs text-gallery-muted font-light mt-2 leading-relaxed">
+              <strong>Pioneers:</strong> Monet, Degas, Renoir.<br>
+              Stepped outside the studio (<em>en plein air</em>) to capture fleeting daylight using loose, visible, unmixed brushstrokes.
+            </p>
+
+            <div class="mt-3">
+              <button onclick="toggleSubtopicImage('mod-img-1', this)" class="px-2.5 py-1 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[10px] font-mono rounded flex items-center gap-1.5 transition-all w-full justify-center">
+                <i class="fa-solid fa-image text-[9px]"></i> Show Impressionism Image
+              </button>
+              <div id="mod-img-1" class="hidden mt-2 relative aspect-[4/3] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTmXuPsI6SvTIkuXJR6N61IDMi1ejtXnvoJKKJZTYREQ&s" alt="Impressionism Plein Air Brushwork" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+          <span class="font-mono text-[10px] text-gallery-gold pt-3 border-t border-gallery-border/40">[ REVOLUTION: DAYLIGHT REFLECTION ]</span>
+        </div>
+
+        <div class="p-6 bg-gallery-card border border-gallery-border space-y-3 rounded-sm flex flex-col justify-between hover:border-gallery-gold/50 transition-all">
+          <div>
+            <span class="line-through text-gallery-terracotta font-mono text-xs block mb-1">Broken Rule 2: Strict Optical Accuracy</span>
+            <h4 class="font-serif text-xl text-white">Post-Impressionism (1880s)</h4>
+            <p class="text-xs text-gallery-muted font-light mt-2 leading-relaxed">
+              <strong>Pioneers:</strong> Van Gogh, Cézanne, Gauguin, Seurat.<br>
+              Injected personal emotion, vivid symbolic color, geometric structure, and Pointillism into visual art.
+            </p>
+
+            <div class="mt-3">
+              <button onclick="toggleSubtopicImage('mod-img-2', this)" class="px-2.5 py-1 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[10px] font-mono rounded flex items-center gap-1.5 transition-all w-full justify-center">
+                <i class="fa-solid fa-image text-[9px]"></i> Show Post-Impressionism Image
+              </button>
+              <div id="mod-img-2" class="hidden mt-2 relative aspect-[4/3] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVxZrJV5egUzExldrIj6MF0g46u9UhvvF6HobrSFxpRw&s=10" alt="Post-Impressionist Vivid Color and Form" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+          <span class="font-mono text-[10px] text-gallery-gold pt-3 border-t border-gallery-border/40">[ REVOLUTION: EMOTIONAL STRUCTURE ]</span>
+        </div>
+
+        <div class="p-6 bg-gallery-card border border-gallery-border space-y-3 rounded-sm flex flex-col justify-between hover:border-gallery-gold/50 transition-all">
+          <div>
+            <span class="line-through text-gallery-terracotta font-mono text-xs block mb-1">Broken Rule 3: Natural Color Matching</span>
+            <h4 class="font-serif text-xl text-white">Fauvism & Expressionism (1900s)</h4>
+            <p class="text-xs text-gallery-muted font-light mt-2 leading-relaxed">
+              <strong>Pioneers:</strong> Henri Matisse, Edvard Munch.<br>
+              Unleashed wild, arbitrary, non-naturalistic color ("Wild Beasts") to project psychological anxiety and raw human spirit.
+            </p>
+
+            <div class="mt-3">
+              <button onclick="toggleSubtopicImage('mod-img-3', this)" class="px-2.5 py-1 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[10px] font-mono rounded flex items-center gap-1.5 transition-all w-full justify-center">
+                <i class="fa-solid fa-image text-[9px]"></i> Show Fauvism Image
+              </button>
+              <div id="mod-img-3" class="hidden mt-2 relative aspect-[4/3] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5FIplsmhq8UAUh_ghv5wJHlRRi4nqcrWrm2c84dfa_w&s=10" alt="Fauvist Expressionist Arbitrary Color" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+          <span class="font-mono text-[10px] text-gallery-gold pt-3 border-t border-gallery-border/40">[ REVOLUTION: ARBITRARY COLOR ]</span>
+        </div>
+
+        <div class="p-6 bg-gallery-card border border-gallery-border space-y-3 rounded-sm flex flex-col justify-between hover:border-gallery-gold/50 transition-all">
+          <div>
+            <span class="line-through text-gallery-terracotta font-mono text-xs block mb-1">Broken Rule 4: Single Fixed Perspective</span>
+            <h4 class="font-serif text-xl text-white">Cubism (1907–1914)</h4>
+            <p class="text-xs text-gallery-muted font-light mt-2 leading-relaxed">
+              <strong>Pioneers:</strong> Pablo Picasso, Georges Braque.<br>
+              Fragmented objects into geometric planes, displaying multiple viewing angles simultaneously on a flat 2D canvas.
+            </p>
+
+            <div class="mt-3">
+              <button onclick="toggleSubtopicImage('mod-img-4', this)" class="px-2.5 py-1 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-gold text-[10px] font-mono rounded flex items-center gap-1.5 transition-all w-full justify-center">
+                <i class="fa-solid fa-image text-[9px]"></i> Show Cubism Image
+              </button>
+              <div id="mod-img-4" class="hidden mt-2 relative aspect-[4/3] img-hover-zoom rounded border border-gallery-border overflow-hidden">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQvSwUXRczVipGVcPfLDhqtxPypIIgRLbsbBZgqiOEPg&s=10" alt="Cubist Deconstructed Geometric Planes" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+          <span class="font-mono text-[10px] text-gallery-gold pt-3 border-t border-gallery-border/40">[ REVOLUTION: MULTI-VIEWPOINT ]</span>
+        </div>
+
+      </div>
+
+      <div class="flex justify-center pt-2">
+        <button onclick="openModal('modern-modal')" class="px-8 py-3.5 bg-gallery-card hover:bg-gallery-cardHover border border-gallery-border hover:border-gallery-gold text-xs font-mono uppercase tracking-widest text-gallery-gold transition-all flex items-center gap-2 shadow-lg">
+          <i class="fa-solid fa-cubes text-[10px]"></i> Inspect Modern Masterpieces Catalog
+        </button>
+      </div>
+
+    </section>
+
+    <section id="interactive" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
+      
+      <div class="flex flex-col md:flex-row items-start md:items-end justify-between border-b border-gallery-border pb-8 gap-4">
+        <div>
+          <span class="font-mono text-xs text-gallery-gold font-bold uppercase tracking-widest">[ INTERACTIVE STUDIO & EVALUATION ]</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-white mt-1">Studio & Evaluation Suite</h2>
+        </div>
+        <p class="text-gallery-muted font-light text-xs sm:text-sm max-w-md">
+          Test color harmonies, analyze chiaroscuro contrast filters, or evaluate your mastery with the 6-module comprehensive assessment quiz.
+        </p>
+      </div>
+
+      <div class="bg-gallery-card border border-gallery-border p-6 sm:p-8 rounded-sm space-y-6 max-w-4xl mx-auto shadow-2xl">
+        <div class="border-b border-gallery-border/60 pb-4">
+          <span class="font-mono text-xs text-gallery-gold uppercase tracking-widest">[ COLOR THEORY TOOLBOX ]</span>
+          <h3 class="font-serif text-2xl text-white">Interactive Color Harmony Generator</h3>
+          <p class="text-xs text-gallery-muted font-light mt-1">Select a base hue angle and harmony structure to generate live visual color swatches for artwork analysis.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-5 space-y-4 font-mono text-xs text-gallery-muted">
+            <div class="space-y-1">
+              <label class="block text-gallery-gold uppercase">1. Base Hue Angle: <span id="hue-val" class="text-white font-bold">45°</span></label>
+              <input type="range" id="ch-hue" min="0" max="360" value="45" oninput="renderColorHarmony()" class="w-full accent-gallery-gold">
+            </div>
+
+            <div class="space-y-1">
+              <label class="block text-gallery-gold uppercase">2. Harmony Type:</label>
+              <select id="ch-type" onchange="renderColorHarmony()" class="w-full bg-gallery-bg border border-gallery-border p-2 text-white rounded focus:outline-none focus:border-gallery-gold">
+                <option value="complementary">Complementary (High Contrast 180°)</option>
+                <option value="analogous">Analogous (Harmonious Neighboring Hues)</option>
+                <option value="triadic">Triadic (Balanced 120° Triangle)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1">
+              <label class="block text-gallery-gold uppercase">3. Saturation: <span id="sat-val" class="text-white font-bold">80%</span></label>
+              <input type="range" id="ch-sat" min="10" max="100" value="80" oninput="renderColorHarmony()" class="w-full accent-gallery-gold">
+            </div>
+          </div>
+
+          <div class="md:col-span-7 space-y-3">
+            <span class="font-mono text-[10px] text-gallery-gold uppercase block">[ REAL-TIME PALETTE SWATCHES ]</span>
+            <div id="harmony-swatches" class="grid grid-cols-3 gap-3 h-32 rounded">
+            </div>
+            <p id="harmony-desc" class="text-xs font-sans text-gallery-muted italic pt-1">Complementary pairs create vivid tension and focal pop when placed adjacently.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gallery-card border border-gallery-border p-6 sm:p-8 rounded-sm space-y-6 max-w-4xl mx-auto shadow-2xl">
+        <div class="border-b border-gallery-border/60 pb-4">
+          <span class="font-mono text-xs text-gallery-gold uppercase tracking-widest">[ CANVAS INSPECTOR ]</span>
+          <h3 class="font-serif text-2xl text-white">Chiaroscuro & Value Analysis Studio</h3>
+          <p class="text-xs text-gallery-muted font-light mt-1">Adjust shadow depth, value contrast, and color saturation to simulate lighting styles from Renaissance to Impressionism.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 bg-black border border-gallery-border aspect-[4/3] w-full rounded flex items-center justify-center relative overflow-hidden">
+            <img id="filter-canvas-img" src="https://images.unsplash.com/photo-1579783928621-7a13d66a62d1?q=80&w=1000&auto=format&fit=crop" alt="Chiaroscuro test" class="w-full h-full object-cover transition-all duration-300">
+            <div id="filter-shadow-overlay" class="absolute inset-0 pointer-events-none transition-all duration-300"></div>
+          </div>
+
+          <div class="md:col-span-5 space-y-4 font-mono text-xs text-gallery-muted">
+            
+            <div class="space-y-1">
+              <label class="block text-gallery-gold uppercase">1. Contrast Intensity:</label>
+              <input type="range" id="filter-contrast" min="50" max="200" value="120" oninput="updateCanvasFilters()" class="w-full accent-gallery-gold">
+            </div>
+
+            <div class="space-y-1">
+              <label class="block text-gallery-gold uppercase">2. Shadow Depth:</label>
+              <input type="range" id="filter-shadow" min="0" max="90" value="40" oninput="updateCanvasFilters()" class="w-full accent-gallery-gold">
+            </div>
+
+            <div class="space-y-1">
+              <label class="block text-gallery-gold uppercase">3. Color Saturation:</label>
+              <input type="range" id="filter-sat" min="0" max="200" value="100" oninput="updateCanvasFilters()" class="w-full accent-gallery-gold">
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-2">
+              <button onclick="applyPreset('baroque')" class="px-3 py-1 bg-gallery-surface border border-gallery-border text-[10px] text-gallery-gold hover:border-gallery-gold rounded">Baroque Preset</button>
+              <button onclick="applyPreset('monet')" class="px-3 py-1 bg-gallery-surface border border-gallery-border text-[10px] text-gallery-gold hover:border-gallery-gold rounded">Monet Daylight</button>
+              <button onclick="applyPreset('bw')" class="px-3 py-1 bg-gallery-surface border border-gallery-border text-[10px] text-gallery-gold hover:border-gallery-gold rounded">High Value B&W</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gallery-card border border-gallery-border p-6 sm:p-10 rounded-sm space-y-8 max-w-4xl mx-auto shadow-2xl">
+        <div class="flex items-center justify-between border-b border-gallery-border/60 pb-4">
+          <div>
+            <span class="font-mono text-xs text-gallery-gold uppercase tracking-widest">[ KNOWLEDGE EVALUATION ]</span>
+            <h3 class="font-serif text-2xl text-white">6-Module Art History Assessment</h3>
+          </div>
+          <div class="font-mono text-xs text-gallery-dim">
+            Question <span id="quiz-num">1</span> of 6
+          </div>
+        </div>
+
+        <div id="quiz-container" class="space-y-6">
+          <p id="quiz-question" class="font-serif text-lg text-white leading-snug">Question text loading...</p>
+
+          <div id="quiz-options" class="grid grid-cols-1 gap-3 font-sans text-xs">
+          </div>
+        </div>
+          <div id="quiz-feedback" class="hidden p-4 rounded bg-gallery-surface border border-gallery-border text-xs font-mono">
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-gallery-border/40">
+          <span id="quiz-score" class="font-mono text-xs text-gallery-gold">Score: 0 / 6</span>
+          <button id="quiz-next-btn" onclick="nextQuestion()" class="px-6 py-2.5 bg-gallery-gold hover:bg-gallery-goldLight text-gallery-bg font-mono text-xs uppercase tracking-widest font-bold transition-all hidden">
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="border-t border-gallery-border/60 bg-gallery-card/80 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <span class="font-serif text-lg font-bold text-white tracking-widest uppercase block">READING VISUAL ARTS</span>
+        <span class="font-mono text-[11px] text-gallery-muted block mt-1">Curatorial Learning Archive · Groups 1 through 6 Synthesis</span>
+      </div>
+      <div class="font-mono text-xs text-gallery-dim space-y-1">
+        <p>© 2026 BSIT 2-2 Reading Visual Arts. Academic Reference Library.</p>
+        <p>Built with Tailwind CSS & Custom Gallery Interactions</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="elements-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-gallery-card border border-gallery-border max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 space-y-6 relative shadow-2xl">
+      <button onclick="closeModal('elements-modal')" class="absolute top-4 right-4 text-gallery-muted hover:text-white font-mono text-lg">✕</button>
+      
+      <span class="font-mono text-xs text-gallery-gold uppercase tracking-widest block">[ EXTENDED STUDY · MODULE 01 ]</span>
+      <h3 class="font-serif text-2xl text-white">Color Theory & Masterworks Guide</h3>
+
+      <div class="space-y-4 text-xs text-gallery-muted font-light">
+        <h4 class="font-serif text-white text-base border-b border-gallery-border pb-1">Color Systems & Harmonies</h4>
+        <ul class="space-y-2 list-disc pl-4">
+          <li><strong>Primary Colors:</strong> Red, Yellow, Blue (cannot be created by mixing other colors).</li>
+          <li><strong>Secondary & Tertiary:</strong> Green, Orange, Purple created from primary blends.</li>
+          <li><strong>Complementary Contrast:</strong> Wheel opposites (e.g., Blue/Orange, Red/Green) heighten visual intensity when placed side-by-side.</li>
+          <li><strong>Warm vs Cool Tones:</strong> Reds and golds advance forward visually; blues and dark teals recede into spatial depth.</li>
+        </ul>
+
+        <h4 class="font-serif text-white text-base border-b border-gallery-border pb-1 pt-4">Key Reference Masterpieces</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="p-3 bg-gallery-bg border border-gallery-border">
+            <strong class="text-white font-serif block text-sm">The Starry Night</strong>
+            <span>Van Gogh · Swirling linear rhythm & complementary blue/gold</span>
+          </div>
+          <div class="p-3 bg-gallery-bg border border-gallery-border">
+            <strong class="text-white font-serif block text-sm">The Great Wave</strong>
+            <span>Hokusai · Woodblock linework & negative space balance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="context-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-gallery-card border border-gallery-border max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 space-y-6 relative shadow-2xl">
+      <button onclick="closeModal('context-modal')" class="absolute top-4 right-4 text-gallery-muted hover:text-white font-mono text-lg">✕</button>
+      
+      <span class="font-mono text-xs text-gallery-gold uppercase tracking-widest block">[ EXTENDED STUDY · MODULE 03 ]</span>
+      <h3 class="font-serif text-2xl text-white">Medieval Symbols & Architecture Catalog</h3>
+
+      <div class="space-y-4 text-xs text-gallery-muted font-light">
+        <h4 class="font-serif text-white text-base border-b border-gallery-border pb-1">Architectural Evolution</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3 bg-gallery-bg border border-gallery-border">
+            <strong class="text-white font-serif block text-sm">Romanesque Architecture</strong>
+            <span>Thick stone walls, round arches, heavy vaults, small windows, defensive castle-like structures.</span>
+          </div>
+          <div class="p-3 bg-gallery-bg border border-gallery-border">
+            <strong class="text-white font-serif block text-sm">Gothic Cathedrals</strong>
+            <span>Pointed arches, exterior flying buttresses, ribbed vaulting, and luminous stained-glass rose windows.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modern-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-gallery-card border border-gallery-border max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 space-y-6 relative shadow-2xl">
+      <button onclick="closeModal('modern-modal')" class="absolute top-4 right-4 text-gallery-muted hover:text-white font-mono text-lg">✕</button>
+      
+      <span class="font-mono text-xs text-gallery-gold uppercase tracking-widest block">[ EXTENDED STUDY · MODULE 06 ]</span>
+      <h3 class="font-serif text-2xl text-white">Modern Avant-Garde Masterpiece Catalog</h3>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-gallery-muted">
+        <div class="p-4 bg-gallery-bg border border-gallery-border space-y-1">
+          <span class="font-mono text-[10px] text-gallery-gold uppercase">IMPRESSIONISM</span>
+          <strong class="text-white font-serif text-sm block">Impression, Sunrise (1872)</strong>
+          <p class="text-[11px] font-light">Claude Monet · Gave the Impressionist movement its name through visible unblended brushstrokes capturing light on water.</p>
+        </div>
+
+        <div class="p-4 bg-gallery-bg border border-gallery-border space-y-1">
+          <span class="font-mono text-[10px] text-gallery-gold uppercase">CUBISM</span>
+          <strong class="text-white font-serif text-sm block">Les Demoiselles d'Avignon (1907)</strong>
+          <p class="text-[11px] font-light">Pablo Picasso · Fractured figures into angular geometric planes, igniting 20th-century Cubism.</p>
+        </div>
+
+        <div class="p-4 bg-gallery-bg border border-gallery-border space-y-1">
+          <span class="font-mono text-[10px] text-gallery-gold uppercase">DADA READYMADE</span>
+          <strong class="text-white font-serif text-sm block">Fountain (1917)</strong>
+          <p class="text-[11px] font-light">Marcel Duchamp · Porcelain urinal signed "R. Mutt"—redefining art as conceptual choice rather than physical skill.</p>
+        </div>
+
+        <div class="p-4 bg-gallery-bg border border-gallery-border space-y-1">
+          <span class="font-mono text-[10px] text-gallery-gold uppercase">SURREALISM</span>
+          <strong class="text-white font-serif text-sm block">The Persistence of Memory (1931)</strong>
+          <p class="text-[11px] font-light">Salvador Dalí · Melting clocks in a desolate landscape rendering subconscious dream logic.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Toggle Mobile Navigation Dropdown */
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    /* Generic Image Toggle Function for Subtopics */
+    function toggleSubtopicImage(containerId, buttonEl) {
+      const imgContainer = document.getElementById(containerId);
+      if (!imgContainer) return;
+
+      const isHidden = imgContainer.classList.contains('hidden');
+      if (isHidden) {
+        imgContainer.classList.remove('hidden');
+        buttonEl.innerHTML = '<i class="fa-solid fa-eye-slash text-[10px]"></i> Hide Artwork Image';
+        buttonEl.classList.add('border-gallery-gold', 'text-white');
+      } else {
+        imgContainer.classList.add('hidden');
+        buttonEl.innerHTML = '<i class="fa-solid fa-image text-[10px]"></i> Show Artwork Image';
+        buttonEl.classList.remove('border-gallery-gold', 'text-white');
+      }
+    }
+
+    /* Modal Controllers */
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    /* Interactive Tool A: Color Harmony Renderer */
+    function renderColorHarmony() {
+      const hue = parseInt(document.getElementById('ch-hue').value);
+      const sat = parseInt(document.getElementById('ch-sat').value);
+      const type = document.getElementById('ch-type').value;
+
+      document.getElementById('hue-val').innerText = hue + '°';
+      document.getElementById('sat-val').innerText = sat + '%';
+
+      let hues = [hue];
+      let desc = '';
+
+      if (type === 'complementary') {
+        hues.push((hue + 180) % 360);
+        desc = 'Complementary pairs (180° opposite) generate dramatic visual vibrancy and focal contrast.';
+      } else if (type === 'analogous') {
+        hues.push((hue + 30) % 360);
+        hues.push((hue + 330) % 360);
+        desc = 'Analogous hues neighbor each other on the color wheel, creating unified, serene visual rhythms.';
+      } else if (type === 'triadic') {
+        hues.push((hue + 120) % 360);
+        hues.push((hue + 240) % 360);
+        desc = 'Triadic palettes form an equilateral triangle on the wheel, balancing strong vibrancy and rich variety.';
+      }
+
+      document.getElementById('harmony-desc').innerText = desc;
+
+      const container = document.getElementById('harmony-swatches');
+      container.innerHTML = '';
+
+      hues.forEach(h => {
+        const div = document.createElement('div');
+        div.className = 'rounded h-full border border-gallery-border flex items-end p-2 transition-all duration-300 shadow-md';
+        div.style.backgroundColor = `hsl(${h}, ${sat}%, 50%)`;
+        div.innerHTML = `<span class="bg-black/70 text-white font-mono text-[10px] px-1.5 py-0.5 rounded">HSL(${h}°, ${sat}%)</span>`;
+        container.appendChild(div);
+      });
+    }
+
+    /* Interactive Tool B: Chiaroscuro & Value Canvas Filter Simulator */
+    function updateCanvasFilters() {
+      const contrast = document.getElementById('filter-contrast').value;
+      const shadow = document.getElementById('filter-shadow').value;
+      const sat = document.getElementById('filter-sat').value;
+
+      const img = document.getElementById('filter-canvas-img');
+      const overlay = document.getElementById('filter-shadow-overlay');
+
+      img.style.filter = `contrast(${contrast}%) saturate(${sat}%)`;
+      overlay.style.backgroundColor = `rgba(0, 0, 0, ${shadow / 100})`;
+    }
+
+    function applyPreset(preset) {
+      if (preset === 'baroque') {
+        document.getElementById('filter-contrast').value = 180;
+        document.getElementById('filter-shadow').value = 65;
+        document.getElementById('filter-sat').value = 90;
+      } else if (preset === 'monet') {
+        document.getElementById('filter-contrast').value = 100;
+        document.getElementById('filter-shadow').value = 10;
+        document.getElementById('filter-sat').value = 160;
+      } else if (preset === 'bw') {
+        document.getElementById('filter-contrast').value = 150;
+        document.getElementById('filter-shadow').value = 30;
+        document.getElementById('filter-sat').value = 0;
+      }
+      updateCanvasFilters();
+    }
+
+    /* Interactive Tool C: Quiz Assessment Logic */
+    const quizData = [
+      {
+        question: "1. Which level of Erwin Panofsky's iconographical analysis deals with interpreting the underlying political or religious worldview of an era?",
+        options: ["Pre-iconographical Description", "Secondary Iconographical Analysis", "Intrinsic Iconological Interpretation", "Formalist Line Analysis"],
+        correct: 2,
+        explanation: "Level 3 (Iconology) uncovers the deeper cultural, philosophical, or political worldviews subconsciously embedded in the work."
+      },
+      {
+        question: "2. What technique perfected by Leonardo da Vinci creates soft, smoky transitions without harsh outlines?",
+        options: ["Chiaroscuro", "Sfumato", "Tenebrism", "Pointillism"],
+        correct: 1,
+        explanation: "Sfumato (from Italian for 'evaporated like smoke') creates imperceptible gradations between light and shadow."
+      },
+      {
+        question: "3. In Dutch Vanitas still-life paintings, what does an extinguished candle or hourglass symbolize?",
+        options: ["Rags to riches ascension", "The transience of time and fleeting mortality", "The triumph of secular science", "Divine patronage of kings"],
+        correct: 1,
+        explanation: "Vanitas works use skulls, hourglasses, and snuffed candles to remind viewers of Memento Mori (remember death)."
+      },
+      {
+        question: "4. Which movement broke the Salon rule of polished studio finish by painting outdoors ('en plein air') with loose brushstrokes?",
+        options: ["Neoclassicism", "High Renaissance", "Impressionism", "Baroque"],
+        correct: 2,
+        explanation: "Impressionists like Monet stepped out of studios into open air to capture fleeting sunlight and atmosphere."
+      },
+      {
+        question: "5. What is 'Hieratic Scale' in ancient Egyptian art?",
+        options: ["Rendering objects in mathematical perspective", "Depicting divine figures physically larger than common people", "Painting using primary colors only", "Sculpting statues in contrapposto pose"],
+        correct: 1,
+        explanation: "Hieratic scale uses relative physical size to signify social hierarchy and divine importance."
+      },
+      {
+        question: "6. Marcel Duchamp's 'Fountain' (1917) introduced which radical concept to modern art?",
+        options: ["Chiaroscuro modeling", "Readymades & Conceptual Art", "Gothic glass staining", "Linear horizon perspective"],
+        correct: 1,
+        explanation: "Duchamp's Readymades asserted that art is defined by the artist's intellectual choice rather than manual craftsmanship."
+      }
+    ];
+
+    let currentQ = 0;
+    let userScore = 0;
+
+    function renderQuiz() {
+      const q = quizData[currentQ];
+      document.getElementById('quiz-num').innerText = currentQ + 1;
+      document.getElementById('quiz-question').innerText = q.question;
+
+      const optsContainer = document.getElementById('quiz-options');
+      optsContainer.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left p-3.5 bg-gallery-surface border border-gallery-border hover:border-gallery-gold text-gallery-text hover:text-white rounded transition-all font-sans';
+        btn.innerText = opt;
+        btn.onclick = () => selectAnswer(idx);
+        optsContainer.appendChild(btn);
+      });
+
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+    }
+
+    function selectAnswer(selectedIdx) {
+      const q = quizData[currentQ];
+      const feedback = document.getElementById('quiz-feedback');
+      const buttons = document.querySelectorAll('#quiz-options button');
+
+      buttons.forEach(b => b.disabled = true);
+
+      if (selectedIdx === q.correct) {
+        userScore++;
+        feedback.className = 'p-4 rounded bg-emerald-950/60 border border-emerald-500/50 text-xs font-mono text-emerald-200 mt-4';
+        feedback.innerHTML = `<strong>✓ Correct!</strong> ${q.explanation}`;
+      } else {
+        feedback.className = 'p-4 rounded bg-rose-950/60 border border-rose-500/50 text-xs font-mono text-rose-200 mt-4';
+        feedback.innerHTML = `<strong>✕ Incorrect.</strong> ${q.explanation}`;
+      }
+
+      feedback.classList.remove('hidden');
+      document.getElementById('quiz-score').innerText = `Score: ${userScore} / 6`;
+      document.getElementById('quiz-next-btn').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      currentQ++;
+      if (currentQ < quizData.length) {
+        renderQuiz();
+      } else {
+        showFinalQuizResult();
+      }
+    }
+
+    function showFinalQuizResult() {
+      document.getElementById('quiz-container').innerHTML = `
+        <div class="text-center space-y-4 py-6">
+          <div class="w-16 h-16 mx-auto rounded-full bg-gallery-gold/20 border border-gallery-gold flex items-center justify-center text-gallery-gold text-2xl">
+            ★
+          </div>
+          <h4 class="font-serif text-2xl text-white">Assessment Complete!</h4>
+          <p class="font-mono text-sm text-gallery-gold">Final Score: ${userScore} / 6 (${Math.round((userScore/6)*100)}%)</p>
+          <button onclick="resetQuiz()" class="px-6 py-2.5 bg-gallery-gold text-gallery-bg font-mono text-xs uppercase tracking-widest font-bold rounded">
+            Retake Evaluation
+          </button>
+        </div>
+      `;
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+    }
+
+    function resetQuiz() {
+      currentQ = 0;
+      userScore = 0;
+      document.getElementById('quiz-score').innerText = 'Score: 0 / 6';
+      renderQuiz();
+    }
+
+    /* Initialize interactive components on load */
+    window.onload = function() {
+      renderColorHarmony();
+      updateCanvasFilters();
+      renderQuiz();
+    };
+  </script>
+</body>
+</html>
