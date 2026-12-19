@@ -1,0 +1,611 @@
+/* ============================= style.css ===================================== */
+
+:root {
+    --navy:#050522;
+    --navy2:#0b1040;
+    --card:rgba(8,10,45,.85);
+    --gold:#d4af6a;
+    --cream:#f6efe0;
+    --muted:#b9c0e0;
+    --line:rgba(212,175,106,.35);
+}
+
+* {
+     box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html {
+    scroll-behavior:smooth;
+    scroll-padding-top:80px;
+}
+
+body {
+    font-family:"Poppins", Arial, sans-serif;
+    font-size:16px;
+    line-height:1.7;
+    color:var(--cream);
+    background:var(--navy) url("bg.jpg") center/cover fixed;
+}
+
+img {
+    max-width:100%;
+}
+
+
+h1, h2, h3 {
+    font-family:"Bebas Neue", Impact, sans-serif;
+    font-weight:400;
+    letter-spacing:.05em;
+    color:var(--gold);
+}
+
+h2 {
+    font-size:clamp(32px,77px,48px);
+    text-align:center;
+    line-height: 1.2;
+    margin-bottom:20px;
+}
+
+#topics > .content-wrapper > h2,
+#references h2,
+#image-sources h2,
+#conclusion h2 {
+    text-align:center;
+
+}
+
+h4 {
+    color:var(--gold);
+    font-size:1.2rem;
+    margin-bottom:8px;
+    text-align: center;
+}
+
+.lesson2 .h4l2 {
+    display: block;
+    width: 100%;
+    text-align:left !important;
+    color:var(--gold);
+    font-size:1.2rem;
+    font-weight:600;
+    margin: 20px 0 10px;
+}
+
+p {
+    margin:15px 0;
+    text-align:center;
+}
+
+.lesson-container p {
+    text-align:center;
+}
+
+a {
+    color:var(--gold);
+}
+
+ul {
+    padding-left:25px;
+}
+
+li {
+    margin:8px 0;
+}
+
+/*NAVIGATION*/
+
+.nav {
+    position:sticky;
+    top:0;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 5%;
+    background:
+    linear-gradient(
+        var(--navy2),
+        var(--navy)
+    );
+    border-bottom:3px solid #14197a;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:var(--gold);
+    text-decoration:none;
+    font-size:1.1rem;
+}
+
+.brand img {
+    width:42px;
+    height:42px;
+    border-radius:50%;
+}
+
+.nav ul {
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+.nav ul a {
+    color:var(--cream);
+    text-decoration:none;
+}
+
+.nav ul a:hover {
+    color:var(--gold);
+}
+
+/*HERO*/
+
+.hero {
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px 5%;
+}
+
+.hero-frame {
+    width:min(900px,100%);
+    padding:70px 30px;
+    text-align:center;
+    border-radius:25px;
+    background:
+    linear-gradient(
+        rgba(5,5,34,.35),
+        rgba(5,5,34,.7)),
+    url("starry-night.png")
+    center/cover;
+}
+
+.script {
+    font-family:"Great Vibes", cursive;
+    font-size:clamp(32px,96px,56px);
+    text-align: center;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size:clamp(64px,230px,128px);
+    line-height:1;
+    text-shadow:4px 4px rgba(0,0,0,.5);
+    line-height: 1;
+    margin-top: 20px;
+}
+
+.hero-description {
+    max-width:550px;
+    margin:20px auto;
+    text-align:center;
+}
+
+.button {
+    display:inline-block;
+    margin-top:25px;
+    padding:12px 35px;
+    border-radius:50px;
+    background:linear-gradient(
+        #e6c680,
+        #b88f45);
+    color:var(--navy);
+    text-decoration:none;
+    font-weight:600;
+}
+
+/*GENERAL SECTIONS*/
+
+section {
+    padding:55px 5%;
+}
+
+.content-wrapper {
+    max-width:1000px;
+    margin:auto;
+}
+
+.section-title {
+    margin-bottom:15px;
+}
+
+.section-introduction {
+    text-align:center;
+    color:var(--muted);
+    margin-bottom:20px;
+}
+
+/*LESSON CONTAINER*/
+
+.lesson {
+    margin:40px 0;
+}
+
+.lesson-container {
+    background:var(--card);
+    border-radius:25px;
+    padding:45px;
+    margin-bottom:50px;
+    border:1px solid var(--line);
+}
+
+.lesson-container > p:first-of-type {
+    max-width:850px;
+    font-size:17px;
+    line-height:1.9;
+}
+
+.lesson-container > h2 {
+    margin:15px 0 20px;
+}
+
+/*LESSON TAG*/
+
+.tag {
+    text-align: center;
+    padding:5px 15px;
+    border-radius:50px;
+    background:var(--gold);
+    color:var(--navy);
+    font-size:.75rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-weight:600;
+
+}
+
+/*LESSON MINI CARDS*/
+
+.lesson-cards {
+    display:flex;
+    flex-direction: column;
+    justify-content:center;
+    gap:20px;
+    margin-top:20px;
+}
+
+.lesson-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    background:rgba(255,255,255,.06);
+    border: 1px solid var(--line);
+    border-radius:18px;
+    padding:25px;
+    margin: 25px 0;
+    transition: .2s;
+}
+
+.card-text {
+    flex:1;
+}
+
+.card-image {
+    flex:1;
+    text-align: center;
+}
+
+.card-image img {
+    width:100%;
+    height:350px;
+    object-fit:fill;
+    border-radius:15px;
+}
+
+.card-image small {
+    display:block;
+    text-align: center;
+    margin-top:8px;
+    font-size:.75rem;
+    color:var(--muted);
+}
+
+/*L3 IMG*/
+
+.image-row{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.image-row figure{
+    flex:1;
+    max-width:400px;
+}
+
+.image-row img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+/*L4 IMG*/
+
+.image-row1{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom: 40px;
+    margin-top: 20px;
+}
+
+.image-row1 figure{
+    flex:1;
+    max-width:400px;
+}
+
+.image-row1 img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:15px;
+    gap: 20px;
+}
+
+/*L5 IMG*/
+
+.image-row2{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.image-row2 figure{
+    flex:1;
+    max-width:400px;
+}
+
+.image-row2 img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+/*L6 IMG*/
+
+.image-row3{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom: 40px;
+    margin-top: 20px;
+}
+
+.image-row3 figure{
+    flex:1;
+    max-width:400px;
+}
+
+.image-row3 img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.reverse-card {
+    flex-direction: row-reverse;
+}
+
+.lesson-card:hover {
+    transform:translateY(-3px);
+}
+
+.lesson-card p {
+    font-size:.95rem;
+}
+
+
+/*LESSON 1 SPECIAL ALIGNMENT*/
+
+/*This fixes the Medieval + Renaissance cards being stuck on the left.*/
+
+.lesson1 .lesson-cards {
+    justify-content:center;
+}
+
+.lesson1 .lesson-card {
+    flex-basis:260px;
+}
+
+/*TABLES*/
+
+.table-container {
+    overflow-x:auto;
+    margin:25px 0;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:600px;
+}
+
+th {
+    color:var(--gold);
+    text-align:left;
+    padding:15px;
+    border-bottom:1px solid var(--line);
+}
+
+td {
+    padding:15px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+}
+
+/*ART GALLERY*/
+
+.art-gallery {
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+
+figure {
+    background:rgba(255,255,255,.06);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px;
+}
+
+figure img {
+    width:100%;
+    height:700px;
+    object-fit:cover;
+    background:#0a0a1c;
+    border-radius:12px;
+}
+
+figcaption {
+    margin-top:12px;
+    color:var(--muted);
+    font-size:.85rem;
+    text-align: center;
+}
+
+figcaption strong {
+    color:var(--cream);
+}
+
+.image-credit {
+    text-align: center;
+    color:var(--muted);
+}
+
+
+/*INFO SECTIONS*/
+
+.info-card {
+    background:var(--card);
+    border-radius:30px;
+    padding:35px;
+    border:1px solid rgba(212,175,106,.15);
+}
+
+.info-card h2 {
+    margin-bottom:25px;
+}
+
+/*REFERENCES*/
+
+.reference-list {
+    list-style:none;
+    padding:0;
+}
+
+.reference-list li {
+    padding-left:30px;
+    text-indent:-30px;
+    margin-bottom:18px;
+    font-size:.9rem;
+}
+
+/*FOOTER*/
+
+footer {
+    padding:35px 5%;
+    background:var(--navy);
+    border-top:3px solid #14197a;
+    color:var(--muted);
+    font-size:.9rem;
+}
+
+.footer-text {
+    text-align: center;
+}
+
+
+/*MOBILE RESPONSIVE*/
+
+@media(max-width:900px){
+
+    .lesson-container {
+        padding:25px;
+    }
+
+    .lesson-card {
+        max-width:100%;
+    }
+
+    .art-gallery {
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+
+    .nav {
+        flex-direction:column;
+        gap:10px;
+        padding:15px;
+    }
+
+    .nav ul {
+        gap:15px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero {
+        min-height:80vh;
+        padding:30px 5%;
+    }
+
+    .hero-frame {
+        padding:50px 20px;
+    }
+
+    .lesson-container {
+        padding:20px;
+        border-radius:20px;
+    }
+
+    .lesson-cards {
+        flex-direction:column;
+    }
+
+    .lesson-card {
+        width:100%;
+    }
+
+    .art-gallery {
+        grid-template-columns:1fr;
+    }
+
+    figure img {
+        height:250px;
+    }
+
+    .info-card {
+        padding:20px;
+        border-radius:20px;
+    }
+
+    h2 {
+        font-size:2.2rem;
+    }
+
+.lesson-card,
+.reverse {
+
+    flex-direction:column;
+
+}
+}
