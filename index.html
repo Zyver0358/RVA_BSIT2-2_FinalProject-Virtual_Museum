@@ -212,6 +212,21 @@
       const MAX_STEP_UP = 0.85;
 
       const MAP_SIZE = 500;
+
+      const PERF = (function () {
+        const forced = new URLSearchParams(location.search).get('quality');
+        const coarse = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
+        const mem = navigator.deviceMemory || 4, cores = navigator.hardwareConcurrency || 4, dpr = window.devicePixelRatio || 1;
+        let tier = coarse ? ((mem <= 3 || cores <= 4) ? 'low' : 'medium') : 'high';
+        if (forced === 'low' || forced === 'medium' || forced === 'high') tier = forced;
+        const T = {
+          low:    { dprCap: Math.min(dpr, 1),    dprMin: 0.5,  shadows: false, shadowSize: 512,  aa: false, pdfW: 448, maxDocs: 4,  pageCache: 4, anis: 2, sparks: 50,  shadowEvery: 3000, halo: false },
+          medium: { dprCap: Math.min(dpr, 1.25), dprMin: 0.55, shadows: true,  shadowSize: 1024, aa: false, pdfW: 512, maxDocs: 8,  pageCache: 6, anis: 4, sparks: 110, shadowEvery: 1500, halo: true },
+          high:   { dprCap: Math.min(dpr, 1.5),  dprMin: 0.7,  shadows: true,  shadowSize: 2048, aa: true,  pdfW: 640, maxDocs: 14, pageCache: 8, anis: 8, sparks: 200, shadowEvery: 500,  halo: true }
+        };
+        return Object.assign({ tier, mobile: coarse, minFrameMs: 0 }, T[tier]);
+      })();
+
       const HOUSE_OFFSET = { x: -200, z: -200 };
       const SHOW_MATERIAL_SWATCHES = true;
       const DOOR_RANGE = 3.2;
@@ -223,44 +238,107 @@
         { title: 'PDF Screen', src: 'A\u00f1onuevo_Rudy_MidtermProject.pdf', x: -13.68, y: 4.6, z: 11.5, w: 4.4, h: 6.0, rotX: 0, rotY: 90, rotZ: 0, moveWithHouse: true },
       ];
 
-      const WEB_SCREENS = {
-        100: { src: 'home.html', title: 'READING VISUAL ARTS | Learning Archive', plate: 'Web - Añonuevo' },
-        99: { src: 'index1.html', title: 'Reading in Visual Arts More Than What Meets The Eye.', plate: 'Web - Lobo' },
-      };
-      const ATRIUM_SCREEN_W = 7.2, ATRIUM_SCREEN_H = 4.5;
+      const GALLERY_HALLS = [
+        { id: 'website', title: 'WEBSITE', entries: [
+          { plate: 'Vasquez Aaron',                 src: 'Vasquez_Aaron_MidtermProject.pdf' },
+          { plate: 'Corrales, Bulalaque',           src: 'Group6_Corrales_MidtermProject.pdf' },
+          { plate: 'Web - Añonuevo',                web: 'home.html',   title: 'READING VISUAL ARTS | Learning Archive' },
+          { plate: 'Ani, Aluag, Briones, Legasto, Orosco, Rosas, Mission', src: 'Group_4_Mission_MidtermProject.pdf' },
+          { plate: 'Macaraig, De Guzman, Quedado, Sison, Talisic, Velasquez', src: 'Group2_Macaraig_MidtermProject1.pdf' },
+          { plate: 'Web - Lobo',                    web: 'index1.html', title: 'Reading in Visual Arts More Than What Meets The Eye.' },
+        ] },
+        { id: 'photoessay', title: 'PHOTO ESSAY', entries: [
+          { plate: 'Palmares Keliane',              src: 'Palmares_Keliane_MidtermProject.pdf' },
+          { plate: 'Palmes Jhon Cristofer',         src: 'Palmes_JhonCristofer_MidtermProject.pdf' },
+          { plate: 'Rivera Ayrah',                  src: 'Rivera_Ayrah_MidtermProject.pdf' },
+          { plate: 'Chavez DanMark',                src: 'Chavez_DanMark_MidtermProject.pdf' },
+          { plate: 'Justin Marfil, Toroganan',      src: 'Group7_Toroganan_MidtermProject1.pdf' },
+          { plate: 'Mendoza Christia Nel',          src: 'Mendoza_Christia_Nel_MidtermProject.pdf' },
+          { plate: 'Marvs Marfil, Biay Jacob',      src: 'Marvs_Marfil_Biay_Jacob_MidtermProject.pdf' },
+          { plate: 'Aruta King Israel',             src: 'Aruta_King Israel_MidtermProject1.pdf' },
+          { plate: 'Briones Alyanna',               src: 'Briones_Alyanna_MidtermProject.pdf' },
+          { plate: 'Camigla Joana Marie',           src: 'Camigla_JoanaMarie_MidtermProject1.pdf' },
+        ] },
+        { id: 'silentcomics', title: 'SILENT COMICS', entries: [
+          { plate: 'Vargas Rogian',                 src: 'Vargas_Rogian_MidtermProject.pdf' },
+          { plate: 'Goron Dimple Dennise',          src: 'Goron_DimpleDennise_MidtermProject.pdf' },
+          { plate: 'Gelvoria Re-Mar',               src: 'Gelvoria_Re-Mar_MidtermProject.pdf' },
+        ] },
+        { id: 'digitalart', title: 'DIGITAL ART GALLERY', entries: [
+          { plate: 'Teberio Prince Ashley',         src: 'Teberio_PrinceAshley_MidtermProject.pdf' },
+          { plate: 'Javier Shan Aeron',             src: 'Javier_Shan Aeron_MidtermProject.pdf' },
+          { plate: 'Amatorio, Concepcion',          src: 'Group 3_Concepcion_MidtermProject.pdf' },
+          { plate: 'Dickenson, Guico, Lastimoso, Luma, Ochoa, Villafuerte', src: 'Group001_Lastimoso_MidtermProject1.pdf' },
+          { plate: 'Tolentino David Justin',        src: 'Tolentino_DavidJustin_MidtermProject.pdf' },
+        ] },
+        { id: 'museumbox', title: 'MUSEUM IN A BOX', entries: [
+          { plate: 'Halcon Lovely AC',              src: 'Halcon_LovelyAC_MidtermProject.pdf' },
+          { plate: 'Esporas, Dagangon, Olaes, Reyes, Salufrania', src: 'Group1_Olaes_MidtermProject .pdf' },
+          { plate: 'Bancal Allen',                  src: 'Bancal_Allen_MidtermProject.pdf' },
+        ] },
+      ];
 
-      const GALLERY_SCREEN_DEFAULTS = {
-        pdfs: [''],
-        plate: (n) => 'SCREEN ' + n
-      };
-      const GALLERY_SCREENS = {
-        1: { src: 'A\u00f1onuevo_Rudy_MidtermProject.pdf',   plate: 'Añonuevo Rudy' , move: { y: 0, x: 0.35, z: 0}, rotate: { y: 0 }},
-        2: { src: 'Aruta_King Israel_MidtermProject1.pdf', plate: 'Aruta King Israel' },
-        3: { src: 'Bancal_Allen_MidtermProject.pdf', plate: 'Bancal Allen' },
-        4: { src: 'Briones_Alyanna_MidtermProject.pdf', plate: 'Briones Alyanna' },
-        13: { src: 'Camigla_JoanaMarie_MidtermProject1.pdf',   plate: 'Camigla Joana Marie' , move: { y: 0, x: 0.35, z: 0 }, rotate: { y: 0 }},
-        14: { src: 'Chavez_DanMark_MidtermProject.pdf', plate: 'Chavez DanMark' },
-        15: { src: 'Gelvoria_Re-Mar_MidtermProject.pdf', plate: 'Gelvoria Re-Mar' },
-        25: { src: 'Goron_DimpleDennise_MidtermProject.pdf', plate: 'Goron Dimple Dennise' , move: { y: 0, x: 0, z: -0.35 }, rotate: { y: 0 }},
-        26: { src: 'Group 3_Concepcion_MidtermProject.pdf',   plate: 'Amatorio, Concepcion' },
-        27: { src: 'Group_4_Mission_MidtermProject.pdf', plate: 'Ani, Aluag, Briones, Legasto, Orosco, Rosas, Mission' },
-        37: { src: 'Group001_Lastimoso_MidtermProject1.pdf', plate: 'Dickenson, Guico, Lastimoso, Luma, Ochoa, Villafuerte' , move: { y: 0, x: 0, z: -0.35 }, rotate: { y: 0 }},
-        38: { src: 'Group1_Olaes_MidtermProject .pdf',   plate: 'Esporas, Dagangon, Olaes, Reyes, Salufrania' },
-        39: { src: 'Group2_Macaraig_MidtermProject1.pdf', plate: 'Macaraig, De Guzman, Quedado, Sison, Talisic, Velasquez' },
-        49: { src: 'Group6_Corrales_MidtermProject.pdf',   plate: 'Corrales, Bulalaque' , move: { y: 0, x: -0.35, z: 0 }, rotate: { y: 0 }},
-        50: { src: 'Group7_Toroganan_MidtermProject1.pdf', plate: 'Justin Marfil, Toroganan' },
-        51: { src: 'Halcon_LovelyAC_MidtermProject.pdf', plate: 'Halcon LovelyAC' },
-        61: { src: 'Javier_Shan Aeron_MidtermProject.pdf', plate: 'Javier Shan Aeron' , move: { y: 0, x: -0.35, z: 0 }, rotate: { y: 0 }},
-        62: { src: 'Marvs_Marfil_Biay_Jacob_MidtermProject.pdf',   plate: 'Marvs Marfil, Biay Jacob' },
-        63: { src: 'Mendoza_Christia_Nel_MidtermProject.pdf', plate: 'Mendoza Christia Nel' },
-        73: { src: 'Palmares_Keliane_MidtermProject.pdf',   plate: 'Palmares Keliane' , move: { y: 0, x: 0, z: 0.35 }, rotate: { y: 0 }},
-        74: { src: 'Palmes_JhonCristofer_MidtermProject.pdf', plate: 'Palmes Jhon Cristofer' },
-        75: { src: 'Rivera_Ayrah_MidtermProject.pdf', plate: 'Rivera Ayrah' },
-        76: { src: 'Teberio_PrinceAshley_MidtermProject.pdf', plate: 'Teberio Prince Ashley' },
-        85: { src: 'Tolentino_DavidJustin_MidtermProject.pdf', plate: 'Tolentino David Justin' , move: { y: 0, x: 0, z: 0.35 }, rotate: { y: 0 }},
-        86: { src: 'Vargas_Rogian_MidtermProject.pdf', plate: 'Vargas Rogian' },
-        87: { src: 'Vasquez_Aaron_MidtermProject.pdf', plate: 'Vasquez Aaron' },
+      const GALLERY_SCREEN_DEFAULTS = { pdfs: [''], plate: (n) => 'SCREEN ' + n };
+      const GALLERY_SCREENS = {}, WEB_SCREENS = {};
+      (function () {
+        let n = 0;
+        GALLERY_HALLS.forEach((h) => (h.entries || []).forEach((e) => {
+          n++; GALLERY_SCREENS[n] = { src: e.src || '', plate: e.plate, move: e.move, rotate: e.rotate };
+          if (e.web) WEB_SCREENS[n] = { src: e.web, title: e.title || e.plate, plate: e.plate };
+        }));
+      })();
 
+      const PENTAGON_SCREENS = {
+        1: '1.jpg',
+        2: '2.jpg',
+        3: '3.jpg',
+        4: '4.jpg',
+        5: '5.jpg',
+        6: '6.jpg',
+        7: '7.jpg',
+        8: '8.jpg',
+        9: '9.jpg',
+        10: '10.jpg',
+        11: '11.jpg',
+        12: '12.jpg',
+        13: '13.jpg',
+        14: '14.jpg',
+        15: '15.jpg',
+        16: '16.jpg',
+        17: '17.jpg',
+        18: '18.jpg',
+        19: '19.jpg',
+        20: '20.jpg',
+        21: '21.jpg',
+        22: '22.jpg',
+        23: '23.jpg',
+        24: '24.jpg',
+        25: '25.jpg',
+        26: '26.jpg',
+        27: '27.jpg',
+        28: '28.jpg',
+        29: '29.jpg',
+        30: '30.jpg',
+        31: '31.jpg',
+        32: '32.jpg',
+        33: '33.jpg',
+        34: '34.jpg',
+        35: '35.jpg',
+        36: '36.jpg',
+        37: '37.jpg',
+        38: '38.jpg',
+        39: '39.jpg',
+        40: '40.jpg',
+        41: '41.jpg',
+        42: '42.jpg',
+        43: '43.jpg',
+        44: '44.jpg',
+        45: '45.jpg',
+        46: '46.jpg',
+        47: '47.jpg',
+        48: '48.jpg',
+        49: '49.jpg',
+        50: '50.jpg'
       };
 
 
@@ -440,11 +518,13 @@
       const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.15, 700);
       camera.rotation.order = 'YXZ';
 
-      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      const renderer = new THREE.WebGLRenderer({ antialias: PERF.aa, powerPreference: 'high-performance' });
       renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.setPixelRatio(PERF.dprCap);
+      renderer.shadowMap.enabled = PERF.shadows;
+      renderer.shadowMap.autoUpdate = false;
+      renderer.shadowMap.needsUpdate = true;
+      renderer.shadowMap.type = PERF.tier === 'high' ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.05;
       container.appendChild(renderer.domElement);
@@ -453,12 +533,12 @@
       const ambientLight = new THREE.AmbientLight(0xfff7ed, 0.25); scene.add(ambientLight);
       const sunLight = new THREE.DirectionalLight(0xfff3d6, 1.85);
       sunLight.position.set(24, 34, 22); sunLight.castShadow = true;
-      sunLight.shadow.mapSize.width = 2048; sunLight.shadow.mapSize.height = 2048;
+      sunLight.shadow.mapSize.width = PERF.shadowSize; sunLight.shadow.mapSize.height = PERF.shadowSize;
       sunLight.shadow.camera.near = 2; sunLight.shadow.camera.far = 110;
       const dShadow = 34;
       sunLight.shadow.camera.left = -dShadow; sunLight.shadow.camera.right = dShadow;
       sunLight.shadow.camera.top = dShadow; sunLight.shadow.camera.bottom = -dShadow;
-      sunLight.shadow.bias = -0.0005; scene.add(sunLight); scene.add(sunLight.target);
+      sunLight.shadow.bias = PERF.shadowSize >= 2048 ? -0.0005 : -0.001; scene.add(sunLight); scene.add(sunLight.target);
       const sunOffset = new THREE.Vector3(24, 34, 22);
 
       const interiorLights = [];
@@ -473,6 +553,11 @@
       addRoomLight(7.8, 7.6, 6.5, 0xffdca8, 1.05, 18);
       addRoomLight(8.2, 7.6, -11.2, 0xffdfb0, 0.8, 14);
       addRoomLight(18.0, 7.5, -3.0, 0xffedd1, 0.65, 20);
+      const houseLights = interiorLights.slice(); let houseLightsOn = true;
+      function updateHouseLights(px, pz, force) {
+        const d = Math.hypot(px - HOUSE_OFFSET.x, pz - HOUSE_OFFSET.z), want = houseLightsOn ? d < 120 : d < 90;
+        if (force || want !== houseLightsOn) { houseLightsOn = want; for (const it of houseLights) it.light.visible = want; }
+      }
 
       const mats = {
         extWall: new THREE.MeshStandardMaterial({ color: 0xeae5dc, roughness: 0.85, metalness: 0.02 }),
@@ -1017,23 +1102,13 @@
         scene.updateMatrixWorld(true);
       })();
 
-      createBox(mats.marbleWhite, [35, 0.08, 35], [0, 0.02, 0], false, { castShadow: false });
-
-      for (const [x, z] of [[17.5, 9], [17.5, -9], [-17.5, 9], [-17.5, -9]]) addWallSegment({ x, y: 5, z, w: 3, h: 10, d: 3, mat: mats.cabinetWhite });
-      for (const [x, z] of [[-9, 17.5], [-9, -17.5], [9, 17.5], [9, -17.5]]) addWallSegment({ x, y: 5, z, w: 3, h: 10, d: 3, mat: mats.cabinetWhite });
-
-      addWallSegment({ x: 14.2,  y: 5, z: 14.2,  w: WALL_T_INT, h: 10, d: 10, rotY: -45, mat: mats.cabinetWhite });
-      addWallSegment({ x: 14.2,  y: 5, z: -14.2, w: WALL_T_INT, h: 10, d: 10, rotY: 45,  mat: mats.cabinetWhite });
-      addWallSegment({ x: -14.2, y: 5, z: 14.2,  w: WALL_T_INT, h: 10, d: 10, rotY: 45,  mat: mats.cabinetWhite });
-      addWallSegment({ x: -14.2, y: 5, z: -14.2, w: WALL_T_INT, h: 10, d: 10, rotY: -45, mat: mats.cabinetWhite });
-
       const museumCeiling = new THREE.Group(); museumCeiling.name = 'museumCeiling'; scene.add(museumCeiling);
       const museumUpdaters = [];
       function updateMuseum(now, dt) { for (let i = 0; i < museumUpdaters.length; i++) museumUpdaters[i](now, dt); }
 
       function mulberry32(a) { return function () { let t = a += 0x6D2B79F5; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
       const galFont = "Georgia, 'Times New Roman', serif";
-      const MAX_ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 1);
+      const MAX_ANISO = Math.min(PERF.anis, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 1);
       function canvasTex(w, h, draw, repeat) {
         const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
         const t = new THREE.CanvasTexture(c); t.anisotropy = MAX_ANISO;
@@ -1117,12 +1192,22 @@
         g.font = '22px sans-serif'; g.fillStyle = '#94a3b8'; g.fillText('step closer to load', w / 2, h / 2 + 22);
       });
       const pdfPlaceholderMat = new THREE.MeshBasicMaterial({ map: pdfPlaceholderTex, toneMapped: false });
+      const webPlaceholderMat = new THREE.MeshBasicMaterial({ toneMapped: false, map: canvasTex(512, 320, (g, w, h) => {
+        g.fillStyle = '#1e293b'; g.fillRect(0, 0, w, h); g.strokeStyle = '#d4af37'; g.lineWidth = 5; g.strokeRect(10, 10, w - 20, h - 20);
+        g.fillStyle = '#f8fafc'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 60px sans-serif'; g.fillText('WEBSITE', w / 2, h / 2 - 28);
+        g.font = '26px sans-serif'; g.fillStyle = '#94a3b8'; g.fillText('step closer to open', w / 2, h / 2 + 30);
+      }) });
+      const emptyPlaceholderMat = new THREE.MeshBasicMaterial({ toneMapped: false, map: canvasTex(256, 340, (g, w, h) => {
+        g.fillStyle = '#1b2230'; g.fillRect(0, 0, w, h); g.strokeStyle = '#334155'; g.lineWidth = 4; g.setLineDash([14, 10]); g.strokeRect(12, 12, w - 24, h - 24); g.setLineDash([]);
+        g.fillStyle = '#64748b'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 34px sans-serif'; g.fillText('NO PDF', w / 2, h / 2 - 16);
+        g.font = '22px sans-serif'; g.fillText('assigned yet', w / 2, h / 2 + 24);
+      }) });
 
       function plateTexture(text) {
-        return canvasTex(512, 128, (g, w, h) => {
+        return canvasTex(PERF.tier === 'low' ? 256 : 512, PERF.tier === 'low' ? 64 : 128, (g, w, h) => {
           const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#e9cf8a'); gr.addColorStop(1, '#b08d3a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
           g.strokeStyle = '#6b4f17'; g.lineWidth = 6; g.strokeRect(5, 5, w - 10, h - 10);
-          let size = 64; g.font = `bold ${size}px ${galFont}`; while (g.measureText(text).width > w - 50 && size > 16) { size -= 2; g.font = `bold ${size}px ${galFont}`; }
+          let size = h / 2; g.font = `bold ${size}px ${galFont}`; while (g.measureText(text).width > w - 50 && size > h / 8) { size -= 2; g.font = `bold ${size}px ${galFont}`; }
           g.fillStyle = '#2a1c05'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, h / 2 + 3);
         });
       }
@@ -1181,7 +1266,20 @@
         });
       }
 
-      const HALL_BAY = 6.2, HALL_NB = 12, HALL_U0 = 19, HALL_U1 = 19 + 6.2 * 12, HALL_HW = 9, HALL_WH = 10, VAULT_RISE = 6.5, VAULT_RX = 8.79;
+      const HALL_BAY = 6.2, HALL_NB = 5, HALL_HW = 9, HALL_WH = 10, VAULT_RISE = 6.5, VAULT_RX = 8.79;
+      const ATRIUM_AP = 20;
+      const HALL_U0 = ATRIUM_AP + 1.5, HALL_U1 = HALL_U0 + HALL_BAY * HALL_NB;
+      const RING_W = 12;
+      const COS36 = Math.cos(36 * DEG), SIN54 = Math.sin(54 * DEG), COT54 = Math.cos(54 * DEG) / SIN54;
+      const RING_RI = HALL_U1 + VAULT_RX * COT54;
+      const RING_AI = RING_RI * COS36, RING_AC = RING_AI + RING_W / 2, RING_AO = RING_AC + RING_W / 2;
+      const RING_RC = RING_AC / COS36, RING_RO = RING_AO / COS36;
+      const hallTheta = (k) => k * 72 * DEG;
+      const hallPsi = (k) => Math.atan2(-Math.cos(hallTheta(k)), Math.sin(hallTheta(k)));
+      const polarPt = (k, R, extraDeg = 0) => { const t = hallTheta(k) + extraDeg * DEG; return [R * Math.sin(t), R * Math.cos(t)]; };
+      const MUSEUM_MAP = { shapes: [], ringOuter: [], ringInner: [] };
+
+      function addOBB(cx, cz, hx, hz, rotY, y0, y1) { const o = { cx, cz, hx, hz, rotY, cos: Math.cos(rotY), sin: Math.sin(rotY), minY: y0, maxY: y1, active: true }; obbWalls.push(o); return o; }
 
       function archGeo(u0, u1, rx, ry, a0, a1, su, sa, cu, ca, flip) {
         const pos = [], nor = [], uv = [], idx = [], sgn = flip ? -1 : 1;
@@ -1208,136 +1306,97 @@
         sh.lineTo(-(rx - th), 0); sh.absellipse(0, 0, rx - th, ry - th, Math.PI, 0, true, 0);
         return new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false, curveSegments: 28 });
       }
-
       function galBox(par, mat, w, h, d, x, y, z, cast = false) {
         const m = resolveMat(mat), mesh = new THREE.Mesh(applyWorldUV(new THREE.BoxGeometry(w, h, d), w, h, d, m), m);
         mesh.position.set(x, y, z); mesh.castShadow = cast; mesh.receiveShadow = true; par.add(mesh); return mesh;
       }
+      function flatPoly(par, mat, pts, y, cell, receive = true) {
+        const sh = new THREE.Shape(); pts.forEach(([x, z], i) => (i ? sh.lineTo(x, -z) : sh.moveTo(x, -z)));
+        const geo = new THREE.ShapeGeometry(sh); geo.rotateX(-Math.PI / 2);
+        const p = geo.attributes.position, uv = geo.attributes.uv;
+        for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / cell, p.getZ(i) / cell);
+        const mesh = new THREE.Mesh(geo, mat); mesh.position.y = y; mesh.receiveShadow = receive; par.add(mesh); return mesh;
+      }
+      const matCell = (m) => (m.map && m.userData.tile ? m.userData.tile[0] * m.map.repeat.x : 4);
 
       const gallerySlots = [];
-      function addPdfFrame(par, cx, cy, cz, rotY, w = 3.9, h = 5.1) {
+      function addPdfFrame(par, cx, cy, cz, rotY, w = 3.9, h = 5.1, plateRel) {
         const grp = new THREE.Group(); grp.position.set(cx, cy, cz); grp.rotation.y = rotY; par.add(grp);
         galBox(grp, GM.frameGold, w + 0.7, h + 0.7, 0.16, 0, 0, 0.06);
         galBox(grp, GM.darkWood, w + 0.36, h + 0.36, 0.2, 0, 0, 0.07);
         galBox(grp, GM.frameGold, w + 0.14, h + 0.14, 0.22, 0, 0, 0.08);
-        const cv = new THREE.Mesh(new THREE.PlaneGeometry(w, h), pdfPlaceholderMat); cv.position.z = 0.2; grp.add(cv);
-        const plateY = -(h / 2 + 0.95), plateMat = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.1, emissive: 0xffffff, emissiveIntensity: 0.4 });
+        const cv = new THREE.Mesh(new THREE.PlaneGeometry(w, h), pdfPlaceholderMat); cv.position.z = 0.2; cv.userData.keep = true; grp.add(cv);
+        const plateY = plateRel !== undefined ? plateRel : -(h / 2 + 0.95), plateMat = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.1, emissive: 0xffffff, emissiveIntensity: 0.4 });
         galBox(grp, GM.brass, 2.0, 0.58, 0.08, 0, plateY, 0.2);
-        const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.48), plateMat); plate.position.set(0, plateY, 0.25); grp.add(plate);
+        const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.48), plateMat); plate.position.set(0, plateY, 0.25); plate.userData.keep = true; grp.add(plate);
         const setPlate = (txt) => { if (plateMat.map) plateMat.map.dispose(); plateMat.map = plateMat.emissiveMap = plateTexture(String(txt)); plateMat.needsUpdate = true; };
         setPlate('SCREEN ' + (gallerySlots.length + 1));
-        gallerySlots.push({ plane: cv, w, h, setPlate, grp });
+        gallerySlots.push({ plane: cv, plate, w, h, setPlate, grp });
         galBox(grp, GM.brass, Math.min(2.0, w * 0.5), 0.1, 0.3, 0, h / 2 + 0.58, 0.28);
         galBox(grp, GM.glowWarm, Math.min(1.7, w * 0.44), 0.03, 0.2, 0, h / 2 + 0.5, 0.32);
         return grp;
       }
 
-      function addChandelier(par, u, vy) {
-        const grp = new THREE.Group(); grp.position.set(u, 0, 0); par.add(grp);
+      const displaySlots = [];
+      function addDisplayFrame(par, cx, cy, cz, rotY, w, h) {
+        const grp = new THREE.Group(); grp.position.set(cx, cy, cz); grp.rotation.y = rotY; par.add(grp);
+        galBox(grp, GM.frameGold, w + 0.7, h + 0.7, 0.16, 0, 0, 0.06);
+        galBox(grp, GM.darkWood, w + 0.36, h + 0.36, 0.2, 0, 0, 0.07);
+        galBox(grp, GM.frameGold, w + 0.14, h + 0.14, 0.22, 0, 0, 0.08);
+        const cv = new THREE.Mesh(new THREE.PlaneGeometry(w, h), pdfPlaceholderMat); cv.position.z = 0.2; cv.userData.keep = true; grp.add(cv);
+        galBox(grp, GM.brass, Math.min(2.0, w * 0.5), 0.1, 0.3, 0, h / 2 + 0.58, 0.28);
+        displaySlots.push({ plane: cv, w, h, grp });
+      }
+
+      const windowTex = canvasTex(128, 256, (g, w, h) => {
+        const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#f2f8ff'); gr.addColorStop(1, '#bcd8f5'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+        g.strokeStyle = '#47566a'; g.lineWidth = 5; g.strokeRect(0, 0, w, h); g.lineWidth = 3; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h * 0.33); g.lineTo(w, h * 0.33); g.moveTo(0, h * 0.66); g.lineTo(w, h * 0.66); g.stroke();
+      });
+      const windowMat = new THREE.MeshBasicMaterial({ map: windowTex, side: THREE.DoubleSide });
+      museumUpdaters.push(() => { const n = state.isNight, t = Math.min(1, state.sunValue / 55); windowMat.color.setRGB(n ? 0.08 : 0.55 + 0.45 * t, n ? 0.12 : 0.5 + 0.5 * t, n ? 0.22 : 0.45 + 0.55 * t); });
+      function addGlowWindow(par, x, y, z, rotY, w, h) {
+        const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = rotY; par.add(grp);
+        galBox(grp, GM.stone, w + 0.7, h + 0.7, 0.14, 0, 0, 0.03); galBox(grp, GM.frameGold, w + 0.3, h + 0.3, 0.16, 0, 0, 0.05);
+        const pane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), windowMat); pane.position.z = 0.14; grp.add(pane);
+        galBox(grp, GM.stone, w + 1.0, 0.26, 0.4, 0, -h / 2 - 0.4, 0.12);
+      }
+
+      function addChandelier(par, x, z, vy) {
+        const grp = new THREE.Group(); grp.position.set(x, 0, z); par.add(grp);
         const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 3.2, 6), GM.brass); chain.position.y = vy + 1.6; grp.add(chain);
         const ring = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.07, 8, 40), GM.brass); ring.rotation.x = Math.PI / 2; ring.position.y = vy; grp.add(ring);
         const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.05, 8, 32), GM.brass); ring2.rotation.x = Math.PI / 2; ring2.position.y = vy - 0.35; grp.add(ring2);
         for (let i = 0; i < 10; i++) {
-          const a = i / 10 * 6.2832, x = Math.cos(a) * 1.35, z = Math.sin(a) * 1.35;
-          const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.05, 0.28, 8), GM.brass); cup.position.set(x, vy + 0.18, z); grp.add(cup);
-          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), GM.glowWarm); bulb.position.set(x, vy + 0.42, z); grp.add(bulb);
-          const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffd9a0, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.55 })); gl.scale.set(0.9, 0.9, 1); gl.position.set(x, vy + 0.42, z); grp.add(gl);
+          const a = i / 10 * 6.2832, bx = Math.cos(a) * 1.35, bz = Math.sin(a) * 1.35;
+          const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.05, 0.28, 8), GM.brass); cup.position.set(bx, vy + 0.18, bz); grp.add(cup);
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), GM.glowWarm); bulb.position.set(bx, vy + 0.42, bz); grp.add(bulb);
         }
+        const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffd9a0, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.5 })); gl.scale.set(5.2, 5.2, 1); gl.position.set(0, vy + 0.3, 0); grp.add(gl);
         const drop = new THREE.Mesh(new THREE.OctahedronGeometry(0.3), GM.glowWarm); drop.scale.y = 1.7; drop.position.y = vy - 0.85; grp.add(drop);
         const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.9, 6), GM.brass); spoke.position.y = vy - 0.55; grp.add(spoke);
       }
-
-      const HALLS = [
-        { id: 'east',  label: 'EAST GALLERY',  theta: 0,             wall: { color: 0x0b3856 }, floor: mats.marbleWhite,   fk: 0.4,  runner: true,  coffer: ['#e8d7a8', '#b98a2c'], glass: ['#d62839', '#2a6fdb', '#f2b134', '#1b998b', '#7b2cbf'], paint: 0,  sculpt: 'knot' },
-        { id: 'north', label: 'NORTH GALLERY', theta: Math.PI / 2,   wall: { mat: mats.damask }, floor: mats.checkerMarble, fk: 0.35, runner: false, coffer: ['#d9c3a0', '#8c2f3d'], glass: ['#8c1c2b', '#e08e45', '#f4d58d', '#386fa4', '#59a5d8'], paint: 3,  sculpt: 'vase' },
-        { id: 'west',  label: 'WEST GALLERY',  theta: Math.PI,       wall: { color: 0xaaa497 }, floor: mats.parquet,       fk: 0.2,  runner: false, coffer: ['#efe8d8', '#a59878'], glass: ['#2d6a4f', '#95d5b2', '#ffd166', '#118ab2', '#ef476f'], paint: 6,  sculpt: 'bust', skip: { side: 1, bay: 2 } },
-        { id: 'south', label: 'SOUTH GALLERY', theta: -Math.PI / 2,  wall: { color: 0x1d4a44 }, floor: mats.travertine,    fk: 0.25, runner: true,  coffer: ['#dcd0b0', '#2f7a6d'], glass: ['#0b6e4f', '#f2c14e', '#d1495b', '#3a86ff', '#8338ec'], paint: 10, sculpt: 'armillary' }
-      ];
+      function addBench(par, x, y, z, rotY, len) {
+        const b = new THREE.Group(); b.position.set(x, 0, z); b.rotation.y = rotY; par.add(b);
+        galBox(b, GM.leather, len, 0.38, 1.25, 0, 1.45, 0, true); galBox(b, GM.darkWood, len + 0.1, 0.18, 1.35, 0, 1.17, 0);
+        for (const lx of [-1, 1]) galBox(b, GM.darkWood, 0.2, 1.1, 1.25, lx * (len / 2 - 0.2), 0.55, 0);
+      }
+      function addPlant(par, x, z) {
+        galBox(par, GM.stoneDark, 1.0, 1.1, 1.0, x, 0.55, z, true);
+        const leaf = galMat({ color: 0x2f6b3a, roughness: 0.8 }, 0.1);
+        for (let i = 0; i < 7; i++) { const a = i / 7 * 6.2832, l = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 8), leaf); l.scale.set(0.7, 1.6, 0.7); l.position.set(x + Math.cos(a) * 0.45, 2.1 + (i % 3) * 0.35, z + Math.sin(a) * 0.45); l.rotation.set(Math.sin(a) * 0.5, 0, -Math.cos(a) * 0.5); par.add(l); }
+      }
+      const MEDALLION_TEX = medallionTexture();
       const HALL_ARMILLARIES = [], HALL_KNOTS = [];
-
-      function buildHall(H, hi) {
-        const th = H.theta, g = new THREE.Group(); g.rotation.y = th; g.name = 'hall_' + H.id; scene.add(g);
-        const gc = new THREE.Group(); gc.rotation.y = th; museumCeiling.add(gc);
-        const cs = Math.round(Math.cos(th)), sn = Math.round(Math.sin(th));
-        const toW = (u, v) => [u * cs + v * sn, -u * sn + v * cs];
-        const col = (u0, u1, v0, v1, y0, y1) => {
-          const p = [[u0, v0], [u0, v1], [u1, v0], [u1, v1]].map(([u, v]) => toW(u, v)), xs = p.map((q) => q[0]), zs = p.map((q) => q[1]);
-          return addCollider(Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs), y0, y1);
-        };
-        const U0 = HALL_U0, U1 = HALL_U1, UW1 = U1 + 0.42, LEN = UW1 - U0, UC = (U0 + UW1) / 2, WH = HALL_WH;
-        const wallMat = H.wall.mat || new THREE.MeshStandardMaterial({ color: H.wall.color, roughness: 0.92, metalness: 0 });
-        const floorMat = withEnv(H.floor, H.fk * 0.6); floorMat.color.setHex(0xb9b5ac);
-
-        galBox(g, floorMat, U1 - 17.5 + 0.4, 0.08, 18.6, (17.5 + U1 + 0.4) / 2, 0.02, 0);
-        if (H.runner) {
-          { const rm = mats.redCarpet.clone(); rm.userData.tile = mats.redCarpet.userData.tile; rm.color.setHex(0x8a6a6a); galBox(g, rm, U1 - 20, 0.025, 4.4, (20 + U1) / 2, 0.075, 0); }
-          for (const sv of [-1, 1]) galBox(g, GM.frameGold, U1 - 20, 0.03, 0.14, (20 + U1) / 2, 0.078, sv * 2.3);
-        }
-
-        const wains = H.id === 'west' ? GM.stone : mats.walnutPanel;
-        for (const sv of [-1, 1]) {
-          galBox(g, wallMat, LEN, WH, 0.42, UC, WH / 2, sv * HALL_HW, true);
-          col(U0, UW1, sv * HALL_HW - 0.21, sv * HALL_HW + 0.21, 0, WH);
-          galBox(g, wains, U1 - U0, 3.0, 0.14, (U0 + U1) / 2, 1.5, sv * 8.72);
-          galBox(g, GM.frameGold, U1 - U0, 0.18, 0.22, (U0 + U1) / 2, 3.09, sv * 8.68);
-          galBox(g, GM.darkWood, U1 - U0, 0.42, 0.24, (U0 + U1) / 2, 0.21, sv * 8.67);
-          galBox(g, mats.cabinetWhite, U1 - U0, 0.28, 0.5, (U0 + U1) / 2, 9.84, sv * 8.54);
-          galBox(g, mats.cabinetWhite, U1 - U0, 0.22, 0.78, (U0 + U1) / 2, 9.6, sv * 8.4);
-          galBox(g, GM.frameGold, U1 - U0, 0.08, 0.84, (U0 + U1) / 2, 9.46, sv * 8.37);
-        }
-        galBox(g, wallMat, 0.42, WH, 18.84, U1 + 0.21, WH / 2, 0, true);
-        col(U1, UW1, -9.21, 9.21, 0, WH);
-        const gs = new THREE.Shape(); gs.moveTo(VAULT_RX, 0); gs.absellipse(0, 0, VAULT_RX, VAULT_RISE, 0, Math.PI, false, 0); gs.lineTo(VAULT_RX, 0);
-        const gable = new THREE.Mesh(new THREE.ShapeGeometry(gs, 28), wallMat); gable.rotation.y = -Math.PI / 2; gable.position.set(U1, WH, 0); gc.add(gable);
-
-        const NB = HALL_NB, edges = Array.from({ length: NB + 1 }, (_, i) => U0 + HALL_BAY * i);
-        for (const sv of [-1, 1]) {
-          for (let i = 0; i <= NB; i++) {
-            const pu = i === 0 ? U0 + 0.7 : (i === NB ? U1 - 0.7 : edges[i]), pv = sv * 8.5;
-            galBox(g, GM.stone, 1.5, 1.0, 0.8, pu, 0.5, sv * 8.38);
-            galBox(g, GM.stone, 1.0, 7.9, 0.56, pu, 4.95, pv, true);
-            galBox(g, GM.stone, 1.4, 0.45, 0.72, pu, 9.15, sv * 8.44);
-            galBox(g, GM.frameGold, 1.0, 7.0, 0.05, pu, 4.9, sv * 8.2);
-          }
-          for (let b = 0; b < NB; b++) addPdfFrame(g, (edges[b] + edges[b + 1]) / 2, 5.95, sv * 8.74, sv > 0 ? Math.PI : 0);
-        }
-
-        const ct = cofferTexture(H.coffer[0], H.coffer[1]);
-        const vMat = new THREE.MeshStandardMaterial({ map: ct, roughness: 0.7, metalness: 0.05, emissive: 0x4a3818, emissiveIntensity: 0.55 });
-        const d = 15 * Math.PI / 180, aA = Math.PI / 2 - d, aB = Math.PI / 2 + d, VL0 = 16;
-        const sideL = new THREE.Mesh(archGeo(VL0, U1, VAULT_RX, VAULT_RISE, 0, aA, 4, 14, 3.1, 4), vMat), sideR = new THREE.Mesh(archGeo(VL0, U1, VAULT_RX, VAULT_RISE, aB, Math.PI, 4, 14, 3.1, 4), vMat);
-        sideL.position.y = sideR.position.y = WH; gc.add(sideL, sideR);
-        const skyMat = new THREE.MeshBasicMaterial({ map: skylightTex, side: THREE.DoubleSide });
-        const sky = new THREE.Mesh(archGeo(VL0, U1, VAULT_RX, VAULT_RISE, aA, aB, 4, 6, 3.1, 4), skyMat); sky.position.y = WH; gc.add(sky);
-        const roofMat = new THREE.MeshStandardMaterial({ color: 0x3a4351, roughness: 0.72, metalness: 0.15 });
-        const roof = new THREE.Mesh(archGeo(VL0, U1 + 0.45, VAULT_RX + 0.7, VAULT_RISE + 0.75, 0, Math.PI, 4, 28, 3.1, 4, true), roofMat); roof.position.y = WH - 0.05; gc.add(roof);
-        const fas = new THREE.Mesh(ribGeo(VAULT_RX + 0.75, VAULT_RISE + 0.8, 1.15, 0.55), GM.stone); fas.rotation.y = Math.PI / 2; fas.position.set(VL0 - 0.55, WH - 0.05, 0); gc.add(fas);
-        const capS = new THREE.Shape(); capS.moveTo(VAULT_RX + 0.7, 0); capS.absellipse(0, 0, VAULT_RX + 0.7, VAULT_RISE + 0.75, 0, Math.PI, false, 0); capS.lineTo(VAULT_RX + 0.7, 0);
-        const roofCap = new THREE.Mesh(new THREE.ShapeGeometry(capS, 28), roofMat); roofCap.rotation.y = Math.PI / 2; roofCap.position.set(U1 + 0.45, WH - 0.05, 0); gc.add(roofCap);
-        const ribs = ribGeo(VAULT_RX + 0.05, VAULT_RISE + 0.05, 0.36, 0.7);
-        [VL0, ...edges.slice(1, NB), U1 - 0.7].forEach((ru) => { const rib = new THREE.Mesh(ribs, GM.stone); rib.rotation.y = Math.PI / 2; rib.position.set(ru - 0.35, WH, 0); gc.add(rib); });
-        museumUpdaters.push(() => { const n = state.isNight, t = Math.min(1, state.sunValue / 55); skyMat.color.setRGB(n ? 0.08 : 0.55 + 0.45 * t, n ? 0.12 : 0.5 + 0.5 * t, n ? 0.22 : 0.45 + 0.55 * t); });
-        [1, 4, 7, 10].forEach((b) => addChandelier(gc, (edges[b] + edges[b + 1]) / 2, 12.6));
-
-        const sTex = signTexture(H.label), sMat = new THREE.MeshStandardMaterial({ map: sTex, emissive: 0xffffff, emissiveMap: sTex, emissiveIntensity: 0.5, roughness: 0.5 });
-        for (const f of [-1, 1]) { const sp = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.1), sMat); sp.rotation.y = f * Math.PI / 2; sp.position.set(17.6 + f * 0.07, 12.4, 0); gc.add(sp); }
-        galBox(gc, GM.brass, 0.1, 1.2, 6.5, 17.6, 12.4, 0);
-        for (const sv of [-1, 1]) { const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 4.2, 6), GM.brass); rod.position.set(17.6, 14.5, sv * 2.8); gc.add(rod); }
-
-        [2, 6, 10].map((b) => (edges[b] + edges[b + 1]) / 2).forEach((bu) => {
-          galBox(g, GM.leather, 3.6, 0.38, 1.25, bu, 1.45, 0, true); galBox(g, GM.darkWood, 3.7, 0.18, 1.35, bu, 1.17, 0);
-          for (const lx of [-1.6, 1.6]) galBox(g, GM.darkWood, 0.2, 1.1, 1.25, bu + lx, 0.55, 0);
-          col(bu - 1.9, bu + 1.9, -0.7, 0.7, 0, 1.7);
-        });
-        [4, 8].forEach((bb) => { const pu = (edges[bb] + edges[bb + 1]) / 2; galBox(g, GM.pedestal, 2.0, 3.0, 2.0, pu, 1.5, 0, true); galBox(g, GM.frameGold, 2.2, 0.14, 2.2, pu, 3.07, 0); galBox(g, GM.pedestal, 2.3, 0.35, 2.3, pu, 0.18, 0);
+      function addSculptureStand(g, col, pu, kind) {
+        galBox(g, GM.pedestal, 2.0, 3.0, 2.0, pu, 1.5, 0, true); galBox(g, GM.frameGold, 2.2, 0.14, 2.2, pu, 3.07, 0); galBox(g, GM.pedestal, 2.3, 0.35, 2.3, pu, 0.18, 0);
         col(pu - 1.1, pu + 1.1, -1.1, 1.1, 0, 3.2);
         const sc = new THREE.Group(); sc.position.set(pu, 3.15, 0); g.add(sc);
-        if (H.sculpt === 'knot') { const k = new THREE.Mesh(new THREE.TorusKnotGeometry(0.62, 0.2, 140, 16, 2, 3), GM.gold); k.position.y = 1.15; sc.add(k); HALL_KNOTS.push(k); }
-        else if (H.sculpt === 'vase') {
+        if (kind === 'knot') { const k = new THREE.Mesh(new THREE.TorusKnotGeometry(0.62, 0.2, 140, 16, 2, 3), GM.gold); k.position.y = 1.15; sc.add(k); k.userData.keep = true; HALL_KNOTS.push(k); }
+        else if (kind === 'vase') {
           const prof = [[0.01, 0], [0.5, 0.04], [0.62, 0.3], [0.9, 0.85], [0.95, 1.2], [0.7, 1.7], [0.34, 2.0], [0.3, 2.3], [0.52, 2.5], [0.5, 2.56], [0.28, 2.38]].map(([x, y]) => new THREE.Vector2(x * 0.78, y * 0.82));
-          const v = new THREE.Mesh(new THREE.LatheGeometry(prof, 40), galMat({ color: 0x2a5fa6, roughness: 0.18, metalness: 0.1, side: THREE.DoubleSide }, 1.0)); sc.add(v);
+          sc.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 40), galMat({ color: 0x2a5fa6, roughness: 0.18, metalness: 0.1, side: THREE.DoubleSide }, 1.0)));
           const band = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.035, 8, 40), GM.gold); band.rotation.x = Math.PI / 2; band.position.y = 1.05; sc.add(band);
-        } else if (H.sculpt === 'bust') {
+        } else if (kind === 'bust') {
           const head = new THREE.Mesh(new THREE.SphereGeometry(0.52, 24, 18), GM.marble); head.scale.set(0.88, 1.1, 0.98); head.position.y = 1.95; sc.add(head);
           const nose = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), GM.marble); nose.scale.set(0.8, 1.5, 1.1); nose.position.set(0, 1.9, 0.5); sc.add(nose);
           const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.5, 14), GM.marble); neck.position.y = 1.3; sc.add(neck);
@@ -1347,35 +1406,176 @@
         } else {
           const arm = new THREE.Group(); arm.position.y = 1.35; sc.add(arm);
           [[0, 0], [Math.PI / 2, 0], [0.7, 0.7]].forEach(([rx, ry], i) => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.85 - i * 0.12, 0.035, 8, 48), GM.gold); r.rotation.set(rx, ry, 0); arm.add(r); });
-          const core = new THREE.Mesh(new THREE.SphereGeometry(0.28, 18, 14), galMat({ color: 0x2f7a6d, roughness: 0.2, metalness: 0.4 }, 1)); arm.add(core);
+          arm.add(new THREE.Mesh(new THREE.SphereGeometry(0.28, 18, 14), galMat({ color: 0x2f7a6d, roughness: 0.2, metalness: 0.4 }, 1)));
           const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.2, 0.5, 10), GM.gold); stand.position.y = 0.4; sc.add(stand);
-          HALL_ARMILLARIES.push(arm);
+          arm.userData.keep = true; HALL_ARMILLARIES.push(arm);
         }
-        const cs2 = new THREE.Mesh(new THREE.BoxGeometry(2.0, 2.9, 2.0), GM.glass); cs2.position.set(pu, 4.65, 0); g.add(cs2); });
-
-        const rt = roseTexture(H.glass, hi + 2);
-        const rose = new THREE.Mesh(new THREE.CircleGeometry(3.3, 56), new THREE.MeshBasicMaterial({ map: rt })); rose.rotation.y = -Math.PI / 2; rose.position.set(U1 - 0.04, 7.0, 0); g.add(rose);
-        const roseF = new THREE.Mesh(new THREE.TorusGeometry(3.38, 0.2, 10, 60), GM.frameGold); roseF.rotation.y = -Math.PI / 2; roseF.position.set(U1 - 0.1, 7.0, 0); g.add(roseF);
-        for (const sv of [-1, 1]) {
-          galBox(g, GM.pedestal, 1.3, 2.4, 1.3, U1 - 1.2, 1.2, sv * 5.6, true); col(U1 - 1.85, U1 - 0.55, sv * 5.6 - 0.65, sv * 5.6 + 0.65, 0, 2.6);
-          const prof = [[0.01, 0], [0.34, 0.05], [0.4, 0.4], [0.62, 1.1], [0.46, 1.7], [0.26, 1.95], [0.4, 2.1], [0.38, 2.16], [0.22, 2.05]].map(([x, y]) => new THREE.Vector2(x * 0.8, y * 0.78));
-          const urn = new THREE.Mesh(new THREE.LatheGeometry(prof, 32), galMat({ color: 0xece4d2, roughness: 0.3, side: THREE.DoubleSide }, 0.7)); urn.position.set(U1 - 1.2, 2.4, sv * 5.6); g.add(urn);
-        }
-        galBox(g, GM.darkWood, 1.0, 1.0, 5.4, U1 - 0.8, 0.5, 0, true); galBox(g, GM.frameGold, 1.05, 0.08, 5.5, U1 - 0.8, 1.02, 0); col(U1 - 1.3, U1 - 0.3, -2.7, 2.7, 0, 1.1);
-
-        [U0 + 19, U1 - 19].forEach((lu, k) => { const [lx, lz] = toW(lu, 0); addRoomLight(lx, 9.4, lz, k ? 0xffe3b8 : 0xffd9a0, 0.75, 48); });
+        const cs2 = new THREE.Mesh(new THREE.BoxGeometry(2.0, 2.9, 2.0), GM.glass); cs2.position.set(pu, 4.65, 0); g.add(cs2);
       }
-      HALLS.forEach(buildHall);
-      museumUpdaters.push((now, dt) => { HALL_KNOTS.forEach((k) => { k.rotation.y += dt * 0.8; k.rotation.x += dt * 0.3; }); HALL_ARMILLARIES.forEach((a) => { a.rotation.y += dt * 0.6; a.rotation.z += dt * 0.25; }); });
+
+      const HALL_STYLES = [
+        { wall: { color: 0x0b3856 }, floor: mats.marbleWhite,   fk: 0.4,  runner: true,  coffer: ['#e8d7a8', '#b98a2c'], glass: ['#d62839', '#2a6fdb', '#f2b134', '#1b998b', '#7b2cbf'], sculpt: 'knot' },
+        { wall: { mat: mats.damask }, floor: mats.checkerMarble, fk: 0.35, runner: false, coffer: ['#d9c3a0', '#8c2f3d'], glass: ['#8c1c2b', '#e08e45', '#f4d58d', '#386fa4', '#59a5d8'], sculpt: 'vase' },
+        { wall: { color: 0xaaa497 }, floor: mats.parquet,       fk: 0.2,  runner: false, coffer: ['#efe8d8', '#a59878'], glass: ['#2d6a4f', '#95d5b2', '#ffd166', '#118ab2', '#ef476f'], sculpt: 'bust' },
+        { wall: { color: 0x1d4a44 }, floor: mats.travertine,    fk: 0.25, runner: true,  coffer: ['#dcd0b0', '#2f7a6d'], glass: ['#0b6e4f', '#f2c14e', '#d1495b', '#3a86ff', '#8338ec'], sculpt: 'armillary' },
+        { wall: { color: 0x4a2d5c }, floor: mats.marbleWhite,   fk: 0.35, runner: true,  coffer: ['#e0d2e8', '#7b4a99'], glass: ['#6a4c93', '#ffca3a', '#ff595e', '#1982c4', '#8ac926'], sculpt: 'knot' }
+      ];
+
+      function buildHall(H, k) {
+        const ST = HALL_STYLES[k % HALL_STYLES.length], psi = hallPsi(k), cs = Math.cos(psi), sn = Math.sin(psi);
+        const g = new THREE.Group(); g.rotation.y = psi; g.name = 'hall_' + H.id; scene.add(g);
+        const gc = new THREE.Group(); gc.rotation.y = psi; gc.name = 'hallceil_' + H.id; museumCeiling.add(gc);
+        const toW = (u, v) => [u * cs + v * sn, -u * sn + v * cs];
+        const col = (u0, u1, v0, v1, y0, y1) => { const [cx, cz] = toW((u0 + u1) / 2, (v0 + v1) / 2); return addOBB(cx, cz, Math.abs(u1 - u0) / 2, Math.abs(v1 - v0) / 2, psi, y0, y1); };
+        const U0 = HALL_U0, U1 = HALL_U1, WH = HALL_WH, NB = HALL_NB, LEN = U1 + 0.25 - U0, UC = (U0 + U1 + 0.25) / 2;
+        const wallMat = ST.wall.mat || new THREE.MeshStandardMaterial({ color: ST.wall.color, roughness: 0.92, metalness: 0 });
+        const floorMat = withEnv(ST.floor, ST.fk * 0.6); floorMat.color.setHex(0xb9b5ac);
+        const edges = Array.from({ length: NB + 1 }, (_, i) => U0 + HALL_BAY * i), bayC = (b) => (edges[b] + edges[b + 1]) / 2;
+
+        galBox(g, floorMat, U1 - (ATRIUM_AP - 0.5), 0.08, 18.6, (ATRIUM_AP - 0.5 + U1) / 2, 0.02, 0);
+        flatPoly(g, floorMat, [[U1, HALL_HW - 0.21], [RING_RI, 0], [U1, -(HALL_HW - 0.21)]], 0.06, matCell(floorMat));
+        if (ST.runner) {
+          const rm = mats.redCarpet.clone(); rm.userData.tile = mats.redCarpet.userData.tile; rm.color.setHex(0x8a6a6a);
+          galBox(g, rm, U1 - ATRIUM_AP - 0.5, 0.025, 4.4, (ATRIUM_AP + 0.5 + U1) / 2, 0.075, 0);
+          for (const sv of [-1, 1]) galBox(g, GM.frameGold, U1 - ATRIUM_AP - 0.5, 0.03, 0.14, (ATRIUM_AP + 0.5 + U1) / 2, 0.078, sv * 2.3);
+        }
+        for (const sv of [-1, 1]) { galBox(g, mats.cabinetWhite, 3, 10, 3, ATRIUM_AP, 5, sv * HALL_HW, true); col(ATRIUM_AP - 1.5, ATRIUM_AP + 1.5, sv * HALL_HW - 1.5, sv * HALL_HW + 1.5, 0, 10); }
+        const wains = k === 2 ? GM.stone : mats.walnutPanel;
+        for (const sv of [-1, 1]) {
+          galBox(g, wallMat, LEN, WH, 0.42, UC, WH / 2, sv * HALL_HW, true);
+          col(U0, U1 + 0.25, sv * HALL_HW - 0.21, sv * HALL_HW + 0.21, 0, WH);
+          galBox(g, wains, U1 - U0, 3.0, 0.14, (U0 + U1) / 2, 1.5, sv * 8.72);
+          galBox(g, GM.frameGold, U1 - U0, 0.18, 0.22, (U0 + U1) / 2, 3.09, sv * 8.68);
+          galBox(g, GM.darkWood, U1 - U0, 0.42, 0.24, (U0 + U1) / 2, 0.21, sv * 8.67);
+          galBox(g, mats.cabinetWhite, U1 - U0, 0.28, 0.5, (U0 + U1) / 2, 9.84, sv * 8.54);
+          galBox(g, mats.cabinetWhite, U1 - U0, 0.22, 0.78, (U0 + U1) / 2, 9.6, sv * 8.4);
+          galBox(g, GM.frameGold, U1 - U0, 0.08, 0.84, (U0 + U1) / 2, 9.46, sv * 8.37);
+          for (let i = 0; i <= NB; i++) {
+            const pu = i === 0 ? U0 + 0.7 : (i === NB ? U1 - 0.7 : edges[i]);
+            galBox(g, GM.stone, 1.5, 1.0, 0.8, pu, 0.5, sv * 8.38); galBox(g, GM.stone, 1.0, 7.9, 0.56, pu, 4.95, sv * 8.5, true);
+            galBox(g, GM.stone, 1.4, 0.45, 0.72, pu, 9.15, sv * 8.44); galBox(g, GM.frameGold, 1.0, 7.0, 0.05, pu, 4.9, sv * 8.2);
+          }
+        }
+        const ents = H.entries || [], nb = Math.ceil(ents.length / 2), off = Math.max(0, Math.floor((NB - nb) / 2)), used = new Set();
+        ents.forEach((e, i) => {
+          const bay = off + Math.floor(i / 2), sv = i % 2 === 0 ? -1 : 1, web = !!e.web;
+          if (bay >= NB) { console.warn('[Museum] hall "' + H.title + '" has more than ' + NB * 2 + ' entries; "' + (e.plate || '') + '" has no free frame'); return; }
+          used.add(bay + ':' + sv);
+          addPdfFrame(g, bayC(bay), 5.95, sv * 8.74, sv > 0 ? Math.PI : 0, web ? 4.7 : 3.9, web ? 2.95 : 5.1, -3.5);
+        });
+        for (let b = 0; b < NB; b++) for (const sv of [-1, 1]) if (!used.has(b + ':' + sv)) addGlowWindow(g, bayC(b), 5.9, sv * 8.74, sv > 0 ? Math.PI : 0, 3.4, 5.4);
+
+        const VL0 = ATRIUM_AP - 1.5, ct = cofferTexture(ST.coffer[0], ST.coffer[1]);
+        const vMat = new THREE.MeshStandardMaterial({ map: ct, roughness: 0.7, metalness: 0.05, emissive: 0x4a3818, emissiveIntensity: 0.55 });
+        const d = 15 * Math.PI / 180, aA = Math.PI / 2 - d, aB = Math.PI / 2 + d;
+        const sideL = new THREE.Mesh(archGeo(VL0, U1, VAULT_RX, VAULT_RISE, 0, aA, 4, 14, 3.1, 4), vMat), sideR = new THREE.Mesh(archGeo(VL0, U1, VAULT_RX, VAULT_RISE, aB, Math.PI, 4, 14, 3.1, 4), vMat);
+        sideL.position.y = sideR.position.y = WH; gc.add(sideL, sideR);
+        const skyMat = new THREE.MeshBasicMaterial({ map: skylightTex, side: THREE.DoubleSide });
+        const sky = new THREE.Mesh(archGeo(VL0, U1, VAULT_RX, VAULT_RISE, aA, aB, 4, 6, 3.1, 4), skyMat); sky.position.y = WH; gc.add(sky);
+        const roofMat = new THREE.MeshStandardMaterial({ color: 0x3a4351, roughness: 0.72, metalness: 0.15 });
+        const roof = new THREE.Mesh(archGeo(VL0, U1, VAULT_RX + 0.7, VAULT_RISE + 0.75, 0, Math.PI, 4, 28, 3.1, 4, true), roofMat); roof.position.y = WH - 0.05; gc.add(roof);
+        const fas = new THREE.Mesh(ribGeo(VAULT_RX + 0.75, VAULT_RISE + 0.8, 1.15, 0.55), GM.stone); fas.rotation.y = Math.PI / 2; fas.position.set(VL0 - 0.55, WH - 0.05, 0); gc.add(fas);
+        const gs = new THREE.Shape(); gs.moveTo(VAULT_RX, 0); gs.absellipse(0, 0, VAULT_RX, VAULT_RISE, 0, Math.PI, false, 0); gs.lineTo(VAULT_RX, 0);
+        const gable = new THREE.Mesh(new THREE.ShapeGeometry(gs, 28), wallMat); gable.rotation.y = -Math.PI / 2; gable.position.set(U1, WH, 0); gc.add(gable);
+        const capS = new THREE.Shape(); capS.moveTo(VAULT_RX + 0.7, 0); capS.absellipse(0, 0, VAULT_RX + 0.7, VAULT_RISE + 0.75, 0, Math.PI, false, 0); capS.lineTo(VAULT_RX + 0.7, 0);
+        const roofCap = new THREE.Mesh(new THREE.ShapeGeometry(capS, 28), roofMat); roofCap.rotation.y = Math.PI / 2; roofCap.position.set(U1 + 0.02, WH - 0.05, 0); gc.add(roofCap);
+        const ribs = ribGeo(VAULT_RX + 0.05, VAULT_RISE + 0.05, 0.36, 0.7);
+        [VL0, ...edges.slice(1, NB), U1 - 0.7].forEach((ru) => { const rib = new THREE.Mesh(ribs, GM.stone); rib.rotation.y = Math.PI / 2; rib.position.set(ru - 0.35, WH, 0); gc.add(rib); });
+        const flatMat = vMat.clone(); flatMat.side = THREE.DoubleSide;
+        flatPoly(gc, flatMat, [[U1, HALL_HW - 0.21], [RING_RI, 0], [U1, -(HALL_HW - 0.21)]], WH + 0.02, 3.1, false);
+        museumUpdaters.push(() => { const n = state.isNight, t = Math.min(1, state.sunValue / 55); skyMat.color.setRGB(n ? 0.08 : 0.55 + 0.45 * t, n ? 0.12 : 0.5 + 0.5 * t, n ? 0.22 : 0.45 + 0.55 * t); });
+        [1, 2, 3].forEach((b) => addChandelier(gc, bayC(b), 0, 12.6));
+
+        const sTex = signTexture(H.title), sMat = new THREE.MeshStandardMaterial({ map: sTex, emissive: 0xffffff, emissiveMap: sTex, emissiveIntensity: 0.5, roughness: 0.5 });
+        for (const f of [-1, 1]) { const sp = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.1), sMat); sp.rotation.y = f * Math.PI / 2; sp.position.set(ATRIUM_AP - 2.4 + f * 0.07, 12.4, 0); gc.add(sp); }
+        galBox(gc, GM.brass, 0.1, 1.2, 6.5, ATRIUM_AP - 2.4, 12.4, 0);
+        for (const sv of [-1, 1]) { const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 4.2, 6), GM.brass); rod.position.set(ATRIUM_AP - 2.4, 14.5, sv * 2.8); gc.add(rod); }
+        const rose = new THREE.Mesh(new THREE.CircleGeometry(2.9, 56), new THREE.MeshBasicMaterial({ map: roseTexture(ST.glass, k + 2) })); rose.rotation.y = -Math.PI / 2; rose.position.set(U1 - 0.04, 12.7, 0); gc.add(rose);
+        const roseF = new THREE.Mesh(new THREE.TorusGeometry(2.98, 0.18, 10, 60), GM.frameGold); roseF.rotation.y = -Math.PI / 2; roseF.position.set(U1 - 0.1, 12.7, 0); gc.add(roseF);
+
+        const jm = new THREE.Mesh(new THREE.CircleGeometry(5.2, 64), new THREE.MeshStandardMaterial({ map: MEDALLION_TEX, transparent: true, roughness: 0.25, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+        jm.rotation.x = -Math.PI / 2; jm.position.set(RING_RC, 0.075, 0); jm.receiveShadow = true; g.add(jm);
+
+        [1, 3].forEach((b) => { addBench(g, bayC(b), 0, 0, 0, 3.6); col(bayC(b) - 1.9, bayC(b) + 1.9, -0.7, 0.7, 0, 1.7); });
+        addSculptureStand(g, col, bayC(2), ST.sculpt);
+        if (PERF.tier !== 'low') { const [lx, lz] = toW((U0 + U1) / 2, 0); addRoomLight(lx, 9.4, lz, 0xffe0ae, 1.05, 60); }
+        return { g, gc, psi, toW };
+      }
 
       (function buildAtrium() {
-        const mt = medallionTexture();
-        const med = new THREE.Mesh(new THREE.CircleGeometry(16, 96), new THREE.MeshStandardMaterial({ map: mt, transparent: true, roughness: 0.22, metalness: 0.05, envMap: museumEnv || null, envMapIntensity: 0.4, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
-        med.rotation.x = -Math.PI / 2; med.position.y = 0.075; med.receiveShadow = true; scene.add(med);
-        [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([sx, sz], i) => {
-          const nx = -sx / Math.SQRT2, nz = -sz / Math.SQRT2, off = 0.21 + 0.13;
-          addPdfFrame(scene, 14.2 * sx + nx * off, 5.5, 14.2 * sz + nz * off, Math.atan2(nx, nz), ATRIUM_SCREEN_W, ATRIUM_SCREEN_H);
-        });
+        const ag = new THREE.Group(); ag.name = 'hall_atrium'; scene.add(ag);
+        const RV = ATRIUM_AP / COS36, V = [0, 1, 2, 3, 4].map((k) => polarPt(k, RV, 36));
+        const aFloor = withEnv(mats.marbleWhite, 0.3); const ff = flatPoly(ag, aFloor, V.map(([x, z]) => [x * 1.02, z * 1.02]), 0.055, matCell(aFloor));
+        const med = new THREE.Mesh(new THREE.CircleGeometry(16, 96), new THREE.MeshStandardMaterial({ map: MEDALLION_TEX, transparent: true, roughness: 0.22, metalness: 0.05, envMap: museumEnv || null, envMapIntensity: 0.4, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+        med.rotation.x = -Math.PI / 2; med.position.y = 0.075; med.receiveShadow = true; ag.add(med);
+        MUSEUM_MAP.shapes.push(V.slice());
+        for (let j = 0; j < 5; j++) {
+          const A = V[(j + 4) % 5], B = V[j], dx = B[0] - A[0], dz = B[1] - A[1], L = Math.hypot(dx, dz), tx = dx / L, tz = dz / L, mid = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+          const stub = (s0, s1) => {
+            const len = Math.abs(s1 - s0), c = (s0 + s1) / 2, cx = mid[0] + tx * c, cz = mid[1] + tz * c, rot = Math.atan2(-tz, tx);
+            const m = new THREE.Mesh(applyWorldUV(new THREE.BoxGeometry(len, 10, 0.42), len, 10, 0.42, mats.cabinetWhite), mats.cabinetWhite); m.position.set(cx, 5, cz); m.rotation.y = rot; m.castShadow = true; m.receiveShadow = true; ag.add(m);
+            addOBB(cx, cz, len / 2, 0.21, rot, 0, 10);
+          };
+          stub(-L / 2, -10.5); stub(10.5, L / 2);
+          const rot = Math.atan2(-Math.cos(hallTheta(j) + 36 * DEG), Math.sin(hallTheta(j) + 36 * DEG));
+          const m = new THREE.Mesh(applyWorldUV(new THREE.BoxGeometry(3, 10, 3), 3, 10, 3, mats.cabinetWhite), mats.cabinetWhite); m.position.set(B[0], 5, B[1]); m.rotation.y = rot; m.castShadow = true; m.receiveShadow = true; ag.add(m);
+          addOBB(B[0], B[1], 1.5, 1.5, rot, 0, 10);
+        }
+      })();
+
+      const hallResults = GALLERY_HALLS.map((H, k) => buildHall(H, k));
+      hallResults.forEach((hr, k) => {
+        MUSEUM_MAP.shapes.push([[HALL_U0, -HALL_HW], [HALL_U1, -HALL_HW], [RING_RI, 0], [HALL_U1, HALL_HW], [HALL_U0, HALL_HW], [ATRIUM_AP - 1.5, HALL_HW], [ATRIUM_AP - 1.5, -HALL_HW]].map(([u, v]) => hr.toW(u, v)));
+      });
+
+      (function buildRing() {
+        const rt = 0.42, WH = HALL_WH;
+        const Vin = [0, 1, 2, 3, 4].map((k) => polarPt(k, RING_RI)), Vout = [0, 1, 2, 3, 4].map((k) => polarPt(k, RING_RO)), Vc = [0, 1, 2, 3, 4].map((k) => polarPt(k, RING_RC));
+        const tP = VAULT_RX / SIN54;
+        const ringWall = new THREE.MeshStandardMaterial({ color: 0xe6dcc6, roughness: 0.9 });
+        const ringFloor = withEnv(mats.travertine, 0.25); ringFloor.color.setHex(0xc9c4b8);
+        const ringCoffer = cofferTexture('#e6dcc6', '#9a7b3a'), ringCeil = new THREE.MeshStandardMaterial({ map: ringCoffer, roughness: 0.7, emissive: 0x4a3818, emissiveIntensity: 0.55, side: THREE.DoubleSide });
+        MUSEUM_MAP.ringOuter = Vout.slice(); MUSEUM_MAP.ringInner = Vin.slice();
+        for (let k = 0; k < 5; k++) {
+          const k2 = (k + 1) % 5, cA = Vc[k], cB = Vc[k2], L = Math.hypot(cB[0] - cA[0], cB[1] - cA[1]);
+          const ex = (cB[0] - cA[0]) / L, ez = (cB[1] - cA[1]) / L, lx = -ez, lz = ex, mid = [(cA[0] + cB[0]) / 2, (cA[1] + cB[1]) / 2], psi = Math.atan2(-ez, ex);
+          const loc = (p) => [(p[0] - mid[0]) * ex + (p[1] - mid[1]) * ez, (p[0] - mid[0]) * lx + (p[1] - mid[1]) * lz];
+          const rs = new THREE.Group(); rs.position.set(mid[0], 0, mid[1]); rs.rotation.y = psi; rs.name = 'hall_ring' + k; scene.add(rs);
+          const rc = new THREE.Group(); rc.position.copy(rs.position); rc.rotation.y = psi; rc.name = 'hallceil_ring' + k; museumCeiling.add(rc);
+          const colS = (x0, x1, z0, z1, y0, y1) => { const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2; addOBB(mid[0] + ex * cx + lx * cz, mid[1] + ez * cx + lz * cz, Math.abs(x1 - x0) / 2, Math.abs(z1 - z0) / 2, psi, y0, y1); };
+          const iA = loc(Vin[k]), iB = loc(Vin[k2]), oA = loc(Vout[k]), oB = loc(Vout[k2]);
+          const inLen = Math.hypot(Vin[k2][0] - Vin[k][0], Vin[k2][1] - Vin[k][1]), xa = iA[0] + tP, xb = iB[0] - tP, hw = RING_W / 2;
+          const inX0 = Math.min(xa, xb) - 0.3, inX1 = Math.max(xa, xb) + 0.3, outHalf = Math.abs(oB[0]) + 0.3;
+          galBox(rs, ringWall, inX1 - inX0, WH, rt, (inX0 + inX1) / 2, WH / 2, -(hw + rt / 2), true); colS(inX0, inX1, -(hw + rt), -hw, 0, WH);
+          galBox(rs, ringWall, outHalf * 2, WH, rt, 0, WH / 2, hw + rt / 2, true); colS(-outHalf, outHalf, hw, hw + rt, 0, WH);
+          for (const [x0, x1, sz] of [[inX0 + 0.4, inX1 - 0.4, -1], [-outHalf + 0.5, outHalf - 0.5, 1]]) {
+            const cx = (x0 + x1) / 2, ln = x1 - x0, zf = sz * (hw - 0.07);
+            galBox(rs, mats.walnutPanel, ln, 3.0, 0.14, cx, 1.5, zf); galBox(rs, GM.frameGold, ln, 0.18, 0.22, cx, 3.09, sz * (hw - 0.11)); galBox(rs, GM.darkWood, ln, 0.42, 0.24, cx, 0.21, sz * (hw - 0.12));
+            galBox(rs, mats.cabinetWhite, ln, 0.28, 0.5, cx, 9.84, sz * (hw - 0.25)); galBox(rs, GM.frameGold, ln, 0.08, 0.6, cx, 9.5, sz * (hw - 0.3));
+          }
+          const addDisplay = (x, z, rot) => { const e = PENTAGON_SCREENS[displaySlots.length + 1], land = !!(e && typeof e === 'object' && e.landscape); addDisplayFrame(rs, x, 5.9, z, rot, land ? 4.6 : 3.3, land ? 3.2 : 4.4); };
+          for (let b = 0; b < 9; b++) { const bx = -28 + b * 7; if (b % 2 === 0) addDisplay(bx, hw - 0.05, Math.PI); else addGlowWindow(rs, bx, 5.9, hw - 0.04, Math.PI, 3.0, 5.6); }
+          for (let i = 0; i < 10; i++) { const px = -31.5 + i * 7; galBox(rs, GM.stone, 1.0, 7.9, 0.5, px, 4.95, hw - 0.25, true); galBox(rs, GM.stone, 1.4, 0.45, 0.65, px, 9.15, hw - 0.3); galBox(rs, GM.stone, 1.5, 1.0, 0.7, px, 0.5, hw - 0.32); }
+          [[k, -1], [k2, 1]].forEach(([hk, sgn]) => {
+            const bt = signTexture(GALLERY_HALLS[hk].title), bm = new THREE.MeshStandardMaterial({ map: bt, emissive: 0xffffff, emissiveMap: bt, emissiveIntensity: 0.5, roughness: 0.5 });
+            const bp = new THREE.Mesh(new THREE.PlaneGeometry(6.0, 1.03), bm); bp.position.set(sgn * (outHalf - 6.8), 8.35, hw - 0.16); bp.rotation.y = Math.PI; rs.add(bp);
+            galBox(rs, GM.brass, 6.2, 1.25, 0.08, sgn * (outHalf - 6.8), 8.35, hw - 0.06);
+          });
+          const iLen = inX1 - inX0, pil = [];
+          for (let i = 0; i <= 5; i++) { const px = inX0 + 1 + (iLen - 2) * i / 5; pil.push(px); galBox(rs, GM.stone, 1.0, 7.9, 0.5, px, 4.95, -(hw - 0.25), true); galBox(rs, GM.stone, 1.4, 0.45, 0.65, px, 9.15, -(hw - 0.3)); galBox(rs, GM.stone, 1.5, 1.0, 0.7, px, 0.5, -(hw - 0.32)); }
+          for (let b = 0; b < 5; b++) addDisplay((pil[b] + pil[b + 1]) / 2, -(hw - 0.05), 0);
+          [1, 2, 3].forEach((b) => { const bx = (pil[b] + pil[b + 1]) / 2; addBench(rs, bx, 0, -(hw - 1.6), 0, 3.6); colS(bx - 1.9, bx + 1.9, -(hw - 1.6) - 0.7, -(hw - 1.6) + 0.7, 0, 1.7); });
+          [1, 4].forEach((i) => { const px = pil[i]; addPlant(rs, px, -(hw - 1.2)); colS(px - 0.5, px + 0.5, -(hw - 1.2) - 0.5, -(hw - 1.2) + 0.5, 0, 3.5); });
+          addPlant(rs, outHalf - 2.2, hw - 1.4); colS(outHalf - 2.7, outHalf - 1.7, hw - 1.9, hw - 0.9, 0, 3.5);
+          addPlant(rs, -outHalf + 2.2, hw - 1.4); colS(-outHalf + 1.7, -outHalf + 2.7, hw - 1.9, hw - 0.9, 0, 3.5);
+          const quad = [oA, oB, iB, iA];
+          flatPoly(rs, ringFloor, quad, 0.06, matCell(ringFloor));
+          flatPoly(rc, ringCeil, quad, WH + 0.02, 3.1, false);
+          for (let i = 0; i < 4; i++) { const lamp = new THREE.Group(); lamp.position.set(-outHalf * 0.55 + i * (outHalf * 1.1 / 3), 0, 0); rc.add(lamp);
+            const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.8, 6), GM.brass); chain.position.y = 9.1; lamp.add(chain);
+            const glob = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 10), GM.glowWarm); glob.position.y = 8.1; lamp.add(glob);
+            const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.4, 0.3, 10), GM.brass); cap.position.y = 8.7; lamp.add(cap); }
+        }
       })();
 
       (function buildStatue() {
@@ -1416,7 +1616,7 @@
           const fl = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.7, 12), mats.flameGlow); fl.position.set(bx + FLAME.x, 3.6 + by + FLAME.y, bz + FLAME.z); S.add(fl);
           const fl2 = new THREE.Mesh(new THREE.ConeGeometry(0.28, 1.2, 10), GM.glowWarm); fl2.position.set(bx + FLAME.x, 3.45 + by + FLAME.y, bz + FLAME.z); S.add(fl2);
           const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffa040, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.7 })); gl.scale.set(4.2, 4.2, 1); gl.position.set(bx + FLAME.x, 3.7 + by + FLAME.y, bz + FLAME.z); S.add(gl);
-          flames.push({ fl, fl2, gl, ph: Math.random() * 6 });
+          fl.userData.keep = fl2.userData.keep = true; flames.push({ fl, fl2, gl, ph: Math.random() * 6 });
         });
 
         const legs = [
@@ -1530,7 +1730,7 @@
           limb(MR, th0, th1, 0.2, 0.17); limb(MR, th1, th2, 0.17, 0.12);
         });
 
-        const orb = new THREE.Group(); orb.position.copy(orbC); S.add(orb);
+        const orb = new THREE.Group(); orb.position.copy(orbC); orb.userData.keep = true; S.add(orb);
         const coreMat = new THREE.MeshStandardMaterial({ color: 0xffd27a, emissive: 0xff9d1a, emissiveIntensity: 2.2, roughness: 0.3 });
         orb.add(new THREE.Mesh(new THREE.SphereGeometry(1.25, 32, 24), coreMat));
         const shell = new THREE.Mesh(new THREE.SphereGeometry(1.8, 32, 24), new THREE.MeshPhysicalMaterial({ color: 0xffe9b8, transparent: true, opacity: 0.2, roughness: 0.04, metalness: 0, depthWrite: false })); orb.add(shell);
@@ -1538,7 +1738,7 @@
         const seen = {}, nodes = []; const lp = lat.attributes.position; for (let i = 0; i < lp.count; i++) { const k = lp.getX(i).toFixed(2) + lp.getY(i).toFixed(2) + lp.getZ(i).toFixed(2); if (!seen[k]) { seen[k] = 1; nodes.push([lp.getX(i), lp.getY(i), lp.getZ(i)]); } }
         const nodeMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 10, 8), GD, nodes.length), mtx = new THREE.Matrix4();
         nodes.forEach((n, i) => { mtx.makeTranslation(n[0], n[1], n[2]); nodeMesh.setMatrixAt(i, mtx); }); orb.add(nodeMesh);
-        const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffc46a, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.9 })); halo.scale.set(11, 11, 1); orb.add(halo);
+        const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffc46a, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.9 })); halo.scale.set(11, 11, 1); if (PERF.halo) orb.add(halo);
         const rings = [];
         [[3.0, 0.09, 0.0, 0.0, 0.7], [3.35, 0.08, 1.1, 0.4, -0.5], [3.7, 0.07, -0.9, 1.2, 0.35]].forEach(([r, tb, tx, ty2, sp]) => {
           const tilt = new THREE.Group(); tilt.rotation.set(tx, ty2, 0); orb.add(tilt);
@@ -1548,9 +1748,9 @@
           rings.push({ ring, sp });
         });
         const beam = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 0.55, 46, 28, 1, true), new THREE.MeshBasicMaterial({ map: beamTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, opacity: 0.55 }));
-        beam.position.set(orbC.x, orbC.y + 22, orbC.z); S.add(beam);
+        beam.position.set(orbC.x, orbC.y + 22, orbC.z); if (PERF.tier !== 'low') S.add(beam);
         const tiles = ['B', 'S','I', 'T'].map((ch, i) => {
-          const t = letterTexture(ch), grp = new THREE.Group(); S.add(grp);
+          const t = letterTexture(ch), grp = new THREE.Group(); grp.userData.keep = true; S.add(grp);
           grp.add(new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.7, 0.26), GD));
           const face = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 1.42), new THREE.MeshBasicMaterial({ map: t })); face.position.z = 0.14; grp.add(face);
           const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffc46a, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.45 })); gl.scale.set(3.4, 3.4, 1); gl.position.z = -0.2; grp.add(gl);
@@ -1561,14 +1761,14 @@
         ringGlow.rotation.x = -Math.PI / 2; ringGlow.position.y = 0.1; scene.add(ringGlow);
         const ringGlow2 = new THREE.Mesh(new THREE.RingGeometry(9.6, 9.7, 96), new THREE.MeshBasicMaterial({ color: 0xffe0a0, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
         ringGlow2.rotation.x = -Math.PI / 2; ringGlow2.position.y = 0.1; scene.add(ringGlow2);
-        const N = 200, spPos = new Float32Array(N * 3), spData = [], sr = mulberry32(7);
+        const N = PERF.sparks, spPos = new Float32Array(N * 3), spData = [], sr = mulberry32(7);
         for (let i = 0; i < N; i++) spData.push({ a: sr() * 6.2832, r: 2 + sr() * 9, y: sr() * 42, v: 0.8 + sr() * 2.2, w: (sr() - 0.5) * 0.35 });
         const spGeo = new THREE.BufferGeometry(); spGeo.setAttribute('position', new THREE.BufferAttribute(spPos, 3));
         const sparks = new THREE.Points(spGeo, new THREE.PointsMaterial({ map: glowTex, color: 0xffc977, size: 0.45, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true }));
         sparks.frustumCulled = false; scene.add(sparks);
         addRoomLight(0, orbC.y + 1.2, 3.5, 0xffd7a0, 1.1, 50);
-        addRoomLight(0, F + 7, 13, 0xbfd8ff, 0.5, 30);
-        addRoomLight(0, 12, -12, 0xffe6c0, 0.5, 30);
+        if (PERF.tier !== 'low') addRoomLight(0, F + 7, 13, 0xbfd8ff, 0.5, 30);
+        if (PERF.tier === 'high') addRoomLight(0, 12, -12, 0xffe6c0, 0.5, 30);
 
         museumUpdaters.push((now, dt) => {
           const t = now * 0.001;
@@ -1611,8 +1811,9 @@
         const warm = Math.max(0, 1 - t * 1.45);
         sunLight.color.lerpColors(new THREE.Color(0xfff8e7), new THREE.Color(0xff944d), warm * 0.75 + (state.isNight ? 0.35 : 0));
         sunLight.intensity = (0.85 + t * 1.35) * (state.isNight ? 0.16 : 1.0);
-        hemiLight.intensity = state.isNight ? 0.24 : 0.65 + t * 0.25;
-        ambientLight.intensity = state.isNight ? 0.14 : 0.24 + warm * 0.1;
+        const lowBoost = PERF.tier === 'low' ? 0.2 : 0;
+        hemiLight.intensity = (state.isNight ? 0.24 : 0.65 + t * 0.25) + lowBoost;
+        ambientLight.intensity = (state.isNight ? 0.14 : 0.24 + warm * 0.1) + lowBoost * 0.5;
         const skyCol = state.isNight ? new THREE.Color(0x0f172a) : new THREE.Color().lerpColors(new THREE.Color(0xf4a261), new THREE.Color(0x8ec5fc), t);
         scene.background.copy(skyCol); if (scene.fog) scene.fog.color.copy(skyCol);
         const boost = state.isNight ? 1.85 : 0.85 + warm * 0.55;
@@ -1770,8 +1971,8 @@
         const W = s.canvas.width, H = s.canvas.height, g = s.ctx;
         g.fillStyle = '#1e293b'; g.fillRect(0, 0, W, H);
         g.fillStyle = '#f8fafc'; g.textAlign = 'center';
-        g.font = 'bold 58px sans-serif'; g.fillText(title, W / 2, H / 2 - 20);
-        g.font = '30px sans-serif'; g.fillStyle = '#94a3b8'; g.fillText(sub, W / 2, H / 2 + 40);
+        g.font = 'bold ' + Math.round(Math.min(58, W / 10)) + 'px sans-serif'; g.fillText(title, W / 2, H / 2 - 20);
+        let fs = 30; g.font = fs + 'px sans-serif'; while (g.measureText(sub).width > W - 40 && fs > 12) { fs -= 2; g.font = fs + 'px sans-serif'; } g.fillStyle = '#94a3b8'; g.fillText(sub, W / 2, H / 2 + 40);
         s.tex.needsUpdate = true;
       }
       function refreshPdfPanel() {
@@ -1779,28 +1980,64 @@
         pdfTitle.textContent = s.title; pdfSrcLabel.textContent = s.src;
         pdfPg.textContent = s.failed ? 'error' : s.doc ? s.page + ' / ' + s.doc.numPages : 'loading...';
       }
+      const pdfMainThreadHandler = window.pdfjsWorker; let pdfMainThread = !pdfMainThreadHandler;
+      if (pdfMainThreadHandler) { try { window.pdfjsWorker = undefined; } catch (e) { pdfMainThread = true; } }
+      function pdfUseMainThread() { if (pdfMainThread) return; pdfMainThread = true; try { window.pdfjsWorker = pdfMainThreadHandler; } catch (e) {} console.info('[Museum] PDF Web Worker unavailable - using main-thread mode'); }
+      function pdfOpen(srcName) {
+        return new Promise((resolve, reject) => {
+          let settled = false, timer = 0;
+          const go = () => pdfjsLib.getDocument(srcName).promise;
+          const fin = (d) => { if (settled) return; settled = true; clearTimeout(timer); resolve(d); };
+          const fail = (e) => { if (settled) return; settled = true; clearTimeout(timer); reject(e); };
+          if (!pdfMainThread) timer = setTimeout(() => { if (!settled && !pdfMainThread) { pdfUseMainThread(); go().then(fin, fail); } }, 12000);
+          go().then(fin, (e) => { if (!settled && !pdfMainThread && /worker|importScripts|Setting up/i.test(String(e && e.message))) { clearTimeout(timer); pdfUseMainThread(); go().then(fin, fail); } else fail(e); });
+        });
+      }
+      const pdfDocCache = {}, pdfDocOrder = []; let pdfGalleryRef = null;
+      function pdfTrimDocs() {
+        while (pdfDocOrder.length > PERF.maxDocs) {
+          const idx = pdfDocOrder.findIndex((name) => !PDF_SCREENS.some((p) => p.src === name) && !(pdfGalleryRef && pdfGalleryRef.some((s) => (s.active || s === pdfActive) && s.src === name)));
+          if (idx < 0) break;
+          const name = pdfDocOrder.splice(idx, 1)[0], p = pdfDocCache[name]; delete pdfDocCache[name];
+          if (p) p.then((d) => { if (d && d.destroy) d.destroy(); }).catch(() => {});
+        }
+      }
+      function getPdfDoc(srcName) {
+        if (!window.pdfjsLib) return Promise.reject(new Error('pdf.js missing'));
+        const p = pdfDocCache[srcName] || (pdfDocCache[srcName] = pdfOpen(srcName));
+        const i = pdfDocOrder.indexOf(srcName); if (i >= 0) pdfDocOrder.splice(i, 1); pdfDocOrder.push(srcName);
+        pdfTrimDocs(); return p;
+      }
+      const pdfPageCache = new Map();
       function showPdfPage(s, n) {
-        if (!s.doc || !s.canvas) return;
+        if (!s.doc || !s.canvas) return Promise.resolve();
+        if (s.isImage) { s.page = 1; if (s === pdfActive) refreshPdfPanel(); return Promise.resolve(); }
         s.page = Math.max(1, Math.min(s.doc.numPages, n));
         if (s === pdfActive) refreshPdfPanel();
-        s.doc.getPage(s.page).then((page) => {
+        const W = s.canvas.width, H = s.canvas.height, key = (s.src || s.title) + '|' + s.page + '|' + W + 'x' + H;
+        const blit = (img) => { if (!s.canvas) return; s.ctx.drawImage(img, 0, 0); s.tex.needsUpdate = true; };
+        const hit = pdfPageCache.get(key);
+        if (hit) { pdfPageCache.delete(key); pdfPageCache.set(key, hit); blit(hit); return Promise.resolve(); }
+        return s.doc.getPage(s.page).then((page) => {
           if (!s.canvas) return;
-          const W = s.canvas.width, H = s.canvas.height, v0 = page.getViewport({ scale: 1 });
-          const v = page.getViewport({ scale: Math.min(W / v0.width, H / v0.height) * 1.5 });
-          const tmp = document.createElement('canvas'); tmp.width = v.width; tmp.height = v.height;
-          page.render({ canvasContext: tmp.getContext('2d'), viewport: v }).promise.then(() => {
-            if (!s.canvas) return;
-            s.ctx.fillStyle = '#ffffff'; s.ctx.fillRect(0, 0, W, H);
-            const k = Math.min(W / v.width, H / v.height);
-            s.ctx.drawImage(tmp, (W - v.width * k) / 2, (H - v.height * k) / 2, v.width * k, v.height * k);
-            s.tex.needsUpdate = true;
+          const v0 = page.getViewport({ scale: 1 }), over = PERF.tier === 'high' ? 1.3 : 1.0;
+          const v = page.getViewport({ scale: Math.min(W / v0.width, H / v0.height) * over });
+          const tmp = document.createElement('canvas'); tmp.width = Math.ceil(v.width); tmp.height = Math.ceil(v.height);
+          return page.render({ canvasContext: tmp.getContext('2d'), viewport: v }).promise.then(() => {
+            const out = document.createElement('canvas'); out.width = W; out.height = H; const og = out.getContext('2d');
+            og.fillStyle = '#ffffff'; og.fillRect(0, 0, W, H);
+            const k = Math.min(W / v.width, H / v.height); og.drawImage(tmp, (W - v.width * k) / 2, (H - v.height * k) / 2, v.width * k, v.height * k);
+            tmp.width = tmp.height = 0;
+            pdfPageCache.set(key, out);
+            while (pdfPageCache.size > PERF.pageCache) { const k0 = pdfPageCache.keys().next().value, old = pdfPageCache.get(k0); pdfPageCache.delete(k0); old.width = old.height = 0; }
+            blit(out);
           });
         });
       }
       function buildPdfScreen(cfg) {
         const s = Object.assign({ title: 'PDF Screen', y: 4.6, w: 4.4, h: 6.0, rotX: 0, rotY: 90, rotZ: 0, range: 6.0, frameColor: 0x111827, canvasW: 1024, doc: null, page: 1, failed: false }, cfg);
         s.canvas = document.createElement('canvas'); s.canvas.width = s.canvasW; s.canvas.height = Math.round(s.canvasW * s.h / s.w);
-        s.ctx = s.canvas.getContext('2d'); s.tex = new THREE.CanvasTexture(s.canvas); s.tex.anisotropy = 8;
+        s.ctx = s.canvas.getContext('2d'); s.tex = new THREE.CanvasTexture(s.canvas); s.tex.anisotropy = PERF.anis;
         drawPdfStatus(s, 'Loading PDF...', s.src);
         const euler = new THREE.Euler(s.rotX * DEG, s.rotY * DEG, s.rotZ * DEG, 'YXZ');
         const normal = new THREE.Vector3(0, 0, 1).applyEuler(euler);
@@ -1809,16 +2046,15 @@
         const plane = new THREE.Mesh(new THREE.PlaneGeometry(s.w, s.h), new THREE.MeshBasicMaterial({ map: s.tex, toneMapped: false }));
         plane.position.set(s.x, s.y, s.z).addScaledVector(normal, 0.045); plane.rotation.copy(euler); scene.add(plane);
         if (window.pdfjsLib) {
-          pdfjsLib.getDocument(s.src).promise.then((doc) => { s.doc = doc; showPdfPage(s, 1); refreshPdfPanel(); })
-            .catch(() => { s.failed = true; drawPdfStatus(s, 'PDF Load Failed', 'Run via local server in folder'); if (s === pdfActive) refreshPdfPanel(); });
+          getPdfDoc(s.src).then((doc) => { s.doc = doc; showPdfPage(s, 1); refreshPdfPanel(); })
+            .catch(() => { s.failed = true; { drawPdfStatus(s, 'PDF Load Failed', s.src); }
+          console.warn('[Museum] Could not load "' + s.src + '" for screen ' + s.number + ' (check the file name, and run from a local server)'); if (s === pdfActive) refreshPdfPanel(); });
         }
         pdfScreens.push(s);
       }
       if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       PDF_SCREENS.forEach(buildPdfScreen);
 
-      const pdfDocCache = {};
-      function getPdfDoc(srcName) { if (!window.pdfjsLib) return Promise.reject(new Error('pdf.js missing')); return pdfDocCache[srcName] || (pdfDocCache[srcName] = pdfjsLib.getDocument(srcName).promise); }
       scene.updateMatrixWorld(true);
       function applyScreenTransform(grp, mv, rt) {
         if (!mv && !rt) return;
@@ -1834,10 +2070,12 @@
         const wp = new THREE.Vector3(); slot.plane.getWorldPosition(wp);
         const plateText = WEB_SCREENS[n] && WEB_SCREENS[n].plate !== undefined ? WEB_SCREENS[n].plate : (cfg.plate !== undefined ? cfg.plate : GALLERY_SCREEN_DEFAULTS.plate(n));
         const web = WEB_SCREENS[n] && WEB_SCREENS[n].src ? WEB_SCREENS[n] : null;
-        const s = { title: web ? (web.title || plateText) : plateText, web: !!web, webSrc: web ? web.src : null, src: cfg.src || GALLERY_SCREEN_DEFAULTS.pdfs[i % GALLERY_SCREEN_DEFAULTS.pdfs.length], x: wp.x, y: wp.y, z: wp.z, w: slot.w, h: slot.h, range: web ? 9 : 7.5, canvasW: web ? 1024 : 640, doc: null, page: 1, failed: false, canvas: null, active: false, plane: slot.plane, number: n };
+        const s = { title: web ? (web.title || plateText) : plateText, web: !!web, webSrc: web ? web.src : null, src: cfg.src || GALLERY_SCREEN_DEFAULTS.pdfs[i % GALLERY_SCREEN_DEFAULTS.pdfs.length], x: wp.x, y: wp.y, z: wp.z, w: slot.w, h: slot.h, range: web ? 9 : 7.5, canvasW: web ? (PERF.tier === 'low' ? 768 : 1024) : PERF.pdfW, doc: null, page: 1, failed: false, canvas: null, active: false, plane: slot.plane, number: n };
         slot.setPlate(plateText); s.slot = slot;
+        slot.plane.material = s.web ? webPlaceholderMat : (s.src ? pdfPlaceholderMat : emptyPlaceholderMat);
         pdfScreens.push(s); return s;
       });
+      pdfGalleryRef = galleryScreens;
       window.MUSEUM.setScreenPlate = (n, text) => { const s = galleryScreens[n - 1]; if (!s) return; s.title = text; gallerySlots[n - 1].setPlate(text); if (s === pdfActive) refreshPdfPanel(); };
       window.MUSEUM.setScreenPdf = (n, file) => { const s = galleryScreens[n - 1]; if (!s) return; const was = s.active; if (was) deactivateGallery(s); s.src = file; s.page = 1; s.failed = false; if (was) activateGallery(s); };
       function drawWebCard(s) {
@@ -1858,28 +2096,118 @@
         g.fillStyle = '#94a3b8'; g.font = '24px sans-serif'; g.fillText('browse it with buttons, scrolling & quiz', W / 2, H * 0.83);
         s.tex.needsUpdate = true;
       }
+
+      function mergeStatic(root, bin) {
+        root.updateMatrixWorld(true);
+        const inv = new THREE.Matrix4().copy(root.matrixWorld).invert(), buckets = new Map(), victims = [];
+        (function walk(o) {
+          for (const c of o.children) {
+            if (c.userData.keep || !c.visible) continue;
+            const a = c.geometry && c.geometry.attributes;
+            if (c.isMesh && !c.isInstancedMesh && !c.children.length && !Array.isArray(c.material) && !c.material.transparent && a && a.position && a.normal && a.uv) {
+              const rel = new THREE.Matrix4().multiplyMatrices(inv, c.matrixWorld);
+              if (rel.determinant() < 0) continue;
+              const p = new THREE.Vector3().setFromMatrixPosition(rel);
+              const key = c.material.uuid + '|' + (c.castShadow ? 1 : 0) + (c.receiveShadow ? 1 : 0) + '|' + Math.floor(p.x / bin) + ',' + Math.floor(p.z / bin);
+              let b = buckets.get(key); if (!b) buckets.set(key, b = { mat: c.material, cast: c.castShadow, recv: c.receiveShadow, items: [] });
+              b.items.push({ g: c.geometry, rel }); victims.push(c);
+            } else walk(c);
+          }
+        })(root);
+        buckets.forEach((b) => {
+          let nv = 0, ni = 0;
+          const parts = b.items.map(({ g, rel }) => { const gg = g.clone(); gg.applyMatrix4(rel); nv += gg.attributes.position.count; ni += gg.index ? gg.index.count : gg.attributes.position.count; return gg; });
+          const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+          let vo = 0, io = 0;
+          parts.forEach((gg) => {
+            const n = gg.attributes.position.count;
+            pos.set(gg.attributes.position.array, vo * 3); nor.set(gg.attributes.normal.array, vo * 3); uv.set(gg.attributes.uv.array, vo * 2);
+            if (gg.index) { const ia = gg.index.array; for (let i = 0; i < ia.length; i++) idx[io++] = ia[i] + vo; } else for (let i = 0; i < n; i++) idx[io++] = vo + i;
+            vo += n; gg.dispose();
+          });
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
+          const m = new THREE.Mesh(geo, b.mat); m.castShadow = b.cast; m.receiveShadow = b.recv; root.add(m);
+        });
+        victims.forEach((v) => { v.parent.remove(v); v.geometry.dispose(); });
+        return victims.length;
+      }
+      {
+        let before = 0; scene.traverse((o) => { if (o.isMesh) before++; });
+        scene.children.filter((o) => o.name && o.name.indexOf('hall_') === 0).forEach((h) => mergeStatic(h, 24));
+        museumCeiling.children.slice().forEach((c) => mergeStatic(c, 24)); if (window.MUSEUM.statue) mergeStatic(window.MUSEUM.statue, 16);
+        let after = 0; scene.traverse((o) => { if (o.isMesh) after++; });
+        console.info('[Museum] merged static meshes: ' + before + ' -> ' + after);
+      }
+
+      const pdfJobs = []; let pdfRunning = 0; const PDF_CONC = PERF.tier === 'low' ? 1 : 2;
+      function queuePdf(s) { if (!pdfJobs.some((j) => j.s === s)) pdfJobs.push({ s }); pdfPump(); }
+      const isImageSrc = (f) => /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(String(f || '').split('?')[0].split('#')[0]);
+      function drawScreenImage(s, img) {
+        const W = s.canvas.width, H = s.canvas.height, g = s.ctx;
+        g.fillStyle = '#0d0f14'; g.fillRect(0, 0, W, H);
+        const k = Math.min(W / img.naturalWidth, H / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k;
+        g.imageSmoothingQuality = 'high'; g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h); s.tex.needsUpdate = true;
+      }
+      function loadScreenImage(s) {
+        return new Promise((resolve, reject) => {
+          const img = new Image(); img.decoding = 'async';
+          img.onload = () => {
+            if (s.active && s.canvas) { s.doc = { numPages: 1 }; s.page = 1; drawScreenImage(s, img); if (s === pdfActive) refreshPdfPanel(); }
+            img.onload = img.onerror = null; img.removeAttribute('src'); resolve();
+          };
+          img.onerror = () => reject(new Error('image load failed'));
+          img.src = s.src;
+        });
+      }
+      function releaseDocIfUnused(s) {
+        const name = s.src;
+        if (!name || PDF_SCREENS.some((p) => p.src === name) || galleryScreens.some((g) => g.src === name) || displayScreens.some((d) => d !== s && d.src === name && !d.loaded && !d.failed)) return;
+        const p = pdfDocCache[name]; if (!p) return; delete pdfDocCache[name];
+        const i = pdfDocOrder.indexOf(name); if (i >= 0) pdfDocOrder.splice(i, 1);
+        p.then((d) => { if (d && d.destroy) d.destroy(); }).catch(() => {});
+      }
+      function pdfPump() {
+        while (pdfRunning < PDF_CONC && pdfJobs.length) {
+          const px = state.playerPos.x, pz = state.playerPos.z; let bi = 0, bd = Infinity;
+          for (let i = 0; i < pdfJobs.length; i++) { const q = pdfJobs[i].s, d = Math.hypot(px - q.x, pz - q.z); if (d < bd) { bd = d; bi = i; } }
+          const s = pdfJobs.splice(bi, 1)[0].s;
+          if (!s.active || !s.canvas) continue;
+          pdfRunning++; let finished = false, watchdog = 0;
+          const done = () => { if (finished) return; finished = true; clearTimeout(watchdog); pdfRunning--; pdfPump(); };
+          watchdog = setTimeout(done, 25000);
+          const job = s.isImage ? loadScreenImage(s) : getPdfDoc(s.src).then((doc) => { if (!s.active || !s.canvas) return; s.doc = doc; if (s === pdfActive) refreshPdfPanel(); return showPdfPage(s, s.page); });
+          job.then(() => { s.loaded = true; if (s.display && !s.isImage) { s.doc = null; releaseDocIfUnused(s); } })
+            .catch(() => {
+              s.failed = true; if (s.active && s.canvas) drawPdfStatus(s, s.isImage ? 'Image Load Failed' : 'PDF Load Failed', s.src);
+              console.warn('[Museum] Could not load "' + s.src + '" for screen ' + s.number + ' (check the file name, and run from a local server)');
+              if (s === pdfActive) refreshPdfPanel();
+            }).then(done);
+        }
+      }
       function activateGallery(s) {
+        if (!s.web && !s.src) return;
+        s.isImage = !s.web && isImageSrc(s.src);
         s.active = true; s.canvas = document.createElement('canvas'); s.canvas.width = s.canvasW; s.canvas.height = Math.round(s.canvasW * s.h / s.w);
-        s.ctx = s.canvas.getContext('2d'); s.tex = new THREE.CanvasTexture(s.canvas); s.tex.anisotropy = 8;
+        s.ctx = s.canvas.getContext('2d'); s.tex = new THREE.CanvasTexture(s.canvas); s.tex.anisotropy = PERF.anis;
         s.plane.material = new THREE.MeshBasicMaterial({ map: s.tex, toneMapped: false });
         if (s.web) { drawWebCard(s); return; }
-        drawPdfStatus(s, 'Loading PDF...', s.src);
-        getPdfDoc(s.src).then((doc) => { if (!s.active) return; s.doc = doc; showPdfPage(s, s.page); if (s === pdfActive) refreshPdfPanel(); })
-          .catch(() => { s.failed = true; if (s.active && s.canvas) drawPdfStatus(s, 'PDF Load Failed', 'Run via local server in folder'); if (s === pdfActive) refreshPdfPanel(); });
+        drawPdfStatus(s, s.isImage ? 'Loading image...' : 'Loading PDF...', s.src);
+        queuePdf(s);
       }
       function deactivateGallery(s) {
-        s.active = false; if (s.tex) s.tex.dispose(); if (s.plane.material !== pdfPlaceholderMat) s.plane.material.dispose();
-        s.plane.material = pdfPlaceholderMat; s.canvas = null; s.tex = null; s.doc = null;
+        s.active = false; if (s.tex) s.tex.dispose(); const ph = s.web ? webPlaceholderMat : (s.src ? pdfPlaceholderMat : emptyPlaceholderMat);
+        if (s.plane.material !== ph) s.plane.material.dispose();
+        s.plane.material = ph; s.canvas = null; s.tex = null; s.doc = null;
       }
-      museumUpdaters.push(() => {
-        if (state.mode !== 'walkthrough') return;
-        const px = state.playerPos.x, pz = state.playerPos.z;
-        for (const s of galleryScreens) {
-          const d = Math.hypot(px - s.x, pz - s.z);
-          if (!s.active && d < 17) activateGallery(s);
-          else if (s.active && d > 30 && s !== pdfActive) deactivateGallery(s);
-        }
+      const displayScreens = displaySlots.map((slot, i) => {
+        const n = i + 1, e = PENTAGON_SCREENS[n], file = typeof e === 'string' ? e : ((e && e.src) || '');
+        const wp = new THREE.Vector3(); slot.plane.getWorldPosition(wp);
+        const s = { display: true, title: 'Pentagon ' + n, src: file, web: false, x: wp.x, y: wp.y, z: wp.z, w: slot.w, h: slot.h, canvasW: PERF.tier === 'low' ? 384 : (PERF.tier === 'medium' ? 448 : 512), doc: null, page: 1, failed: false, canvas: null, active: false, plane: slot.plane, number: 'P' + n };
+        slot.plane.material = file ? pdfPlaceholderMat : emptyPlaceholderMat;
+        return s;
       });
+      setTimeout(() => galleryScreens.concat(displayScreens).forEach(activateGallery), 0);
 
       document.getElementById('pdf-prev').onclick = () => pdfActive && showPdfPage(pdfActive, pdfActive.page - 1);
       document.getElementById('pdf-next').onclick = () => pdfActive && showPdfPage(pdfActive, pdfActive.page + 1);
@@ -1956,7 +2284,7 @@
           }
           for (const s of pdfScreens) {
             const sd = Math.hypot(px - s.x, pz - s.z);
-            if (sd < s.range && sd < bestDist) { bestDist = sd; best = { type: 'screen', screen: s, label: s.web ? 'Open website: ' + s.title : s.title + ' controls' }; }
+            if ((s.web || s.src) && sd < s.range && sd < bestDist) { bestDist = sd; best = { type: 'screen', screen: s, label: s.web ? 'Open website: ' + s.title : s.title + ' controls' }; }
           }
           if (pdfActive && Math.hypot(px - pdfActive.x, pz - pdfActive.z) > pdfActive.range + 3) closePdfPanel();
         }
@@ -2123,8 +2451,31 @@
         camera.lookAt(state.orbitTarget);
       }
 
+      let lastRender = 0, lastShadowAt = 0, shadowKey = '', govAcc = 0, govN = 0, govSkip = 120, govLockUntil = 0, govLockMs = 15000, mmAt = 0, lastYawDrawn = NaN, lightTick = 0, curDpr = PERF.dprCap, firstFrame = true;
+      function setDpr(v) { curDpr = Math.max(PERF.dprMin, Math.min(PERF.dprCap, v)); renderer.setPixelRatio(curDpr); }
+      function disableShadows() {
+        renderer.shadowMap.enabled = false; sunLight.castShadow = false;
+        scene.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { m.needsUpdate = true; }); });
+        console.info('[Museum] quality governor: shadows turned off to keep the frame rate up');
+      }
+      function governor(ms, now) {
+        if (document.hidden || ms > 250) { govAcc = 0; govN = 0; return; }
+        if (govSkip > 0) { govSkip--; return; }
+        govAcc += ms; govN++; if (govN < 40) return;
+        const avg = govAcc / govN, target = PERF.minFrameMs || 16.7; govAcc = 0; govN = 0;
+        if (avg > target * 1.4) {
+          govLockUntil = now + govLockMs; govLockMs = Math.min(300000, govLockMs * 2); govSkip = 20;
+          if (curDpr > PERF.dprMin + 0.01) { setDpr(curDpr - 0.15); console.info('[Museum] quality governor: resolution x' + curDpr.toFixed(2)); }
+          else if (renderer.shadowMap.enabled) disableShadows();
+          else if (!PERF.minFrameMs) { PERF.minFrameMs = 33.3; console.info('[Museum] quality governor: capped at 30 fps'); }
+        } else if (avg < target * 1.12 && now > govLockUntil && curDpr < PERF.dprCap - 0.01 && !PERF.minFrameMs) {
+          setDpr(curDpr + 0.1); govLockUntil = now + 10000; govSkip = 20;
+        }
+      }
       function animate(now) {
         requestAnimationFrame(animate);
+        if (PERF.minFrameMs && now - lastRender < PERF.minFrameMs * 0.85) return;
+        const frameMs = now - lastRender; lastRender = now;
         const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000)); lastTime = now;
         mats.flameGlow.color.setHSL(0.065 + Math.sin(now * 0.006) * 0.015, 0.95, 0.52 + Math.cos(now * 0.009) * 0.06);
         updateInteractions(dt);
@@ -2132,11 +2483,21 @@
         if (state.mode === 'walkthrough') updateWalkthrough(dt);
         else updateDollhouse(dt);
         const pp = state.mode === 'dollhouse' ? state.orbitTarget : state.playerPos;
-        sunLight.target.position.set(pp.x, 0, pp.z);
-        sunLight.position.set(pp.x + sunOffset.x, sunOffset.y, pp.z + sunOffset.z);
-        drawMinimap(); drawCodmCompass(); renderer.render(scene, camera);
+        const gx = Math.round(pp.x / 6) * 6, gz = Math.round(pp.z / 6) * 6;
+        sunLight.target.position.set(gx, 0, gz);
+        sunLight.position.set(gx + sunOffset.x, sunOffset.y, gz + sunOffset.z);
+        if (renderer.shadowMap.enabled) {
+          const key = gx + ',' + gz + ',' + sunOffset.x.toFixed(1) + ',' + sunOffset.y.toFixed(1) + ',' + sunOffset.z.toFixed(1);
+          if (key !== shadowKey || now - lastShadowAt > PERF.shadowEvery) { shadowKey = key; lastShadowAt = now; renderer.shadowMap.needsUpdate = true; }
+        }
+        if (firstFrame || ++lightTick % 20 === 0) { updateHouseLights(pp.x, pp.z, firstFrame); firstFrame = false; }
+        if (now - mmAt > (PERF.mobile ? 200 : 100)) { mmAt = now; drawMinimap(); }
+        if (!(Math.abs(state.yaw - lastYawDrawn) <= 0.003)) { lastYawDrawn = state.yaw; drawCodmCompass(); }
+        renderer.render(scene, camera);
+        governor(frameMs, now);
       }
 
+      window.MUSEUM.perf = PERF;
       window.onload = function () { updateSunlight(state.sunValue); lastTime = performance.now(); requestAnimationFrame(animate); };
     })();
   </script>
