@@ -220,11 +220,11 @@
         let tier = coarse ? ((mem <= 3 || cores <= 4) ? 'low' : 'medium') : 'high';
         if (forced === 'low' || forced === 'medium' || forced === 'high') tier = forced;
         const T = {
-          low:    { dprCap: Math.min(dpr, 1),    dprMin: 0.5,  shadows: false, shadowSize: 512,  aa: false, pdfW: 448, maxDocs: 4,  pageCache: 4, anis: 2, sparks: 50,  shadowEvery: 3000, halo: false },
-          medium: { dprCap: Math.min(dpr, 1.25), dprMin: 0.55, shadows: true,  shadowSize: 1024, aa: false, pdfW: 512, maxDocs: 8,  pageCache: 6, anis: 4, sparks: 110, shadowEvery: 1500, halo: true },
-          high:   { dprCap: Math.min(dpr, 1.5),  dprMin: 0.7,  shadows: true,  shadowSize: 2048, aa: true,  pdfW: 640, maxDocs: 14, pageCache: 8, anis: 8, sparks: 200, shadowEvery: 500,  halo: true }
+          low:    { dprCap: Math.min(dpr, 1.25), dprMin: 0.75, shadows: false, shadowSize: 512,  aa: false, pdfW: 640,  dispW: 448, maxDocs: 4,  pageCache: 4, anis: 4, sparks: 50,  shadowEvery: 3000, halo: false },
+          medium: { dprCap: Math.min(dpr, 1.5),  dprMin: 0.9,  shadows: true,  shadowSize: 1024, aa: false, pdfW: 896,  dispW: 576, maxDocs: 8,  pageCache: 6, anis: 8, sparks: 110, shadowEvery: 1500, halo: true },
+          high:   { dprCap: Math.min(dpr, 2),    dprMin: 1.0,  shadows: true,  shadowSize: 2048, aa: true,  pdfW: 1280, dispW: 768, maxDocs: 14, pageCache: 8, anis: 8, sparks: 200, shadowEvery: 500,  halo: true }
         };
-        return Object.assign({ tier, mobile: coarse, minFrameMs: 0 }, T[tier]);
+        return Object.assign({ tier, mobile: coarse, minFrameMs: 0, governor: new URLSearchParams(location.search).get('governor') !== 'off' }, T[tier]);
       })();
 
       const HOUSE_OFFSET = { x: -200, z: -200 };
@@ -277,7 +277,7 @@
           { plate: 'Bancal Allen',                  src: 'Bancal_Allen_MidtermProject.pdf' },
         ] },
       ];
-
+      
       const GALLERY_SCREEN_DEFAULTS = { pdfs: [''], plate: (n) => 'SCREEN ' + n };
       const GALLERY_SCREENS = {}, WEB_SCREENS = {};
       (function () {
@@ -2020,11 +2020,11 @@
         if (hit) { pdfPageCache.delete(key); pdfPageCache.set(key, hit); blit(hit); return Promise.resolve(); }
         return s.doc.getPage(s.page).then((page) => {
           if (!s.canvas) return;
-          const v0 = page.getViewport({ scale: 1 }), over = PERF.tier === 'high' ? 1.3 : 1.0;
+          const v0 = page.getViewport({ scale: 1 }), over = PERF.tier === 'high' ? 1.5 : 1.25;
           const v = page.getViewport({ scale: Math.min(W / v0.width, H / v0.height) * over });
           const tmp = document.createElement('canvas'); tmp.width = Math.ceil(v.width); tmp.height = Math.ceil(v.height);
           return page.render({ canvasContext: tmp.getContext('2d'), viewport: v }).promise.then(() => {
-            const out = document.createElement('canvas'); out.width = W; out.height = H; const og = out.getContext('2d');
+            const out = document.createElement('canvas'); out.width = W; out.height = H; const og = out.getContext('2d'); og.imageSmoothingEnabled = true; og.imageSmoothingQuality = 'high';
             og.fillStyle = '#ffffff'; og.fillRect(0, 0, W, H);
             const k = Math.min(W / v.width, H / v.height); og.drawImage(tmp, (W - v.width * k) / 2, (H - v.height * k) / 2, v.width * k, v.height * k);
             tmp.width = tmp.height = 0;
@@ -2096,7 +2096,6 @@
         g.fillStyle = '#94a3b8'; g.font = '24px sans-serif'; g.fillText('browse it with buttons, scrolling & quiz', W / 2, H * 0.83);
         s.tex.needsUpdate = true;
       }
-
       function mergeStatic(root, bin) {
         root.updateMatrixWorld(true);
         const inv = new THREE.Matrix4().copy(root.matrixWorld).invert(), buckets = new Map(), victims = [];
@@ -2139,7 +2138,6 @@
         let after = 0; scene.traverse((o) => { if (o.isMesh) after++; });
         console.info('[Museum] merged static meshes: ' + before + ' -> ' + after);
       }
-
       const pdfJobs = []; let pdfRunning = 0; const PDF_CONC = PERF.tier === 'low' ? 1 : 2;
       function queuePdf(s) { if (!pdfJobs.some((j) => j.s === s)) pdfJobs.push({ s }); pdfPump(); }
       const isImageSrc = (f) => /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(String(f || '').split('?')[0].split('#')[0]);
@@ -2174,7 +2172,7 @@
           const s = pdfJobs.splice(bi, 1)[0].s;
           if (!s.active || !s.canvas) continue;
           pdfRunning++; let finished = false, watchdog = 0;
-          const done = () => { if (finished) return; finished = true; clearTimeout(watchdog); pdfRunning--; pdfPump(); };
+          const done = () => { if (finished) return; finished = true; clearTimeout(watchdog); pdfRunning--; setTimeout(pdfPump, PERF.tier === 'low' ? 150 : 60); };
           watchdog = setTimeout(done, 25000);
           const job = s.isImage ? loadScreenImage(s) : getPdfDoc(s.src).then((doc) => { if (!s.active || !s.canvas) return; s.doc = doc; if (s === pdfActive) refreshPdfPanel(); return showPdfPage(s, s.page); });
           job.then(() => { s.loaded = true; if (s.display && !s.isImage) { s.doc = null; releaseDocIfUnused(s); } })
@@ -2203,7 +2201,7 @@
       const displayScreens = displaySlots.map((slot, i) => {
         const n = i + 1, e = PENTAGON_SCREENS[n], file = typeof e === 'string' ? e : ((e && e.src) || '');
         const wp = new THREE.Vector3(); slot.plane.getWorldPosition(wp);
-        const s = { display: true, title: 'Pentagon ' + n, src: file, web: false, x: wp.x, y: wp.y, z: wp.z, w: slot.w, h: slot.h, canvasW: PERF.tier === 'low' ? 384 : (PERF.tier === 'medium' ? 448 : 512), doc: null, page: 1, failed: false, canvas: null, active: false, plane: slot.plane, number: 'P' + n };
+        const s = { display: true, title: 'Pentagon ' + n, src: file, web: false, x: wp.x, y: wp.y, z: wp.z, w: slot.w, h: slot.h, canvasW: PERF.dispW, doc: null, page: 1, failed: false, canvas: null, active: false, plane: slot.plane, number: 'P' + n };
         slot.plane.material = file ? pdfPlaceholderMat : emptyPlaceholderMat;
         return s;
       });
@@ -2452,24 +2450,25 @@
       }
 
       let lastRender = 0, lastShadowAt = 0, shadowKey = '', govAcc = 0, govN = 0, govSkip = 120, govLockUntil = 0, govLockMs = 15000, mmAt = 0, lastYawDrawn = NaN, lightTick = 0, curDpr = PERF.dprCap, firstFrame = true;
-      function setDpr(v) { curDpr = Math.max(PERF.dprMin, Math.min(PERF.dprCap, v)); renderer.setPixelRatio(curDpr); }
+      let govSlow = 0, pendingDpr = null, shadowCenter = null, lastSunKey = '';
+      const _ldir = new THREE.Vector3(), _lright = new THREE.Vector3(), _lup = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+      function setDpr(v) { curDpr = Math.max(PERF.dprMin, Math.min(PERF.dprCap, v)); pendingDpr = curDpr; }
       function disableShadows() {
         renderer.shadowMap.enabled = false; sunLight.castShadow = false;
         scene.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { m.needsUpdate = true; }); });
         console.info('[Museum] quality governor: shadows turned off to keep the frame rate up');
       }
       function governor(ms, now) {
-        if (document.hidden || ms > 250) { govAcc = 0; govN = 0; return; }
+        if (!PERF.governor || document.hidden || ms > 250) { govAcc = 0; govN = 0; return; }
         if (govSkip > 0) { govSkip--; return; }
-        govAcc += ms; govN++; if (govN < 40) return;
+        govAcc += ms; govN++; if (govN < 60) return;
         const avg = govAcc / govN, target = PERF.minFrameMs || 16.7; govAcc = 0; govN = 0;
-        if (avg > target * 1.4) {
-          govLockUntil = now + govLockMs; govLockMs = Math.min(300000, govLockMs * 2); govSkip = 20;
-          if (curDpr > PERF.dprMin + 0.01) { setDpr(curDpr - 0.15); console.info('[Museum] quality governor: resolution x' + curDpr.toFixed(2)); }
-          else if (renderer.shadowMap.enabled) disableShadows();
+        govSlow = avg > target * 1.6 ? govSlow + 1 : 0;
+        if (govSlow >= 2) {
+          govSlow = 0; govSkip = 90;
+          if (renderer.shadowMap.enabled) disableShadows();
+          else if (curDpr > PERF.dprMin + 0.01) { setDpr(curDpr - 0.1); console.info('[Museum] quality governor: resolution x' + curDpr.toFixed(2)); }
           else if (!PERF.minFrameMs) { PERF.minFrameMs = 33.3; console.info('[Museum] quality governor: capped at 30 fps'); }
-        } else if (avg < target * 1.12 && now > govLockUntil && curDpr < PERF.dprCap - 0.01 && !PERF.minFrameMs) {
-          setDpr(curDpr + 0.1); govLockUntil = now + 10000; govSkip = 20;
         }
       }
       function animate(now) {
@@ -2483,16 +2482,22 @@
         if (state.mode === 'walkthrough') updateWalkthrough(dt);
         else updateDollhouse(dt);
         const pp = state.mode === 'dollhouse' ? state.orbitTarget : state.playerPos;
-        const gx = Math.round(pp.x / 6) * 6, gz = Math.round(pp.z / 6) * 6;
-        sunLight.target.position.set(gx, 0, gz);
-        sunLight.position.set(gx + sunOffset.x, sunOffset.y, gz + sunOffset.z);
-        if (renderer.shadowMap.enabled) {
-          const key = gx + ',' + gz + ',' + sunOffset.x.toFixed(1) + ',' + sunOffset.y.toFixed(1) + ',' + sunOffset.z.toFixed(1);
-          if (key !== shadowKey || now - lastShadowAt > PERF.shadowEvery) { shadowKey = key; lastShadowAt = now; renderer.shadowMap.needsUpdate = true; }
+        const sunKey = sunOffset.x.toFixed(1) + ',' + sunOffset.y.toFixed(1) + ',' + sunOffset.z.toFixed(1);
+        let recentred = false;
+        if (!shadowCenter || sunKey !== lastSunKey || Math.hypot(pp.x - shadowCenter.x, pp.z - shadowCenter.z) > 4) {
+          const sc = sunLight.shadow.camera, texel = (sc.right - sc.left) / sunLight.shadow.mapSize.width;
+          _ldir.copy(sunOffset).normalize().negate(); _lright.crossVectors(_up, _ldir).normalize(); _lup.crossVectors(_ldir, _lright).normalize();
+          const ra = Math.round((pp.x * _lright.x + pp.z * _lright.z) / texel) * texel, ua = Math.round((pp.x * _lup.x + pp.z * _lup.z) / texel) * texel, da = pp.x * _ldir.x + pp.z * _ldir.z;
+          shadowCenter = new THREE.Vector3(_lright.x * ra + _lup.x * ua + _ldir.x * da, 0, _lright.z * ra + _lup.z * ua + _ldir.z * da);
+          lastSunKey = sunKey; recentred = true;
         }
+        sunLight.target.position.copy(shadowCenter);
+        sunLight.position.copy(shadowCenter).add(sunOffset);
+        if (renderer.shadowMap.enabled && (recentred || now - lastShadowAt > PERF.shadowEvery)) { lastShadowAt = now; renderer.shadowMap.needsUpdate = true; }
         if (firstFrame || ++lightTick % 20 === 0) { updateHouseLights(pp.x, pp.z, firstFrame); firstFrame = false; }
         if (now - mmAt > (PERF.mobile ? 200 : 100)) { mmAt = now; drawMinimap(); }
         if (!(Math.abs(state.yaw - lastYawDrawn) <= 0.003)) { lastYawDrawn = state.yaw; drawCodmCompass(); }
+        if (pendingDpr !== null) { renderer.setPixelRatio(pendingDpr); pendingDpr = null; }
         renderer.render(scene, camera);
         governor(frameMs, now);
       }
